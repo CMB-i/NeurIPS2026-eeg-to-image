@@ -76,6 +76,3 @@ bash tools/snapshot_cluster.sh                              # record patches + e
 5. **Log the result the same day**: score, checkpoint path, job id.
 6. **Nothing secret or large in git**: no weights, data, logs, or passwords.
 
-## Team
-
-Charvi · Adi · Krithi · Sukriti — supervised by Dr. Dipti Mishra, Mahindra University.
