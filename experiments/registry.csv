@@ -6,7 +6,7 @@ B02,2026-09-25,charvi,24135,REVE,reve-base,xu2024alljoined,xu2024 test (250-way)
 B02,2026-09-25,charvi,24135,REVE,reve-base,xu2024alljoined,xu2024 test (250-way),34,done,0.1680,,,,,deleted,,
 B02,2026-09-25,charvi,24135,REVE,reve-base,xu2024alljoined,xu2024 test (250-way),35,done,0.1706,,,,,deleted,,mean 0.174 ± 0.008 → ~2x EEGNet
 B03,2026-10-01,charvi,24943,EEGNet,scratch,gifford2022large,things-eeg2 test,33,done,0.2960,0.1226,0.1010,,15.8,save/…EEGNet…733-3305602f/best.ckpt,EEGNet reference on the warm-up dataset,40 epochs; 2nd seed in same process OOM'd → one seed per job
-B03,2026-10-02,charvi,25256,EEGNet,scratch,gifford2022large,things-eeg2 test,34,stopped,,,,,,save/…EEGNet…733-d0b18395/best.ckpt,,cancelled to free GPU for Xu2025 work
+B03,2026-10-02,charvi,25256,EEGNet,scratch,gifford2022large,things-eeg2 test,34,stopped,,,,,,save/…EEGNet…733-d0b18395/best.ckpt,,cancelled at ~4h45m to free GPU for Xu2025 work; val batch top5 converged ~0.326; no test eval run
 B04,2026-10-02,adi,,REVE,reve-base,gifford2022large,warm-up LB,,submitted,,,,0.30 (rank 14),,adi_sub/weights.pt,REVE on THINGS-EEG2 for warm-up,bank_positions (63;3); head (1536;512)
-EXP-A,,charvi,,REVE,reve-base,xu2025alljoined,xu2025 held-out subjects,33,planned,,,,,,,Does training on matched Emotiv hardware beat THINGS-only?,
+EXP-A,,charvi,25277 25278,REVE,reve-base,xu2025alljoined,xu2025 held-out subjects,33,planned,,,,,,,Does training on matched Emotiv hardware beat THINGS-only?,download+prepare queued 2026-10-02 (jobs 25277 25278)
 EXP-B,,charvi,,REVE,B04 weights,gifford2022large → xu2025alljoined,xu2025 held-out subjects,33,planned,,,,,,,Does THINGS-EEG2 pre-training help on top of Xu2025?,

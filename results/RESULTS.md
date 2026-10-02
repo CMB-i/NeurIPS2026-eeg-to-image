@@ -32,3 +32,4 @@ Competition metric: single-epoch Top-5 on the hidden set; local numbers are **di
 - Seed-to-seed spread ≈ ±1 %: differences below ~2 % need a second seed.
 - Averaging repeated trials (instance-agg) lifts EEGNet THINGS-EEG2 to 44 %, but the
   competition scores single epochs, so it does not transfer.
+- - EEGNet seed 34 on THINGS-EEG2 was cancelled at ~4h45m (val batch top-5 had converged at ~0.326, no test eval run), so seed 33 is the only EEGNet number on this dataset.
