@@ -1,0 +1,7 @@
+{
+  "CACHE_DIR": "/dgxa_home/<user>/neuralbench_storage/cache",
+  "SAVE_DIR": "/dgxa_home/<user>/neuralbench_storage/save",
+  "DATA_DIR": "/dgxa_home/<user>/neuralbench_storage/data",
+  "SLURM_PARTITION": "gpu_student",
+  "CLUSTER": null
+}

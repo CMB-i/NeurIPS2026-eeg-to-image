@@ -1,0 +1,12 @@
+exp_id,date,owner,job_ids,model,init,train_data,eval_on,seed,status,top5_subject_agg,top5_full,top1_subject_agg,leaderboard,max_rss_gb,checkpoint,question,notes
+B01,2026-09-25,charvi,24134,EEGNet,scratch,xu2024alljoined,xu2024 test (250-way),33,done,0.0703,,,,,deleted,Does the pipeline learn at all?,chance 0.02
+B01,2026-09-25,charvi,24134,EEGNet,scratch,xu2024alljoined,xu2024 test (250-way),34,done,0.0931,,,,,deleted,,
+B01,2026-09-25,charvi,24134,EEGNet,scratch,xu2024alljoined,xu2024 test (250-way),35,done,0.0872,,,,,deleted,,mean 0.084 ± 0.012
+B02,2026-09-25,charvi,24135,REVE,reve-base,xu2024alljoined,xu2024 test (250-way),33,done,0.1836,,,,,deleted,Does the foundation model beat EEGNet?,
+B02,2026-09-25,charvi,24135,REVE,reve-base,xu2024alljoined,xu2024 test (250-way),34,done,0.1680,,,,,deleted,,
+B02,2026-09-25,charvi,24135,REVE,reve-base,xu2024alljoined,xu2024 test (250-way),35,done,0.1706,,,,,deleted,,mean 0.174 ± 0.008 → ~2x EEGNet
+B03,2026-10-01,charvi,24943,EEGNet,scratch,gifford2022large,things-eeg2 test,33,done,0.2960,0.1226,0.1010,,15.8,save/…EEGNet…733-3305602f/best.ckpt,EEGNet reference on the warm-up dataset,40 epochs; 2nd seed in same process OOM'd → one seed per job
+B03,2026-10-02,charvi,25256,EEGNet,scratch,gifford2022large,things-eeg2 test,34,stopped,,,,,,save/…EEGNet…733-d0b18395/best.ckpt,,cancelled to free GPU for Xu2025 work
+B04,2026-10-02,adi,,REVE,reve-base,gifford2022large,warm-up LB,,submitted,,,,0.30 (rank 14),,adi_sub/weights.pt,REVE on THINGS-EEG2 for warm-up,bank_positions (63;3); head (1536;512)
+EXP-A,,charvi,,REVE,reve-base,xu2025alljoined,xu2025 held-out subjects,33,planned,,,,,,,Does training on matched Emotiv hardware beat THINGS-only?,
+EXP-B,,charvi,,REVE,B04 weights,gifford2022large → xu2025alljoined,xu2025 held-out subjects,33,planned,,,,,,,Does THINGS-EEG2 pre-training help on top of Xu2025?,
