@@ -1,0 +1,14 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/datasets/xu2025alljoined.yaml.bak	2026-09-25 00:08:55.019607004 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/datasets/xu2025alljoined.yaml	2026-10-02 15:34:04.123375876 +0530
+@@ -9,6 +9,11 @@
+     =replace=: true
+     source:
+       name: Xu2025Alljoined
++      timelines:
++        infra:
++          backend: ProcessPool
++          folder: CACHE_DIR
++          max_jobs: 1
+     filter_stimuli:
+       name: QueryEvents
+       query: "type != 'Image' or label in ['stim_train', 'stim_test']"

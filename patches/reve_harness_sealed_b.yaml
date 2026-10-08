@@ -1,0 +1,62 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+brain_model_config:
+  =replace=: true
+  name: NtReve
+  from_pretrained_name: brain-bzh/reve-base
+  channel_mapping: !include channel_mappings/reve.json
+downstream_model_wrapper:
+  model_output_key: null
+  aggregation: mean
+  probe_config: linear
+  # transformer.layers.*.0.{to_qkv,to_out}, as in the REVE paper
+  lora_target_modules:
+    - to_qkv
+    - to_out
+
+# Paper config (El Ouahidi et al. NeurIPS 2025): StableAdamW, warmup + ReduceOnPlateau, attn-pool or flatten + Linear head, 2-step (linear probe then LoRA on QKVO); most downstream hyperparams unspecified.
+
+# SEALED candidate (b) - DRAFT, NOT RUNNABLE AS-IS: fixed 4 epochs, keep the LAST checkpoint.
+# NeuralBench writes only best.ckpt by trainer_config.monitor (main.py:340-350, save_last=False)
+# and EarlyStopping on that monitor is strict (lightning early_stopping.py:164-176): "last epoch"
+# needs the code change in docs/SEALED_RETRAIN.md. A 2% val split is kept only because the fit
+# loop and EarlyStopping need a val metric; with the patch it would not choose the checkpoint.
+trainer_config:
+  n_epochs: 4
+data:
+  channel_positions:
+    # REVE's pretrained position bank is in MNE head-frame metres.
+    normalize: false
+  # Full study block, because a --dataset overlay is merged AFTER the model yaml and its
+  # data.study =replace= would wipe split keys set here (experiment_config.py:285-301).
+  # Run WITHOUT --dataset. source: mirrors datasets/xu2025alljoined_subjho.yaml plus the
+  # path/infra defaults that _merge_dataset_config restores (experiment_config.py:157-161),
+  # so the cached Xu2025 events are reused (dry-run checks the resolved source is identical).
+  study:
+    =replace=: true
+    source:
+      name: Xu2025Alljoined
+      path: !!python/name:neuralbench.config_manager.DATA_DIR
+      infra:
+        backend: Cached
+        folder: !!python/name:neuralbench.config_manager.CACHE_DIR
+      timelines:
+        infra:
+          backend: ProcessPool
+          folder: CACHE_DIR
+          max_jobs: 1
+    filter_stimuli:
+      name: QueryEvents
+      query: "type != 'Image' or label == 'stim_train' or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+    split:
+      name: PredefinedSplit
+      test_split_query: "label == 'stim_test'"
+      col_name: split
+      valid_split_by: timeline
+      valid_split_ratio: 0.02
+      valid_random_state: 33
+  summary_columns: [filepath]

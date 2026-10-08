@@ -1,0 +1,14 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/datasets/xu2024alljoined.yaml.bak	2026-09-25 17:22:40.726793371 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/datasets/xu2024alljoined.yaml	2026-09-25 17:23:12.439355421 +0530
+@@ -12,6 +12,11 @@
+     =replace=: true
+     source:
+       name: Xu2024Alljoined
++      timelines:
++        infra:
++          backend: ProcessPool
++          folder: !!python/name:neuralbench.config_manager.CACHE_DIR
++          max_jobs: 1
+     split:
+       name: SklearnSplit
+       split_by: filepath

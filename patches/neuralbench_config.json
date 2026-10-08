@@ -1,0 +1,13 @@
+{
+  "USER": "se24ucse119",
+  "ENTITY_NAME": "se24ucse119",
+  "PROJECT_NAME": "neuralbench",
+  "SLURM_PARTITION": "gpu_student",
+  "SLURM_CONSTRAINT": "",
+  "N_CPUS": 2,
+  "CLUSTER": null,
+  "CACHE_DIR": "/dgxa_home/se24ucse119/neuralbench_storage/cache",
+  "SAVE_DIR": "/dgxa_home/se24ucse119/neuralbench_storage/save",
+  "DATA_DIR": "/dgxa_home/se24ucse119/neuralbench_storage/data",
+  "WANDB_HOST": ""
+}

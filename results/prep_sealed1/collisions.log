@@ -1,0 +1,56 @@
+recordings read: 1520 (subjects 1-20 x sessions 1-4 x blocks 1-19)
+
+per subject:
+         rows_total  rows_dropped  rows_kept  stim_train_total  stim_train_dropped  stim_test_total  stim_test_dropped  other_total  other_dropped  recordings  recordings_with_drops  pct_dropped
+subject                                                                                                                                                                                           
+1             87435            36      87399             66606                  36            16224                  0         4605              0          76                      5        0.041
+2             87651             0      87651             66800                   0            16224                  0         4627              0          76                      0        0.000
+3             87665             2      87663             66827                   0            16224                  2         4614              0          76                      1        0.002
+4             87682            36      87646             66828                  17            16224                  1         4630             18          76                     14        0.041
+5             87649             0      87649             66802                   0            16224                  0         4623              0          76                      0        0.000
+6             87695             0      87695             66840                   0            16224                  0         4631              0          76                      0        0.000
+7             87686            19      87667             66828                  13            16224                  1         4634              5          76                      6        0.022
+8             87664            33      87631             66818                  22            16224                 11         4622              0          76                      5        0.038
+9             87252            32      87220             66553                  15            16084                  1         4615             16          76                     12        0.037
+10            87680            34      87646             66823                  17            16224                  3         4633             14          76                     12        0.039
+11            87697            22      87675             66840                  18            16224                  0         4633              4          76                      7        0.025
+12            87696             0      87696             66840                   0            16224                  0         4632              0          76                      0        0.000
+13            87698             8      87690             66840                   5            16224                  1         4634              2          76                      3        0.009
+14            87697             2      87695             66840                   1            16224                  0         4633              1          76                      1        0.002
+15            87700            10      87690             66840                   5            16224                  1         4636              4          76                      5        0.011
+16            87698             4      87694             66840                   2            16224                  0         4634              2          76                      1        0.005
+17            87697             2      87695             66840                   0            16224                  1         4633              1          76                      1        0.002
+18            87697            14      87683             66840                  13            16224                  0         4633              1          76                      3        0.016
+19            87732           280      87452             66765                  99            16204                 41         4763            140          76                     32        0.319
+20            87519            44      87475             66712                  43            16212                  0         4595              1          76                      7        0.050
+
+per split (annotation label):
+  stim_train total   1335922  dropped    306  kept   1335616  (0.023%)
+  stim_test  total    324308  dropped     63  kept    324245  (0.019%)
+  other      total     92660  dropped    209  kept     92451  (0.226%)
+
+TOTAL rows 1752890  dropped 578 (0.033%)  kept 1752312; recordings with any drop: 115/1520; collision groups: 277
+wrote results/prep_sealed1/collisions.csv
+	Command being timed: "python tools/count_collisions.py --out results/prep_sealed1/collisions.csv --workers 6"
+	User time (seconds): 99.46
+	System time (seconds): 24.08
+	Percent of CPU this job got: 42%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:50.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 565464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 131
+	Minor (reclaiming a frame) page faults: 643763
+	Voluntary context switches: 57663
+	Involuntary context switches: 3696
+	Swaps: 0
+	File system inputs: 52699048
+	File system outputs: 392
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

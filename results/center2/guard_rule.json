@@ -1,0 +1,28 @@
+{
+ "rule": "(fixed before any guarded test score was computed; no other threshold is tried):\n  s(batch) = mean pairwise cosine similarity over the i != j pairs of the batch's raw embeddings,\n             = (||sum_i u_i||^2 - B) / (B (B - 1)) with u_i = e_i / ||e_i||.\n  tau_M    = median of s over the first 100 batches (64 segments each) of NeuralBench's\n             SHUFFLED training loader (data seed 33), embedded by the same model M on CPU\n             (tools/nb_cpu_check.py); for ENS, of the ENS embeddings of those batches.\n  At test time, per 64-row block in the given order: if s(block) > tau_M, subtract the block\n  mean and L2-normalise; otherwise return the block's raw embeddings unchanged.",
+ "tau": {
+  "SHO-H-s33": 0.14369083157706272,
+  "SHO-H-s34": 0.1471612088854139,
+  "ENS[SHO-H-s33+SHO-H-s34]": 0.16697957820689163
+ },
+ "train_stats": {
+  "SHO-H-s33": {
+   "n_batches": 100,
+   "median": 0.14369083157706272,
+   "min": 0.10828576108037295,
+   "max": 0.17835952295208563
+  },
+  "SHO-H-s34": {
+   "n_batches": 100,
+   "median": 0.1471612088854139,
+   "min": 0.11636258371531076,
+   "max": 0.1828218246924706
+  },
+  "ENS[SHO-H-s33+SHO-H-s34]": {
+   "n_batches": 100,
+   "median": 0.16697957820689163,
+   "min": 0.1291526311460529,
+   "max": 0.20516935268381137
+  }
+ }
+}

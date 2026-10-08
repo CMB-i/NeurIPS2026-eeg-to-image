@@ -1,0 +1,85 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/model_factory.py.bak_aug	2026-10-04 12:26:11.282558995 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/model_factory.py	2026-10-08 08:57:02.462274758 +0530
+@@ -47,14 +47,41 @@
+ _HARNESS_REVE_N_TIMES = 200
+ _HARNESS_REVE_CLAMP = 15.0
+ 
++# PATCH (AUG-1): train-only augmentation presets, selected by Experiment.dummy["harness_aug"]
++# (part of the run config and cache uid; main.py passes it to build_brain_model).
++_HARNESS_AUG_PRESETS = {
++    "aug1": {"p_channel_drop": 0.10, "max_shift": 10, "noise_std": 0.05},
++}
++
+ 
+ class _HarnessReveWrapper(_ReveWrapper):
+-    """(B, C, T) -> resample to 200 -> per-window per-channel z-score -> clamp -> REVE."""
++    """(B, C, T) -> resample to 200 -> per-window per-channel z-score -> clamp -> REVE.
++
++    With ``aug`` set (AUG-1) and only while ``self.training``: after the clamp, (i) zero each
++    channel of each window with probability p_channel_drop, (ii) circularly shift each window by an
++    integer in [-max_shift, max_shift] samples, (iii) add Gaussian noise (std noise_std). Eval and
++    predict are unchanged; no parameters or buffers are added (state_dict keys unchanged).
++    """
+ 
+-    def __init__(self, base, n_times=_HARNESS_REVE_N_TIMES, clamp=_HARNESS_REVE_CLAMP, eps=1e-6):
++    def __init__(self, base, n_times=_HARNESS_REVE_N_TIMES, clamp=_HARNESS_REVE_CLAMP, eps=1e-6,
++                 aug=None):
+         super().__init__(base.model, None, base.encoder_only, base.bank_positions)
+         self.channel_indices = base.channel_indices
+         self.n_times, self.clamp_val, self.eps = n_times, clamp, eps
++        if aug is not None and aug not in _HARNESS_AUG_PRESETS:
++            raise ValueError(f"unknown harness_aug {aug!r}; choose from {sorted(_HARNESS_AUG_PRESETS)}")
++        self.aug = aug
++        self.aug_params = dict(_HARNESS_AUG_PRESETS[aug]) if aug is not None else None
++
++    def _augment(self, eeg):
++        a = self.aug_params
++        B, C, T = eeg.shape
++        keep = (torch.rand(B, C, 1, device=eeg.device) >= a["p_channel_drop"]).to(eeg.dtype)
++        eeg = eeg * keep
++        shift = torch.randint(-a["max_shift"], a["max_shift"] + 1, (B, 1, 1), device=eeg.device)
++        idx = (torch.arange(T, device=eeg.device).view(1, 1, T) - shift) % T
++        eeg = torch.gather(eeg, -1, idx.expand(B, C, T))
++        return eeg + a["noise_std"] * torch.randn_like(eeg)
+ 
+     def forward(self, eeg, channel_positions=None, **kw):
+         if eeg.shape[-1] != self.n_times:
+@@ -64,6 +91,8 @@
+         mean = eeg.mean(-1, keepdim=True)
+         std = eeg.std(-1, keepdim=True, unbiased=False).clamp_min(self.eps)
+         eeg = ((eeg - mean) / std).clamp(-self.clamp_val, self.clamp_val)
++        if self.aug is not None and self.training:
++            eeg = self._augment(eeg)
+         return super().forward(eeg, channel_positions, **kw)
+ 
+ 
+@@ -149,6 +178,7 @@
+     val_loader: DataLoader | None = None,
+     wandb_logger: WandbLogger | None = None,
+     loss: BaseLoss | None = None,
++    harness_aug: str | None = None,
+ ) -> tuple[torch.nn.Module, int, int, list[str] | None]:
+     """Build, initialise and optionally wrap a brain model.
+ 
+@@ -316,15 +346,20 @@
+             mesh=mesh,
+         )
+     brain_model = brain_model_config.build_from_context(ctx)
++    if harness_aug is not None and not harness_reve:
++        raise ValueError(f"harness_aug={harness_aug!r} needs the harness REVE wrapper (NtReve)")
+     if harness_reve:
+         if not isinstance(brain_model, _ReveWrapper):
+             raise RuntimeError(
+                 f"harness REVE expected a _ReveWrapper, got {type(brain_model).__name__}"
+             )
+         keys_before = list(brain_model.state_dict())
+-        brain_model = _HarnessReveWrapper(brain_model)
++        brain_model = _HarnessReveWrapper(brain_model, aug=harness_aug)
+         keys_after = list(brain_model.state_dict())
+         assert keys_before == keys_after, "harness wrapper changed state_dict keys"
++        if harness_aug is not None:
++            LOGGER.info("HARNESS AUGMENTATION %s (train only): %s", harness_aug,
++                        _HARNESS_AUG_PRESETS[harness_aug])
+         LOGGER.info(
+             "HARNESS WRAPPER ACTIVE in_samples=%d -> %d, clamp=%g (state_dict keys unchanged: %d)",
+             int(n_temporal_samples), _HARNESS_REVE_N_TIMES, _HARNESS_REVE_CLAMP, len(keys_after),

@@ -1,0 +1,33 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+data:
+  channel_positions:
+    # REVE's pretrained position bank is in MNE head-frame metres.
+    normalize: false
+brain_model_config:
+  =replace=: true
+  name: NtReve
+  from_pretrained_name: brain-bzh/reve-base
+  channel_mapping: !include channel_mappings/reve.json
+downstream_model_wrapper:
+  model_output_key: null
+  aggregation: mean
+  probe_config: linear
+  # transformer.layers.*.0.{to_qkv,to_out}, as in the REVE paper
+  lora_target_modules:
+    - to_qkv
+    - to_out
+
+# Paper config (El Ouahidi et al. NeurIPS 2025): StableAdamW, warmup + ReduceOnPlateau, attn-pool or flatten + Linear head, 2-step (linear probe then LoRA on QKVO); most downstream hyperparams unspecified.
+
+# AUG-1 variant: identical to reve_harness.yaml plus train-only augmentation inside
+# _HarnessReveWrapper after the resample/z-score/clamp (patched model_factory.py; main.py passes
+# Experiment.dummy["harness_aug"] to build_brain_model). Preset "aug1": per-window channel dropout
+# p=0.10, circular time shift in [-10, 10] of 200 samples, Gaussian noise std 0.05. Eval/predict
+# unchanged. `dummy` is free-form, validated and part of the cache uid, so the uid differs from SHO-H.
+dummy:
+  harness_aug: aug1

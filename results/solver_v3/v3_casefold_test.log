@@ -1,0 +1,42 @@
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+(a) warnings: (none)
+[REVE-SHO-H] WARNING: 1 channel(s) matched ignoring case (input -> training): [('Afz', 'AFz')]
+(b) meta has 'Afz'; missing=[]; casefold pairs=[('Afz', 'AFz')]; warnings: ["[REVE-SHO-H] WARNING: 1 channel(s) matched ignoring case (input -> training): [('Afz', 'AFz')]"]
+[REVE-SHO-H] WARNING: 2 channel(s) matched ignoring case (input -> training): [('cz', 'Cz'), ('poZ', 'POz')]
+[REVE-SHO-H] WARNING: 1 training channel(s) missing from the input, fed as constant 0: ['P4']
+(c) renamed Cz->cz, POz->poZ, dropped P4: zero-filled count 1 ['P4']; casefold pairs [('cz', 'Cz'), ('poZ', 'POz')]
+    warning: [REVE-SHO-H] WARNING: 2 channel(s) matched ignoring case (input -> training): [('cz', 'Cz'), ('poZ', 'POz')]
+    warning: [REVE-SHO-H] WARNING: 1 training channel(s) missing from the input, fed as constant 0: ['P4']
+(a) max|NeuralBench - v3| all 32 exact          = 0.0
+(b) max|v3('Afz') - v3(exact)|                   = 0.0
+(e) max|NeuralBench - v3| 63 ch 'EEG X-REF'      = 0.0
+(d) meta has 'Pz' and 'pz': ValueError as expected: input channels 'Pz' and 'pz' are the same name ignoring case ('pz'); cannot select channels unambiguously
+(f) dropped ['P4', 'P2', 'F2', 'PO7', 'FCz']: ValueError as expected: input lacks 5 training channel(s) ['FCz', 'PO7', 'P4', 'P2', 'F2'] (at most 4 can be zero-filled); input has ['Cz', 'AFz', 'Fp1', 'F5', 'F1'
+	Command being timed: "python tools/solver_v3_test.py --ckpt /dgxa_home/se24ucse119/adi_sub/sealedA_s33_load.pt --weights-dir /dgxa_home/se24ucse119/submission_sealedA_s33 --solver submission/submission_v3.py"
+	User time (seconds): 165.73
+	System time (seconds): 10.91
+	Percent of CPU this job got: 109%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:40.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7631720
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3429
+	Minor (reclaiming a frame) page faults: 3772360
+	Voluntary context switches: 83287
+	Involuntary context switches: 1285
+	Swaps: 0
+	File system inputs: 39808
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,81 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/model_factory.py.bak_harness	2026-10-03 17:44:41.035748034 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/model_factory.py	2026-10-04 12:26:11.282558995 +0530
+@@ -39,6 +39,34 @@
+ LOGGER = logging.getLogger(__name__)
+ 
+ 
++# PATCH (harness preprocessing): REVE needs >= 200 samples (one 200-sample patch);
++# the Codabench harness serves 120 Hz x 1.0 s = 120. Resample + per-window z-score +
++# clamp inside forward. Subclass of _ReveWrapper so state_dict keys are unchanged.
++from neuraltrain.models.reve import _ReveWrapper  # noqa: E402
++
++_HARNESS_REVE_N_TIMES = 200
++_HARNESS_REVE_CLAMP = 15.0
++
++
++class _HarnessReveWrapper(_ReveWrapper):
++    """(B, C, T) -> resample to 200 -> per-window per-channel z-score -> clamp -> REVE."""
++
++    def __init__(self, base, n_times=_HARNESS_REVE_N_TIMES, clamp=_HARNESS_REVE_CLAMP, eps=1e-6):
++        super().__init__(base.model, None, base.encoder_only, base.bank_positions)
++        self.channel_indices = base.channel_indices
++        self.n_times, self.clamp_val, self.eps = n_times, clamp, eps
++
++    def forward(self, eeg, channel_positions=None, **kw):
++        if eeg.shape[-1] != self.n_times:
++            eeg = torch.nn.functional.interpolate(
++                eeg, size=self.n_times, mode="linear", align_corners=False
++            )
++        mean = eeg.mean(-1, keepdim=True)
++        std = eeg.std(-1, keepdim=True, unbiased=False).clamp_min(self.eps)
++        eeg = ((eeg - mean) / std).clamp(-self.clamp_val, self.clamp_val)
++        return super().forward(eeg, channel_positions, **kw)
++
++
+ def build_dummy_batch(
+     brain_model: torch.nn.Module,
+     batch: tp.Any,
+@@ -259,6 +287,7 @@
+     )
+     resolved_n_outputs = None if downstream_model_wrapper is not None else n_outputs
+     ctx: BrainModelBuildContext
++    harness_reve = False
+     if isinstance(brain_model_config, BaseFitOnceModelConfig):
+         ctx = FitOnceBuildContext(
+             n_spatial_locations=int(n_spatial_locations),
+@@ -272,15 +301,34 @@
+             load_neuro_targets=_load_neuro_targets,
+         )
+     else:
++        # PATCH (harness preprocessing): build REVE for 200 samples when the
++        # window is shorter/longer, so final_layer matches our checkpoints.
++        harness_reve = (
++            type(brain_model_config).__name__ == "NtReve"
++            and int(n_temporal_samples) != _HARNESS_REVE_N_TIMES
++        )
+         ctx = BrainModelBuildContext(
+             n_spatial_locations=int(n_spatial_locations),
+-            n_temporal_samples=int(n_temporal_samples),
++            n_temporal_samples=_HARNESS_REVE_N_TIMES if harness_reve else int(n_temporal_samples),
+             n_outputs=resolved_n_outputs,
+             frequency=frequency,
+             ch_names=ch_names,
+             mesh=mesh,
+         )
+     brain_model = brain_model_config.build_from_context(ctx)
++    if harness_reve:
++        if not isinstance(brain_model, _ReveWrapper):
++            raise RuntimeError(
++                f"harness REVE expected a _ReveWrapper, got {type(brain_model).__name__}"
++            )
++        keys_before = list(brain_model.state_dict())
++        brain_model = _HarnessReveWrapper(brain_model)
++        keys_after = list(brain_model.state_dict())
++        assert keys_before == keys_after, "harness wrapper changed state_dict keys"
++        LOGGER.info(
++            "HARNESS WRAPPER ACTIVE in_samples=%d -> %d, clamp=%g (state_dict keys unchanged: %d)",
++            int(n_temporal_samples), _HARNESS_REVE_N_TIMES, _HARNESS_REVE_CLAMP, len(keys_after),
++        )
+ 
+     # 2) Initialize lazy layers
+     dummy_batch, input_name = build_dummy_batch(

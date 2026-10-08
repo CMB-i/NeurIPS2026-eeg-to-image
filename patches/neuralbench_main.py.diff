@@ -1,0 +1,11 @@
+--- /dgxa_home/se24ucse119/main.py.pre-ckpt	2026-10-01 07:40:55.914690581 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/main.py	2026-10-01 07:40:55.934690946 +0530
+@@ -111,7 +111,7 @@
+ 
+     # Others
+     seed: int = 0
+-    delete_checkpoints_on_exit: bool = True
++    delete_checkpoints_on_exit: bool = False
+     infra: TaskInfra = TaskInfra(version="1")
+     dummy: dict[str, tp.Any] = {}  # Useful to avoid overwriting experiments between grids
+     brain_model_name: str = ""

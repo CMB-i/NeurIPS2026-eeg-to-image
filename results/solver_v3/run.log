@@ -1,0 +1,61 @@
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+drop 0: []  warning: (none)
+[REVE-SHO-H] WARNING: 1 training channel(s) missing from the input, fed as constant 0: ['P4']
+drop 1: ['P4']  warning: [REVE-SHO-H] WARNING: 1 training channel(s) missing from the input, fed as constant 0: ['P4']
+[REVE-SHO-H] WARNING: 3 training channel(s) missing from the input, fed as constant 0: ['P4', 'P2', 'F2']
+drop 3: ['P4', 'P2', 'F2']  warning: [REVE-SHO-H] WARNING: 3 training channel(s) missing from the input, fed as constant 0: ['P4', 'P2', 'F2']
+(c) drop 5 ['P4', 'P2', 'F2', 'PO7', 'FCz']: ValueError: input lacks 5 training channel(s) ['FCz', 'PO7', 'P4', 'P2', 'F2'] (at most 4 can be zero-filled); input has ['Cz', 'AFz', 'Fp1', 'F5', 'F1', 'CP5', '
+  batch 0
+  batch 100
+  batch 200
+  batch 300
+  batch 400
+  batch 500
+  batch 600
+  batch 700
+  batch 800
+  batch 900
+  batch 1000
+(a) max|NeuralBench - Solver(v3, all 32)| over 2 test batches = 0.0
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:301: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  y_pred, y_true = y_pred[mask], y_true[mask]
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+
+(b) 64754 test windows; MEASURED ON TEST SET
+  drop 0 []                         subj-agg 0.1988  single@250 0.0705  cosine vs all-32: mean 1.0000 min 1.0000
+  drop 1 ['P4']                     subj-agg 0.2037  single@250 0.0705  cosine vs all-32: mean 0.9822 min 0.6726
+  drop 3 ['P4', 'P2', 'F2']         subj-agg 0.1963  single@250 0.0706  cosine vs all-32: mean 0.9575 min 0.5471
+wrote results/solver_v3/fallback_test.json
+	Command being timed: "python tools/solver_fallback_test.py --ckpt /dgxa_home/se24ucse119/adi_sub/shoH_best_load.pt --submission-dir submission --solver submission_v3.py --out results/solver_v3"
+	User time (seconds): 7217.65
+	System time (seconds): 83.99
+	Percent of CPU this job got: 662%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:22.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16090020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 349178
+	Minor (reclaiming a frame) page faults: 8434790
+	Voluntary context switches: 200603
+	Involuntary context switches: 51938
+	Swaps: 0
+	File system inputs: 6316144
+	File system outputs: 777416
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

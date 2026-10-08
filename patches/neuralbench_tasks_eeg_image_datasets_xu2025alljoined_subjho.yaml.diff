@@ -1,0 +1,16 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/datasets/xu2025alljoined.yaml	2026-10-02 15:34:04.123375876 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/datasets/xu2025alljoined_subjho.yaml	2026-10-03 19:10:01.380577389 +0530
+@@ -16,7 +16,12 @@
+           max_jobs: 1
+     filter_stimuli:
+       name: QueryEvents
+-      query: "type != 'Image' or label in ['stim_train', 'stim_test']"
++      # Subject-held-out variant (local addition, not upstream). Held-out subjects
++      # 9 12 15 18 (seed 33; 7, 8, 19 excluded) contribute only stim_test trials;
++      # all other subjects contribute only stim_train trials. Test = unseen
++      # subjects x unseen images. source: block is identical to xu2025alljoined.yaml
++      # so the cached events are reused.
++      query: "type != 'Image' or (label == 'stim_train' and subject not in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18']) or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+     split:
+       name: PredefinedSplit
+       test_split_query: "label == 'stim_test'"

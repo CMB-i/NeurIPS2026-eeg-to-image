@@ -1,0 +1,92 @@
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+
+===== REF
+  data.study.filter_stimuli.query: "type != 'Image' or (label == 'stim_train' and subject not in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18']) or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+  data.study.split.test_split_query: "label == 'stim_test'"
+  data.study.split.valid_split_by: 'timeline'
+  data.study.split.valid_split_ratio: 0.2
+  data.study.split.valid_random_state: 33
+  trainer_config.n_epochs: 5
+  trainer_config.limit_train_batches: 6000
+  trainer_config.monitor: 'val/batch_top5_acc'
+  trainer_config.patience: 5
+  data.batch_size: 64
+  train: 16 subjects [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20]  recordings 761  segments 847118  images 16540
+  val  : 16 subjects [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20]  recordings 199  segments 221458  images 16540
+  test :  4 subjects [9, 12, 15, 18]  recordings 64  segments 64754  images 200
+  val fraction of recordings per subject: {1: 0.117, 2: 0.183, 3: 0.25, 4: 0.3, 5: 0.25, 6: 0.283, 7: 0.133, 8: 0.167, 10: 0.167, 11: 0.25, 13: 0.217, 14: 0.167, 16: 0.217, 17: 0.117, 19: 0.283, 20: 0.217}
+  train batches/epoch available 13237; cap 6000 -> 6000 per epoch; expected optimizer steps 5 x 6000 = 30000 (2.27 passes over train)
+  uid: seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-635444c8
+
+===== reve_harness_sealed_a.yaml
+  data.study.filter_stimuli.query: "type != 'Image' or label == 'stim_train' or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+  data.study.split.test_split_query: "label == 'stim_test'"
+  data.study.split.valid_split_by: 'timeline'
+  data.study.split.valid_split_ratio: 0.1
+  data.study.split.valid_random_state: 33
+  trainer_config.n_epochs: 5
+  trainer_config.limit_train_batches: 6000
+  trainer_config.monitor: 'val/batch_top5_acc'
+  trainer_config.patience: 5
+  data.batch_size: 64
+  resolved data.study.source identical to SHO-H's: True
+  full config diff vs SHO-H (REF -> candidate):
+    data.study.filter_stimuli.query: "type != 'Image' or (label == 'stim_train' and subject not in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18']) or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])" -> "type != 'Image' or label == 'stim_train' or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+    data.study.split.valid_split_ratio: 0.2 -> 0.1
+  train: 20 subjects [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]  recordings 1076  segments 1197566  images 16540
+  val  : 20 subjects [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]  recordings 124  segments 138050  images 16538
+  test :  4 subjects [9, 12, 15, 18]  recordings 64  segments 64754  images 200
+  val fraction of recordings per subject: {1: 0.05, 2: 0.067, 3: 0.1, 4: 0.167, 5: 0.133, 6: 0.15, 7: 0.067, 8: 0.033, 9: 0.083, 10: 0.133, 11: 0.15, 12: 0.083, 13: 0.15, 14: 0.067, 15: 0.083, 16: 0.133, 17: 0.083, 18: 0.067, 19: 0.15, 20: 0.117}
+  train batches/epoch available 18712; cap 6000 -> 6000 per epoch; expected optimizer steps 5 x 6000 = 30000 (1.60 passes over train)
+  uid: seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-d69579ce
+
+===== reve_harness_sealed_b.yaml
+  data.study.filter_stimuli.query: "type != 'Image' or label == 'stim_train' or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+  data.study.split.test_split_query: "label == 'stim_test'"
+  data.study.split.valid_split_by: 'timeline'
+  data.study.split.valid_split_ratio: 0.02
+  data.study.split.valid_random_state: 33
+  trainer_config.n_epochs: 4
+  trainer_config.limit_train_batches: 6000
+  trainer_config.monitor: 'val/batch_top5_acc'
+  trainer_config.patience: 5
+  data.batch_size: 64
+  resolved data.study.source identical to SHO-H's: True
+  full config diff vs SHO-H (REF -> candidate):
+    data.study.filter_stimuli.query: "type != 'Image' or (label == 'stim_train' and subject not in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18']) or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])" -> "type != 'Image' or label == 'stim_train' or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+    data.study.split.valid_split_ratio: 0.2 -> 0.02
+    trainer_config.n_epochs: 5 -> 4
+  train: 20 subjects [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]  recordings 1173  segments 1305548  images 16540
+  val  : 13 subjects [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 15, 16, 20]  recordings 27  segments 30068  images 13990
+  test :  4 subjects [9, 12, 15, 18]  recordings 64  segments 64754  images 200
+  val fraction of recordings per subject: {1: 0.017, 2: 0.0, 3: 0.017, 4: 0.05, 5: 0.0, 6: 0.033, 7: 0.033, 8: 0.0, 9: 0.033, 10: 0.067, 11: 0.033, 12: 0.017, 13: 0.05, 14: 0.0, 15: 0.017, 16: 0.05, 17: 0.0, 18: 0.0, 19: 0.0, 20: 0.033}
+  train batches/epoch available 20400; cap 6000 -> 6000 per epoch; expected optimizer steps 4 x 6000 = 24000 (1.18 passes over train)
+  uid: seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-2e1ad546
+	Command being timed: "python /tmp/claude-1316/-dgxa-home-se24ucse119/171929f5-050c-429f-9d02-17c5e90449f4/scratchpad/sealed_dryrun.py REF patches/reve_harness_sealed_a.yaml patches/reve_harness_sealed_b.yaml"
+	User time (seconds): 138.49
+	System time (seconds): 5.53
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:20.85
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5137244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 192
+	Minor (reclaiming a frame) page faults: 1042036
+	Voluntary context switches: 60870
+	Involuntary context switches: 2633
+	Swaps: 0
+	File system inputs: 5944
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

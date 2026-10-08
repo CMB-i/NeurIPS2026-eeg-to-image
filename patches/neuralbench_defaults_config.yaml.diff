@@ -1,0 +1,38 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/defaults/config.yaml.bak	2026-09-25 00:08:54.903604939 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/defaults/config.yaml	2026-10-03 22:38:34.267526450 +0530
+@@ -20,7 +20,7 @@
+   gpus_per_node: 1
+   cpus_per_task: !!python/name:neuralbench.config_manager.N_CPUS
+   job_name: !!python/name:neuralbench.config_manager.PROJECT_NAME
+-  mem_gb: 64
++  mem_gb: 16
+   slurm_constraint: !!python/name:neuralbench.config_manager.SLURM_CONSTRAINT
+   mode: cached
+ trainer_config:
+@@ -28,7 +28,7 @@
+   mode: min
+   patience: 5
+   fast_dev_run: false
+-  n_epochs: 40
++  n_epochs: 5
+   precision: "32-true"
+   gradient_clip_val: 1.0
+   limit_train_batches: null
+@@ -68,13 +68,14 @@
+     scaler: RobustScaler
+     clamp: 20.0
+     infra:
+-      cluster: !!python/name:neuralbench.config_manager.CLUSTER
++      cluster: debug
+       folder: !!python/name:neuralbench.config_manager.CACHE_DIR
+-      keep_in_ram: true
++      keep_in_ram: false
+       slurm_partition: !!python/name:neuralbench.config_manager.SLURM_PARTITION
+       timeout_min: 180
+       gpus_per_node: 1
+-      cpus_per_task: 10
++      cpus_per_task: 2
++      mem_gb: 16
+       min_samples_per_job: 8
+   channel_positions:
+     n_spatial_dims: 3

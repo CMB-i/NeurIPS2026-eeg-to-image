@@ -1,0 +1,45 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+data:
+  channel_positions:
+    # REVE's pretrained position bank is in MNE head-frame metres.
+    normalize: false
+brain_model_config:
+  =replace=: true
+  name: NtReve
+  from_pretrained_name: brain-bzh/reve-base
+  channel_mapping: !include channel_mappings/reve.json
+downstream_model_wrapper:
+  model_output_key: null
+  aggregation: mean
+  probe_config: linear
+  # transformer.layers.*.0.{to_qkv,to_out}, as in the REVE paper
+  lora_target_modules:
+    - to_qkv
+    - to_out
+
+# Paper config (El Ouahidi et al. NeurIPS 2025): StableAdamW, warmup + ReduceOnPlateau, attn-pool or flatten + Linear head, 2-step (linear probe then LoRA on QKVO); most downstream hyperparams unspecified.
+
+# CLIP+MSE variant (SHO-7): only the loss differs from reve_harness.yaml.
+# Weighted MultiLoss, 0.25 x ClipLoss (unchanged SHO-H settings) + 0.75 x MSELoss (Meta-style recipe).
+# =replace= is required: the task config's loss is a ClipLoss dict that would otherwise deep-merge.
+# Caveats: MSE acts on raw DINOv2 targets (no target_scaler); with norm_kind y and fixed
+# temperature the prediction norm sets the CLIP logit scale, and MSE pulls it toward ||y||.
+loss:
+  =replace=: true
+  name: MultiLoss
+  losses:
+    clip:
+      name: ClipLoss
+      norm_kind: y
+      temperature: false
+      symmetric: false
+    mse:
+      name: MSELoss
+  weights:
+    clip: 0.25
+    mse: 0.75

@@ -1,0 +1,14 @@
+Benchopt is running!
+Loading objective, datasets and solvers.../dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+ done.
+Simulated[n_chans=63,n_images=20,n_outputs=1536,n_test=120,n_times=256,n_train=300,sfreq=256.0]     
+  |--Image-decoding[training=False]                                                                 
+No seed was specified. Selected global seed: 0
+Using default location ~/mne_data for REVE positions...
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/joblib/_store_backends.py:217: FutureWarning: Unable to cache to disk: failed to pickle output. In version 1.5 this will raise an exception. Exception: Can't pickle <class 'benchopt_benchmarks.image_decoding.solvers.submission.HarnessReve'>: it's not found as benchopt_benchmarks.image_decoding.solvers.submission.HarnessReve.
+  warnings.warn(
+[1;34m    |--REVE-SHO-H:[0m [1;32mdone[0m                                                                             
+[1;32mSaving result in: tracks/image_decoding/outputs/sealedA_check_63ch.parquet[0m                          

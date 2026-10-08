@@ -1,0 +1,28 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py.bak	2026-10-03 18:51:07.616043453 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py	2026-10-03 19:08:18.098707114 +0530
+@@ -164,6 +164,10 @@
+ 
+     def _collate_outputs(self, outputs, batch, dataloader_idx):
+         y_pred, y_true = outputs
++        # PATCH: keep every 8th batch only (OOM at 324k test segments on 16 GB)
++        self._nb = getattr(self, "_nb", -1) + 1
++        if self._nb % 8 != 0:
++            return
+         full = self.full_outputs[dataloader_idx]
+ 
+         full["y_pred"].append(y_pred.cpu())
+@@ -207,6 +211,14 @@
+             y_true = torch.cat(full["y_true"], dim=0)
+ 
+             subjects_pred = full["subject"]
++            # PATCH: log subject coverage (checks the every-8th-batch subsample)
++            LOGGER.info(
++                "[%s] segments per subject (n_subjects=%d, n=%d): %s",
++                step_name,
++                len(set(subjects_pred)),
++                len(subjects_pred),
++                pd.Series(subjects_pred).value_counts().sort_index().to_dict(),
++            )
+             if "text" in full.keys():
+                 groups_pred = full["text"]
+             else:

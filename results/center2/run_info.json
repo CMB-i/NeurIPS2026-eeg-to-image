@@ -1,0 +1,12 @@
+{
+ "seed": 0,
+ "runs": {
+  "SHO-H-s33": "/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,eval_only=True,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregat...1039-3caa0423",
+  "SHO-H-s34": "/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,eval_only=True,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregat...1043-c33b674f"
+ },
+ "tau": {
+  "SHO-H-s33": 0.14369083157706272,
+  "SHO-H-s34": 0.1471612088854139,
+  "ENS[SHO-H-s33+SHO-H-s34]": 0.16697957820689163
+ }
+}

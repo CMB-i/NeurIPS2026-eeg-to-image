@@ -1,0 +1,12 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/model_factory.py.bak	2026-10-03 17:44:31.531575537 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/model_factory.py	2026-10-03 17:44:41.035748034 +0530
+@@ -301,6 +301,9 @@
+             n_outputs,
+             input_channel_names=dataset_ch_names,
+         )
++        # PATCH: reload full wrapped checkpoint (backbone + probe) after wrapping
++        if pretrained_weights_fname is not None:
++            brain_model = load_checkpoint(brain_model, pretrained_weights_fname, LOGGER)
+ 
+     # 5) Log model summary. torchinfo adds up the memory of everything in
+     # ``input_data``, so anything that is not a tensor (``ch_names``) has to

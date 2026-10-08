@@ -1,0 +1,22 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/config.yaml.pre-maxjobs	2026-10-01 10:07:40.806638729 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/tasks/eeg/image/config.yaml	2026-10-02 19:29:44.437056225 +0530
+@@ -8,6 +8,11 @@
+   study:
+     source:
+       name: Gifford2022Large
++      timelines:
++        infra:
++          backend: ProcessPool
++          folder: !!python/name:neuralbench.config_manager.CACHE_DIR
++          max_jobs: 1
+     split:
+       name: PredefinedSplit
+       test_split_query: null
+@@ -22,6 +27,7 @@
+     layers: 0.6667
+     token_aggregation: mean
+     imsize: 518
++    batch_size: 8
+     aggregation: trigger
+     infra:
+       cluster: !!python/name:neuralbench.config_manager.CLUSTER

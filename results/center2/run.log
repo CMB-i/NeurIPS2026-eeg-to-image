@@ -1,0 +1,189 @@
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:301: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  y_pred, y_true = y_pred[mask], y_true[mask]
+train batches: 100, distinct subjects per batch median 16 (min 13, max 16)
+guard thresholds tau (median train-batch mean pairwise cosine): {
+ "SHO-H-s33": {
+  "n_batches": 100,
+  "median": 0.14369083157706272,
+  "min": 0.10828576108037295,
+  "max": 0.17835952295208563
+ },
+ "SHO-H-s34": {
+  "n_batches": 100,
+  "median": 0.1471612088854139,
+  "min": 0.11636258371531076,
+  "max": 0.1828218246924706
+ },
+ "ENS[SHO-H-s33+SHO-H-s34]": {
+  "n_batches": 100,
+  "median": 0.16697957820689163,
+  "min": 0.1291526311460529,
+  "max": 0.20516935268381137
+ }
+}
+order orig        : 64-row blocks with 1 subject 0.997, 2 subjects 0.003, >2 0.000
+order shuffle-all : 64-row blocks with 1 subject 0.000, 2 subjects 0.000, >2 1.000
+order interleave  : 64-row blocks with 1 subject 0.001, 2 subjects 0.998, >2 0.001
+  SHO-H-s33    1 baseline                         subj-agg 0.1988  single 0.0705
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    2 ema-0.9 / orig                   subj-agg 0.2663  single 0.0716
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    3 ema-0.9 / shuffle-all            subj-agg 0.1813  single 0.0695
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    4 ema-0.9 / interleave             subj-agg 0.2138  single 0.0703
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    5a guarded batch64 / orig          subj-agg 0.2000  single 0.0726  centered 0.987
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    5b guarded batch64 / shuffle-all   subj-agg 0.1887  single 0.0688  centered 0.709
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    5c guarded batch64 / interleave    subj-agg 0.1425  single 0.0707  centered 0.909
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    ref batch64 unguarded / orig       subj-agg 0.2763  single 0.0726
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    ref batch64 unguarded / shuffle-all subj-agg 0.1813  single 0.0689
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    ref batch64 unguarded / interleave subj-agg 0.2200  single 0.0706
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    6 ema-0.8 / orig                   subj-agg 0.2738  single 0.0721
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s33    6 ema-0.95 / orig                  subj-agg 0.2600  single 0.0711
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    1 baseline                         subj-agg 0.1800  single 0.0692
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    2 ema-0.9 / orig                   subj-agg 0.2688  single 0.0721
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    3 ema-0.9 / shuffle-all            subj-agg 0.1688  single 0.0702
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    4 ema-0.9 / interleave             subj-agg 0.2113  single 0.0710
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    5a guarded batch64 / orig          subj-agg 0.2663  single 0.0732  centered 0.999
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    5b guarded batch64 / shuffle-all   subj-agg 0.1562  single 0.0695  centered 0.836
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    5c guarded batch64 / interleave    subj-agg 0.1425  single 0.0713  centered 0.970
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    ref batch64 unguarded / orig       subj-agg 0.2700  single 0.0732
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    ref batch64 unguarded / shuffle-all subj-agg 0.1787  single 0.0693
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    ref batch64 unguarded / interleave subj-agg 0.2100  single 0.0713
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    6 ema-0.8 / orig                   subj-agg 0.2700  single 0.0721
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  SHO-H-s34    6 ema-0.95 / orig                  subj-agg 0.2675  single 0.0719
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 1 baseline                         subj-agg 0.1925  single 0.0720
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 2 ema-0.9 / orig                   subj-agg 0.3162  single 0.0749
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 3 ema-0.9 / shuffle-all            subj-agg 0.1737  single 0.0715
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 4 ema-0.9 / interleave             subj-agg 0.2100  single 0.0738
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 5a guarded batch64 / orig          subj-agg 0.3225  single 0.0752  centered 0.988
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 5b guarded batch64 / shuffle-all   subj-agg 0.1912  single 0.0707  centered 0.750
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 5c guarded batch64 / interleave    subj-agg 0.2188  single 0.0733  centered 0.913
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] ref batch64 unguarded / orig       subj-agg 0.3200  single 0.0753
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] ref batch64 unguarded / shuffle-all subj-agg 0.1787  single 0.0706
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] ref batch64 unguarded / interleave subj-agg 0.2150  single 0.0734
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 6 ema-0.8 / orig                   subj-agg 0.3137  single 0.0752
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+  ENS[SHO-H-s33+SHO-H-s34] 6 ema-0.95 / orig                  subj-agg 0.3088  single 0.0745
+
+test 64-row block similarity vs tau (diagnostic, not used to set tau):
+                   model       order  median_sim  frac_above_tau    tau
+               SHO-H-s33        orig      0.2131          0.9872 0.1437
+               SHO-H-s33 shuffle-all      0.1508          0.7095 0.1437
+               SHO-H-s33  interleave      0.1697          0.9091 0.1437
+               SHO-H-s34        orig      0.2247          0.9990 0.1472
+               SHO-H-s34 shuffle-all      0.1600          0.8360 0.1472
+               SHO-H-s34  interleave      0.1806          0.9704 0.1472
+ENS[SHO-H-s33+SHO-H-s34]        orig      0.2423          0.9881 0.1670
+ENS[SHO-H-s33+SHO-H-s34] shuffle-all      0.1763          0.7500 0.1670
+ENS[SHO-H-s33+SHO-H-s34]  interleave      0.1956          0.9130 0.1670
+
+FULL test (64754 segs), MEASURED ON TEST SET; cells = subject-agg top5 / single-trial top5@250 [fraction of batches centered]
+model                                             SHO-H-s33               SHO-H-s34 ENS[SHO-H-s33+SHO-H-s34]
+variant                                                                                                     
+1 baseline                                  0.1988 / 0.0705         0.1800 / 0.0692          0.1925 / 0.0720
+2 ema-0.9 / orig                            0.2663 / 0.0716         0.2688 / 0.0721          0.3162 / 0.0749
+3 ema-0.9 / shuffle-all                     0.1813 / 0.0695         0.1688 / 0.0702          0.1737 / 0.0715
+4 ema-0.9 / interleave                      0.2138 / 0.0703         0.2113 / 0.0710          0.2100 / 0.0738
+5a guarded batch64 / orig            0.2000 / 0.0726 [0.99]  0.2663 / 0.0732 [1.00]   0.3225 / 0.0752 [0.99]
+5b guarded batch64 / shuffle-all     0.1887 / 0.0688 [0.71]  0.1562 / 0.0695 [0.84]   0.1912 / 0.0707 [0.75]
+5c guarded batch64 / interleave      0.1425 / 0.0707 [0.91]  0.1425 / 0.0713 [0.97]   0.2188 / 0.0733 [0.91]
+ref batch64 unguarded / orig                0.2763 / 0.0726         0.2700 / 0.0732          0.3200 / 0.0753
+ref batch64 unguarded / shuffle-all         0.1813 / 0.0689         0.1787 / 0.0693          0.1787 / 0.0706
+ref batch64 unguarded / interleave          0.2200 / 0.0706         0.2100 / 0.0713          0.2150 / 0.0734
+6 ema-0.8 / orig                            0.2738 / 0.0721         0.2700 / 0.0721          0.3137 / 0.0752
+6 ema-0.95 / orig                           0.2600 / 0.0711         0.2675 / 0.0719          0.3088 / 0.0745
+	Command being timed: "python tools/center_robustness2.py --run SHO-H-s33=/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,eval_only=True,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregat...1039-3caa0423 --run SHO-H-s34=/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,eval_only=True,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregat...1043-c33b674f --train-emb results/center2/train_emb.npz --out results/center2 --seed 0"
+	User time (seconds): 209.76
+	System time (seconds): 67.49
+	Percent of CPU this job got: 188%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:27.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5889128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9502
+	Minor (reclaiming a frame) page faults: 24703400
+	Voluntary context switches: 80493
+	Involuntary context switches: 9023
+	Swaps: 0
+	File system inputs: 1592776
+	File system outputs: 720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

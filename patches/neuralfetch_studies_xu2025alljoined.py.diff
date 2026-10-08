@@ -1,0 +1,11 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralfetch/studies/xu2025alljoined.py.bak	2026-10-02 17:32:57.755653097 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralfetch/studies/xu2025alljoined.py	2026-10-02 17:32:57.767653312 +0530
+@@ -191,6 +191,8 @@
+         # stimulus presentation defined in the study as 100ms
+         events_df["duration"] = 0.1
+         events_df["type"] = "Image"
++        # drop trials whose marker time collides with another (ambiguous image)
++        events_df = events_df[~events_df.duplicated(subset=["start"], keep=False)].reset_index(drop=True)
+         events_df[["label", "value", "deleted", "orig_index"]] = events_df[
+             "description"
+         ].str.split(",", expand=True)

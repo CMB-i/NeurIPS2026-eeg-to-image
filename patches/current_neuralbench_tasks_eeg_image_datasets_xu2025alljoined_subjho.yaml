@@ -1,0 +1,32 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+data:
+  study:
+    =replace=: true
+    source:
+      name: Xu2025Alljoined
+      timelines:
+        infra:
+          backend: ProcessPool
+          folder: CACHE_DIR
+          max_jobs: 1
+    filter_stimuli:
+      name: QueryEvents
+      # Subject-held-out variant (local addition, not upstream). Held-out subjects
+      # 9 12 15 18 (seed 33; 7, 8, 19 excluded) contribute only stim_test trials;
+      # all other subjects contribute only stim_train trials. Test = unseen
+      # subjects x unseen images. source: block is identical to xu2025alljoined.yaml
+      # so the cached events are reused.
+      query: "type != 'Image' or (label == 'stim_train' and subject not in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18']) or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+    split:
+      name: PredefinedSplit
+      test_split_query: "label == 'stim_test'"
+      col_name: split
+      valid_split_by: timeline
+      valid_split_ratio: 0.2
+      valid_random_state: 33
+  summary_columns: [filepath]

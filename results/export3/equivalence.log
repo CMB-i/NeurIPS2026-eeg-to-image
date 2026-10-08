@@ -1,0 +1,36 @@
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+  test batch 0: X (64, 32, 120) done
+  test batch 1: X (64, 32, 120) done
+max|NeuralBench - Solver| plain        = 0.0
+max|NeuralBench - Solver| shuffled     = 0.0
+max|NeuralBench - Solver| decorated63  = 0.0
+missing channel: ValueError as expected: input lacks 1 training channel(s) ['Cz']; input has ['FCz', 'AFz', 'Fp1', 'F5', 'F1', 'CP5', 'CP3', 'CP1', 'P1', 'P3', '
+channel names used (dataset order): ['Cz', 'FCz', 'AFz', 'Fp1', 'F5', 'F1', 'CP5', 'CP3', 'CP1', 'P1', 'P3', 'P5', 'P7', 'PO7', 'PO3', 'O1', 'Pz', 'POz', 'Oz', 'O2', 'PO4', 'PO8', 'P8', 'P6', 'P4', 'P2', 'CP2', 'CP4', 'CP6', 'F2', 'F6', 'Fp2']
+	Command being timed: "python tools/solver_equivalence.py --ckpt /dgxa_home/se24ucse119/adi_sub/sealedA_s33_load.pt --submission-dir /dgxa_home/se24ucse119/submission_sealedA_s33"
+	User time (seconds): 189.51
+	System time (seconds): 35.05
+	Percent of CPU this job got: 61%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:02.85
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6419180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6339
+	Minor (reclaiming a frame) page faults: 5061803
+	Voluntary context switches: 129204
+	Involuntary context switches: 7387
+	Swaps: 0
+	File system inputs: 4631552
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
