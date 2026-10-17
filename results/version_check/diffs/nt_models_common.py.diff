@@ -1,0 +1,42 @@
+--- x031/neuraltrain-0.3.1/neuraltrain/models/common.py	2026-09-10 11:41:21.123058800 +0530
++++ x040/neuraltrain-0.4.0/neuraltrain/models/common.py	2026-10-10 06:24:32.038286700 +0530
+@@ -20,6 +20,8 @@
+ 
+ INVALID_POS_VALUE = -0.1  # See ns.extractors.ChannelPositions.INVALID_VALUE
+ 
++_T = tp.TypeVar("_T")
++
+ 
+ def parse_bipolar_name(name: str) -> tuple[str, str] | None:
+     """Split a bipolar channel name into its anode and cathode.
+@@ -34,6 +36,30 @@
+     return None
+ 
+ 
++def resolve_with_anode_fallback(
++    name: str,
++    lookup: tp.Callable[[str], _T | None],
++) -> tuple[_T | None, bool]:
++    """Resolve *name* through *lookup*, retrying with the anode if it fails.
++
++    Shared by the EEG foundation-model wrappers (LaBraM, REVE):
++    bipolar names (CHB-MIT, SleepEDF) are absent from every model vocabulary,
++    so the anode stands in for the pair.  *lookup* owns the vocabulary and the
++    case policy and returns ``None`` for an unknown name.
++
++    Returns ``(value, used_anode)``, where *used_anode* is ``True`` only when
++    the value was resolved from the anode rather than from *name* itself.
++    """
++    value = lookup(name)
++    if value is not None:
++        return value, False
++    pair = parse_bipolar_name(name)
++    if pair is None:
++        return None, False
++    anode_value = lookup(pair[0])
++    return anode_value, anode_value is not None
++
++
+ def compute_temporal_adjustment(n_times: int, patch_size: int) -> tuple[int, int]:
+     """Compute how to align *n_times* to a multiple of *patch_size*.
+ 

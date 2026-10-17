@@ -1,0 +1,22 @@
+CompetSolver base: <class 'object'>
+Using default location ~/mne_data for REVE positions...
+[REVE-SHO-H] WARNING: 1 channel(s) matched ignoring case (input -> training): [('Afz', 'AFz')]
+meta ch_names (shuffled, 'Afz'): ['P7', 'Fp2', 'P2', 'CP6', 'O2', 'F2', 'P1', 'P3', 'CP5', 'CP4', 'F5', 'Afz', 'Fp1', 'PO4', 'P4', 'P8', 'PO3', 'PO7', 'O1', 'CP2', 'Oz', 'Pz', 'P6', 'P5', 'PO8', 'F1', 'CP1', 'FCz', 'POz', 'Cz', 'CP3', 'F6']
+warnings: ["[REVE-SHO-H] WARNING: 1 channel(s) matched ignoring case (input -> training): [('Afz', 'AFz')]"]
+casefold pairs: [('Afz', 'AFz')] | missing: []
+B=64  out shape (64, 1536) dtype torch.float32 finite=True nan=0 inf=0 norm mean 27.916
+B=3   out shape (3, 1536) dtype torch.float32 finite=True nan=0 inf=0 norm mean 25.687
+B=1   out shape (1, 1536) dtype torch.float32 finite=True nan=0 inf=0 norm mean 22.828
+B=3 vs first 3 of B=64: max|diff| = 2.86102294921875e-06
+B=1 vs sample 0 of B=64: max|diff| = 2.1457672119140625e-06
+B=1 vs sample 0 of B=64: torch.equal = False
+B=1 sample 17 vs B=64 row 17: max|diff| = 1.6093254089355469e-06
+B=1 sample 63 vs B=64 row 63: max|diff| = 5.424022674560547e-06
+repeat call B=64 bit-identical: True
+Using default location ~/mne_data for REVE positions...
+shuffled+'Afz' vs training-order exact names: max|diff| = 0.0
+Using default location ~/mne_data for REVE positions...
+[REVE-SHO-H] WARNING: 1 channel(s) matched ignoring case (input -> training): [('Afz', 'AFz')]
+meta sfreq=256,n_times=256 (input still 120 samples): warnings ["[REVE-SHO-H] WARNING: 1 channel(s) matched ignoring case (input -> training): [('Afz', 'AFz')]"]; max|diff| vs 120 Hz meta = 0.0
+input with 256 samples: out shape (64, 1536), finite=True
+wall 0:18.20 maxrss 2182584kB

@@ -35,9 +35,13 @@ Every failure we hit, in the order we hit it. Check here before debugging someth
 | 29 | benchopt Simulated run: our Solver raises `input lacks N training channel(s)` | Simulated names its channels Fp1… (first 32 10-10 names), not the Emotiv set; also a width check when `n_outputs`≠1536 | expected deliberate behaviour; test with real names (`tools/solver_equivalence.py`) |
 | 30 | Codabench run shows "Running" for a long time / red cancel button | queue wait; the red button cancels the submission | wait; if cancelled by accident, re-upload (a cancelled run does not cost a new score, scores were identical on re-upload) |
 | 31 | `git`: `fatal: not a git repository` on the DGX | repo was a plain copy | local `git init` done 2026-10-07 (commits 886b300 → fbabb63), no remote; reconcile with GitHub from the Mac before pushing |
-
 | 32 | Risk: our Solver would count channel "AFz" as missing | raw Emotiv EDFs label it "Afz" (61 of 62 sampled files); the Xu2025 loader renames it "AFz". A sealed loader that skips the rename gives a case mismatch, and the strict Solver would raise | `submission/submission_v3.py`: exact match first, then `casefold` match with a warning; 1–4 still-missing channels zero-filled with a warning, ≥5 raise; names colliding after casefold raise |
 | 33 | Determinism question for the audit | rerun of an identical config needs a new uid (see #24) | rerun of SEALED-A-s33 (job 26077) reproduced `best.ckpt` bit for bit (sha256 `47fd1c69…0114`, same node dgxa); other nodes/GPUs untested |
+| 34 | A pasted command with `# comment` after it fails or runs the comment words as arguments | zsh does not treat `#` as a comment in an interactive shell | paste commands only |
+| 35 | Four "seeds" give identical scores | with `-c` loading every used weight, `NB_SEED` changes only an unused tensor; data seed is fixed | replicate with a different data seed or different init weights |
+| 36 | `rsync` without excludes overwrote the Mac master docs with older DGX copies | DGX docs lag the Mac masters | `git checkout -- <the five docs>`; keep the excludes |
+| 37 | Codabench upload of a 1 GB zip fails during transfer | size or timeout on a slow link (260-500 MB zips upload fine) | drop it, or upload from campus |
+| 38 | `pip index versions neuralbench` shows only 0.0.1 | wrong venv or index | `conda activate neuralbench`, then `--index-url https://pypi.org/simple` |
 
 ## Useful commands
 

@@ -1,0 +1,1 @@
+python tools/ensemble_eval.py --run AUG-1-s35=/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run\,1/seed=35\,task_name=image\,dummy.harness_aug=aug1\,save_test_predictions=True\,brain_model_output_size=1536\,downstream_model_wrapper....973-705da2b5 --no-center AUG-1-s35 --csv results/closeout1/aug1_s35_full.csv 

@@ -50,7 +50,7 @@ Numbers marked (1/8) come from the NeuralBench test stage, which keeps every 8th
 | SHO-5 | **10 epochs** (`reve_harness_ep10`; also stretches OneCycle) | 0.1663 | 0.0659 | +2.7 pts on the 1/8 subsample, but on the full test set 0.1925 vs SHO-H s33 0.1988 → not a real gain (1 seed) |
 | SHO-6 | symmetric CLIP + learned temperature (exp(T)=6.58) | 0.1363 | 0.0652 | no gain |
 | SHO-7 | CLIP 0.25 + MSE 0.75 | 0.1000 | 0.0581 | worse |
-| AUG-1 | train-time augmentation (channel dropout 0.10, shift ±10/200, noise 0.05) | pending | pending | seeds 33 (26212), 34 (26213), 35 (26221). Rule (full-test subject-agg, 2-seed mean): keep if ≥ 0.219 and each seed > 0.180; drop if < 0.209; else s35/s36 decide |
+| AUG-1 | train-time augmentation (channel dropout 0.10, shift ±10/200, noise 0.05) | 0.145 / 0.130 / 0.134 | 0.0699 / 0.0671 / 0.0662 | **DROP.** Full-test subject-agg 0.1700 / 0.17375 / 0.1762 (mean 0.1733) vs SHO-H 0.1888. Rule gave DROP on the s33/s34 mean |
 
 **The 1/8 subsample is noisy** (every 8th batch). For decisions prefer the full-test subject-agg scored from saved
 predictions: SHO-H s33 0.1988, s34 0.1800; SHO-3 0.1625; SHO-4 0.1988; SHO-5 0.1925. All of SHO-3/4/5 are inside
@@ -73,11 +73,11 @@ the SHO-H range once the full test set is used.
 | Global mean centering, s33 | 0.1825 | 0.0693 |
 | Running mean (decay 0.9), saved order / shuffled, s33 | 0.2663 / 0.1813 | 0.0716 / 0.0695 |
 
-All centering numbers are measured on the test set (no held-out selection). Reading: centering removes a
-per-subject embedding offset, so it only helps when each batch comes from one subject. The public pipeline gives
-batches of consecutive trials of one recording (93.8% of 64-row blocks are single-recording); the sealed batch
-order is unknown, and whether the method is allowed under "do not train" is unasked. Weight soups and plain
-ensembles are dropped.
+All centering numbers are measured on the test set (no held-out selection). Centering removes a per-subject embedding
+offset, so it only helps when each batch comes from one subject. The official FAQ (starter kit `a66bc23`, 2026-10-15) says
+sealed examples are shuffled and may mix participants, and that statistics of the current `predict` batch are allowed but no
+state across calls. The shuffled rows above are therefore the relevant ones: **centering gives no gain and is not used.**
+Weight soups and plain ensembles are dropped.
 
 ## Sealed-A retrains (train on all 20 subjects, 10% validation; test subjects are now seen)
 
@@ -93,7 +93,35 @@ Mean over seeds 33/34/35: 0.263. Not comparable with SHO-H (test subjects seen i
 **Determinism:** the rerun of seed 33 reproduced the checkpoint bit for bit on the same node (dgxa) and software.
 Untested: a different GPU/node. This is our strongest evidence for the ±2σ audit; σ itself comes from the seed spread above.
 
-## Solver fallback (v3, not shipped by default)
+## THINGS-H-ep10 (10 epochs on THINGS-EEG2)
+
+Single-trial 0.3864 vs 0.3858 (THINGS-H); subject-agg 0.7910 vs 0.7660; best epoch 5; 4h40. No warm-up gain, not exported.
+
+## THINGS-INIT (THINGS-H weights as init for Xu2025 subject-held-out)
+
+Full-test subject-agg 0.1975 for all four "seeds"; baseline SHO-H 0.1888 (sd 0.0095). AMBIGUOUS, not adopted.
+The four runs are effectively one replicate: with `-c` loading every weight the model uses, `NB_SEED` changes only an unused
+tensor (s33/s34 bit-identical apart from `final_layer.2.weight`, likewise s35/s36). The 63-channel `bank_positions` is skipped
+on the shape mismatch, so the 32 Xu2025 positions are kept. The gated sealed jobs did not train.
+
+## L2-normalising embeddings before the subject-level average (SHO-H, full test)
+
+s33 0.1988 → 0.1937, s34 0.1800 → 0.1750, s36 0.1875 → 0.1787 (mean −0.0063). Single-trial unchanged. Raw averaging stays.
+
+## Loader and version checks
+
+- Our collision patch and upstream PR #276 keep identical events in all 1,520 recordings: the test set is unchanged (64,754 segments, 200 images).
+- neuralbench 0.4.0 (released Oct 10) feeds `predict` the same preprocessing values. If an audit used it: the checkpoint monitor
+  default changes to `val/batch_inv_norm_rank_mean`, and Xu2025 comes from NEMAR (`nm000134`) with a rewritten loader (segments
+  unmeasured). Full report: `results/version_check/`.
+
+## Queued on the DGX (2026-10-16)
+
+wd03, bs128, bs256 (seeds 33/34; bs128/bs256 may OOM on small MIG slices; bs256 also takes 0.55× the optimizer steps), gated
+seeds 35/36 and a gated sealed retrain, one REVE-large seed. PROMISING if the 2-seed mean ≥ 0.209 and each seed > 0.190 against
+SHO-H 0.1888. Verdicts will be in `results/week1/SUMMARY.md`.
+
+## Solver v3 (the day-1 sealed upload)
 
 Zero-filling missing channels, SHO-H s33 weights, full test set (measured on test):
 
@@ -109,13 +137,15 @@ names case-insensitively for this reason.
 
 ## Codabench warm-up uploads
 
-(From the user's own screenshots/notes; the DGX registry rows EXPORT-1/2 and B04 still need these scores.)
-
-| Submission | Top-5 | Top-1 | Notes |
-|---|---|---|---|
-| shoH_submission(_v2) (Xu2025-trained, 32 ch) | 0.0471 | 0.0105 | v1 = v2; format check; hardware mismatch |
-| things_submission (THINGS-H epoch 3, 63 ch) | 0.38 (single-trial; 0.15 top-1; 477 s) | | rank 13; matches local 0.3858 |
-| Adi (REVE, `-m reve --force`) | 0.30 | | rank 14, as reported by Adi |
+| Submission | Board score | Notes |
+|---|---|---|
+| shoH_submission(_v2) (Xu2025-trained, 32 ch) | 0.0471 top-5 / 0.0105 top-1 | format check; hardware mismatch (earlier board view) |
+| things_submission (THINGS-H epoch 3, 63 ch) | 0.38 single-trial (0.15 top-1; 477 s); Score column 0.84 (×3 uploads, repeatable) | local single-trial 0.3858. The Score column's exact metric is unconfirmed (our local subject-agg was 0.766) |
+| zA: THINGS-H + THINGS-H-ep10 ensemble | Score 0.86 | +0.02 over the single model |
+| zB: teammate's `reve_full` weights | Score 1.00 | metric saturated (top rows all 1.0); training unknown, likely leaked |
+| sealedA_s33_v3 (Xu2025-trained, 32 ch) | Score 0.09 | format check: Solver v3 ran on the real worker without error |
+| zC (all four, 1 GB) | not uploaded | upload failed during transfer; dropped |
+| Adi (REVE, `-m reve --force`) | 0.30, rank 14 | as reported by Adi |
 
 ## Observations
 
@@ -123,8 +153,8 @@ names case-insensitively for this reason.
 - Seed-to-seed spread on subject-agg ≈ ±0.01 (n=4); gaps under ~3 pts need replication.
 - The sealed score aggregates repeats within each subject (subject-agg), so the selection metric is subject-agg;
   single-trial is only a secondary check. (Earlier note that averaging repeats "does not transfer" was wrong.)
-- Hyperparameter tuning of the full fine-tune has plateaued; the remaining untested levers are train-time
-  augmentation (AUG-1) and the centering question.
+- Hyperparameter tuning of the full fine-tune has plateaued. AUG-1 and centering are closed (see above). Open: the week-1
+  queue (weight decay, batch size, REVE-large), results in `results/week1/SUMMARY.md`.
 - THINGS-EEG2 holds the same pictures as Xu2025 (16,740 of 16,749 files identical). The 200 Xu2025 test images are
   exactly the 200 THINGS-EEG2 test images, and none of them is in THINGS train. So THINGS-EEG2 adds subjects, not
   images, and training on its train split would not leak our Xu2025 test images. Prior evidence (EXP-B) says

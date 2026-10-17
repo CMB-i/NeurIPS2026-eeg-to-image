@@ -1,0 +1,15 @@
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+reve_harness_sealed_a: uid seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-d69579ce
+    folder /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-d69579ce
+    exists: True  monitor='val/batch_top5_acc' mode='max'
+reve_harness_sealed_final: uid seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-d69579ce
+    folder /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...923-d69579ce
+    exists: True  monitor='val/batch_top5_acc' mode='max'
+flat keys: sealed_a 803, sealed_final 803; differing keys: 0
+sealed_a(rebuilt) vs SEALED-A-s33 config.yaml as run: 194 differing keys: augmentation, brain_model_name, compute_class_weights, data.channel_positions.aggregation, data.channel_positions.allow_missing, data.channel_positions.event_types, data.channel_positions.factor, data.channel_positions.frequency, data.channel_positions.infra.cluster, data.channel_positions.infra.conda_env, data.channel_positions.infra.cpus_per_task, data.channel_positions.infra.folder, data.channel_positions.infra.forbid_single_item_computation, data.channel_positions.infra.gpus_per_node, data.channel_positions.infra.job_name
+sealed_final vs SEALED-A-s33 config.yaml as run: 194 differing keys: augmentation, brain_model_name, compute_class_weights, data.channel_positions.aggregation, data.channel_positions.allow_missing, data.channel_positions.event_types, data.channel_positions.factor, data.channel_positions.frequency, data.channel_positions.infra.cluster, data.channel_positions.infra.conda_env, data.channel_positions.infra.cpus_per_task, data.channel_positions.infra.folder, data.channel_positions.infra.forbid_single_item_computation, data.channel_positions.infra.gpus_per_node, data.channel_positions.infra.job_name

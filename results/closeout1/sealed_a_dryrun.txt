@@ -1,0 +1,7 @@
+resolved uid (seed 33, -m reve_harness_sealed_a, no --dataset): 923-d69579ce | dummy: {} | harness_aug: None
+matches SEALED-A-s33 folder name exactly: True
+config diff vs SEALED-A-s33's saved config.yaml (963 keys): 4 differing keys
+   data.neuro.baseline: '[0.0, 0.2]' -> '(0.0, 0.2)'
+   data.neuro.filter: '[0.1, 75.0]' -> '(0.1, 75.0)'
+   data.neuro.picks: "['eeg']" -> "('eeg',)"
+   data.target.device: 'cuda' -> 'cpu'

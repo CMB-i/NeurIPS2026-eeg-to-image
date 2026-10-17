@@ -1,8 +1,11 @@
-# Sealed-phase retrain (DRAFT, 2026-10-06)
+# Sealed-phase retrain (2026-10-18)
 
-Status: **prepared, not run.** The recipe is not decided. Every value marked UNKNOWN still has to be settled
-before the sealed phase (Oct 28 – Nov 21, 2026, `starter_kit/codabench/pages/timeline.md:13`).
-Registry row: `PREP-SEALED-1`. Dry-run evidence: `results/prep_sealed1/`.
+Status: **recipe decided 2026-10-15: `reve_harness_sealed_final`, seed 33** (explicit `monitor: val/batch_top5_acc`;
+same uid as SEALED-A-s33 on neuralbench 0.3.1). SEALED-A-s33 is trained and exported
+(`sealedA_s33_v3_submission.zip`, sha256 `2bf85b37d40d6fbbdcc6b424c546fe603be7bccf7a078354c1fb41611ab9cec7`; `best.ckpt`
+sha256 `47fd1c69…0114`; both backed up outside git). **Final audit retrain from a recorded commit hash: pending.**
+Commit hash of the final run: _to be filled in_. Sealed phase: Oct 28 – Nov 21, 2026.
+Registry rows: `PREP-SEALED-1`, `SEALED-A-*`, `SEALED-FINAL-s33`. Dry-run evidence: `results/prep_sealed1/`, `results/sealed_final/`.
 
 ## Code version
 

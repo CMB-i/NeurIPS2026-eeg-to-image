@@ -1,0 +1,8 @@
+run,group,job,status,n_full,every8_subj_agg,full_subj_agg,full_single250,expected,control_ok,uid_folder,health
+SHO-H-s33,control,,ok,64754,0.152500,0.198750,0.070451,0.1988,True,.1039-3caa0423,
+SHO-H-s34,control,,ok,64754,0.130000,0.180000,0.069231,0.1800,True,.1043-c33b674f,
+SHO-H-s36,control,,ok,64754,0.138750,0.187500,0.070621,0.1875,True,..950-9273d9ee,
+THINGS-INIT-s33,things_init,26833,ok,64754,0.141250,0.197500,0.069540,,,.1026-a33d0d19,end line present; post-run config check 0; best epoch 3
+THINGS-INIT-s34,things_init,26834,ok,64754,0.141250,0.197500,0.069540,,,.1026-58d69c7e,end line present; post-run config check 0; best epoch 3
+THINGS-INIT-s35,things_init,26839,ok,64754,0.140000,0.197500,0.069324,,,.1026-57ff746c,end line present; post-run config check 0; best epoch 3
+THINGS-INIT-s36,things_init,26840,ok,64754,0.140000,0.197500,0.069324,,,.1026-59e71383,end line present; post-run config check 0; best epoch 3

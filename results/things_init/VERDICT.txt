@@ -1,0 +1,23 @@
+VERDICT: AMBIGUOUS (mean s33,s34 = 0.1975; s33 0.1975, s34 0.1975); 4-seed mean 0.1975 (sd 0.0000) over 4 seed(s); no recommendation
+
+Installed config now: 0 eval_only/save_test_predictions line(s) (0 expected); job backups left: none
+Written 2026-10-10T03:58:23 by tools/things_init_verdict.py
+Metric: FULL test (64,754 segments) top5_acc_subject-agg, Xu2025 held-out subjects 9/12/15/18.
+Rule: KEEP if mean(s33,s34) >= 0.205 and each >= 0.195; DROP if mean < 0.195; else AMBIGUOUS.
+
+Control (SHO-H, plain reve-base init):
+  SHO-H-s33        full 0.198750  expected 0.1988  reproduced=True  [ok]
+  SHO-H-s34        full 0.180000  expected 0.1800  reproduced=True  [ok]
+  SHO-H-s36        full 0.187500  expected 0.1875  reproduced=True  [ok]
+  control mean 0.1888
+
+THINGS-INIT (SHO-H recipe + -c things_best_load.pt):
+  THINGS-INIT-s33  job 26833  full 0.197500  every8 0.141250  [ok]
+                   log: end line present; post-run config check 0; best epoch 3
+  THINGS-INIT-s34  job 26834  full 0.197500  every8 0.141250  [ok]
+                   log: end line present; post-run config check 0; best epoch 3
+  THINGS-INIT-s35  job 26839  full 0.197500  every8 0.140000  [ok]
+                   log: end line present; post-run config check 0; best epoch 3
+  THINGS-INIT-s36  job 26840  full 0.197500  every8 0.140000  [ok]
+                   log: end line present; post-run config check 0; best epoch 3
+  4-seed mean: 0.1975 (sample sd 0.0000) over 4 of 4 seeds with a usable score

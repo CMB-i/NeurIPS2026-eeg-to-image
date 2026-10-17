@@ -1,42 +1,45 @@
 # Roadmap: win the sealed phase
 
 **Backbone: REVE (brain-bzh/reve-base) with a linear head. Selection metric: Top-5 subject-agg on held-out Xu2025 *subjects*.**
-The warm-up leaderboard (THINGS-EEG2) is a format check, not the target. Status as of 2026-10-08.
+The warm-up leaderboard (THINGS-EEG2) is a format check, not the target. Status as of 2026-10-17.
 
 ## Done
 
-- [x] Starter kit read; `meta` has channel names; harness preprocessing identified (120 Hz, [0.1,75] filter, RobustScaler, clamp 20, baseline, window −0.2 → 1.0 s)
-- [x] Xu2025 downloaded and prepared (20 subjects); colliding markers patched (578 of 1.75M rows dropped)
+- [x] Starter kit read; `meta` has channel names; harness preprocessing identified (120 Hz, [0.1,75] filter, RobustScaler, clamp 20, baseline, window −0.2 → +0.8 s)
+- [x] Xu2025 downloaded and prepared (20 subjects); colliding markers patched (578 of 1.75M rows dropped). Patch is equivalent to upstream PR #276 (identical kept events in all 1,520 recordings)
 - [x] Subject-held-out split (`xu2025alljoined_subjho`: test subjects 9/12/15/18)
-- [x] Harness-matched training (`reve_harness` + `_HarnessReveWrapper`)
-- [x] Export + Solver (name-based channel selection), equivalence with NeuralBench max diff 0.0
-- [x] Codabench pipeline validated end to end (warm-up: THINGS-trained 0.38, Xu2025-trained 4.71%)
-- [x] Lever sweep, one at a time (see RESULTS.md): lr, epochs, LoRA/frozen probe, symmetric CLIP + temperature, CLIP+MSE, soups, ensembles, THINGS warm-start. None beat plain SHO-H beyond seed noise (±0.01 subject-agg)
-- [x] SHO-H seeds 33–36 → mean 0.139 subject-agg (sd 0.0096), 0.0698 single-trial
-- [x] Sealed-A retrain (all 20 subjects, 10% val) seeds 33, 34 done; seed 35 and determinism rerun queued
-- [x] Audit prep: local git (886b300 → fbabb63), patches/ synced, `docs/SEALED_RETRAIN.md`, collision counts
+- [x] Harness-matched training (`reve_harness` + `_HarnessReveWrapper`); SHO-H full-test subject-agg 0.1888 (sd 0.0095, 3 seeds)
+- [x] Lever sweep: lr, epochs, LoRA/frozen probe, symmetric CLIP + temperature, CLIP+MSE, soups, ensembles, THINGS warm-start/co-training. None beat SHO-H beyond noise
+- [x] AUG-1 (train-time augmentation): DROPPED. Full-test mean 0.1733 over 3 seeds vs 0.1888
+- [x] THINGS-INIT (harness-matched THINGS-H init for Xu2025): 0.1975, AMBIGUOUS, one effective replicate, not adopted
+- [x] Centering: dead. Sealed batches are shuffled and may mix participants (official FAQ); shuffled test lost 1-2 pts
+- [x] L2-normalising embeddings before aggregation: worse (−0.006 mean). Raw averaging stays
+- [x] Sealed recipe fixed: plain candidate (a), seed 33, `reve_harness_sealed_final` (explicit `monitor: val/batch_top5_acc`; same uid as SEALED-A-s33 on 0.3.1)
+- [x] SEALED-A-s33 rerun is bit-identical on the same node (sha256 `47fd1c69…0114`)
+- [x] Solver v3 verified on the real Codabench worker (warm-up upload ran, score 0.09 on THINGS as expected for a Xu2025 model)
+- [x] Solver v3 tested on the stated sealed input (32 ch, 120 Hz, 120 samples, shuffled names with "Afz", B=64/3/1)
+- [x] Official FAQ read (starter kit `a66bc23`); 0.4.0 vs 0.3.1 diff done (`results/version_check/`)
+- [x] Registration and team organisation on Codabench done
+- [x] Backups on the Mac outside git: sealed v3 zip (`2bf85b37…`), `best.ckpt` and the SEALED-A-s33 job folder
+- [x] Warm-up board: THINGS-H 0.84, two-model ensemble (zA) 0.86 (Score column, exact metric unconfirmed); sealed v3 zip ran without error (0.09)
 
-## In progress / next (Oct 8 → 25)
+## In progress / next
 
-- [ ] Sealed channel names/montage: confirm from docs; decide Solver strictness (v3 fallback ready)
-- [ ] AUG-1: train-time augmentation (channel dropout, time shift, noise) inside the wrapper, seeds 33/34; keep only if ≥ ~3 pts above the SHO-H mean on both
-- [x] Determinism rerun: SEALED-A-s33 rerun (26077) reproduced `best.ckpt` bit for bit (same node dgxa). Still untested: different node/GPU
-- [ ] σ for the audit band from sealed seeds 33/34/35 (test 0.264 / 0.271 / 0.2537, seen-subject)
-- [ ] Pick the sealed seed by validation (not by the seen-subject test score)
-- [ ] Per-batch / running-mean centering: ask organisers (allowed? batches consecutive per subject? best vs latest score counts?). Offline gain ≈ +8 pts only with single-subject batches; shuffled batches lose 1–2 pts
-- [ ] Discord: what the guide's REVE 84.75 / EEGNet 28.13 baseline measures
-- [ ] **Registration confirmed before Oct 24**; fact-sheet requirements/deadline on Codabench
-- [ ] Krithi reproduces SHO-H with our patches (replace her frozen-probe run)
-- [ ] Method description draft (datasets: Xu2025 only; compute estimate)
-- [ ] Reconcile DGX git history with GitHub (from the Mac), then push
+- [ ] DGX week-1 queue (jobs 28117-28143): wd03, bs128, bs256 (seeds 33/34), gated seeds 35/36 and a gated sealed retrain, one REVE-large seed, then the results bundle. Results around Oct 21-23: `results/week1/SUMMARY.md`
+- [ ] Pull the bundle to the Mac (`~/bundles/LATEST.txt` on the DGX), restore the five Mac master docs, commit
+- [ ] Teammate's `reve_full` weights scored 1.00 on the board: ask what it was trained on (likely leaked). Do not quote it
+- [ ] Discord: which environment does the audit use (0.3.1 or 0.4.0)? Is HuggingFace Xu2025 data acceptable, or must it come from NEMAR? Do teammates' quotas add up for the sealed phase?
+- [ ] Reconcile the DGX git history with GitHub, then record the commit hash for the final sealed retrain in `docs/SEALED_RETRAIN.md` and tag it `sealed-final`
+- [ ] Method description draft: Xu2025 only (no THINGS), REVE-base fine-tune, loader patch, 0.3.1 environment, compute used
+- [ ] Krithi reproduces SHO-H with our patches
+- [ ] Norm-power test (weight embeddings by norm^alpha, CPU): prompt written, not confirmed run
 
-## Buffer · Oct 23–25
+## Warm-up (ends Oct 25, about 01:30 IST)
 
-- [ ] Freeze the recipe; final warm-up upload of the exact sealed Solver as a format check
+- Nothing more needed. Do not upload zC (1 GB, upload failed, contains the teammate's weights)
 
 ## Sealed · Oct 28 – Nov 21
 
-- [ ] Day 1: plain Solver from the chosen sealed model. Zip held ready: **`sealedA_s33_v3_submission.zip`** (Solver v3: casefold matching + ≤4-channel zero-fill; sha256 `2bf85b37d40d6fbbdcc6b424c546fe603be7bccf7a078354c1fb41611ab9cec7`). The strict-Solver zip `sealedA_s33_submission.zip` (`05911053…`) is the fallback. Seed to be confirmed by validation
-- [ ] If centering is allowed and best-score counts: day 2 = `running0.9` variant, keep the better one
-- [ ] 1 submission/day max; only submit models that already passed the equivalence check
-- [ ] After Nov 21: reproducibility audit support (`docs/SEALED_RETRAIN.md`, registry, commit hashes)
+- [ ] Day 1: upload `sealedA_s33_v3_submission.zip` (sha256 `2bf85b37d40d6fbbdcc6b424c546fe603be7bccf7a078354c1fb41611ab9cec7`) unless the week-1 results change the recipe. Only the best of the last five sealed submissions counts (starter-kit docs)
+- [ ] 1 submission per day per participant; only submit models that passed the equivalence check
+- [ ] After Nov 21: audit support (`docs/SEALED_RETRAIN.md`, registry, commit hash)

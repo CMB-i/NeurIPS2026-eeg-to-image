@@ -1,0 +1,151 @@
+Files neuralbench/aggregator.py and neuralbench/aggregator.py differ
+Files neuralbench/callbacks.py and neuralbench/callbacks.py differ
+Files neuralbench/cli.py and neuralbench/cli.py differ
+Files neuralbench/data.py and neuralbench/data.py differ
+Files neuralbench/defaults/config.yaml and neuralbench/defaults/config.yaml differ
+Files neuralbench/defaults/debug_study.yaml and neuralbench/defaults/debug_study.yaml differ
+Files neuralbench/defaults/downstream_wrappers.yaml and neuralbench/defaults/downstream_wrappers.yaml differ
+Only in neuralbench/defaults: eeg
+Only in neuralbench/defaults: emg
+Only in neuralbench/defaults: fmri
+Only in neuralbench/defaults: __init__.py
+Only in neuralbench/defaults: meg
+Only in neuralbench/defaults: metrics.py
+Files neuralbench/evaluate.py and neuralbench/evaluate.py differ
+Files neuralbench/experiment_config.py and neuralbench/experiment_config.py differ
+Files neuralbench/main.py and neuralbench/main.py differ
+Only in neuralbench: metric_configs.py
+Files neuralbench/metrics.py and neuralbench/metrics.py differ
+Files neuralbench/model_factory.py and neuralbench/model_factory.py differ
+Files neuralbench/models/bendr.yaml and neuralbench/models/bendr.yaml differ
+Files neuralbench/models/cbramod.yaml and neuralbench/models/cbramod.yaml differ
+Files neuralbench/models/chance.yaml and neuralbench/models/chance.yaml differ
+Files neuralbench/models/dummy.yaml and neuralbench/models/dummy.yaml differ
+Only in neuralbench/models: eegnex.yaml
+Files neuralbench/models/fmri_linear.yaml and neuralbench/models/fmri_linear.yaml differ
+Files neuralbench/models/fmri_mlp.yaml and neuralbench/models/fmri_mlp.yaml differ
+Files neuralbench/models/mae.yaml and neuralbench/models/mae.yaml differ
+Files neuralbench/modules.py and neuralbench/modules.py differ
+Files neuralbench/pl_module.py and neuralbench/pl_module.py differ
+Files neuralbench/plots/adaptation.py and neuralbench/plots/adaptation.py differ
+Files neuralbench/plots/bar_charts.py and neuralbench/plots/bar_charts.py differ
+Files neuralbench/plots/benchmark.py and neuralbench/plots/benchmark.py differ
+Files neuralbench/plots/_constants.py and neuralbench/plots/_constants.py differ
+Files neuralbench/plots/model_params.json and neuralbench/plots/model_params.json differ
+Files neuralbench/plots/_models.py and neuralbench/plots/_models.py differ
+Only in neuralbench/plots: non_eeg.py
+Files neuralbench/plots/normalized_summary.py and neuralbench/plots/normalized_summary.py differ
+Only in neuralbench/plots: plot_non_eeg.py
+Files neuralbench/plots/rank_chart.py and neuralbench/plots/rank_chart.py differ
+Files neuralbench/plots/ranking.py and neuralbench/plots/ranking.py differ
+Files neuralbench/plots/_style.py and neuralbench/plots/_style.py differ
+Files neuralbench/plots/tables.py and neuralbench/plots/tables.py differ
+Files neuralbench/plots/_task_metadata.py and neuralbench/plots/_task_metadata.py differ
+Only in neuralbench/plots: test_benchmark.py
+Files neuralbench/plots/test_constants.py and neuralbench/plots/test_constants.py differ
+Only in neuralbench/plots: test_plot_non_eeg.py
+Only in neuralbench/plots: test_ranking.py
+Files neuralbench/plots/test_tables.py and neuralbench/plots/test_tables.py differ
+Only in neuralbench/plots: test_task_metadata.py
+Files neuralbench/registry.py and neuralbench/registry.py differ
+Files neuralbench/tasks/eeg/age/config.yaml and neuralbench/tasks/eeg/age/config.yaml differ
+Files neuralbench/tasks/eeg/artifact/config.yaml and neuralbench/tasks/eeg/artifact/config.yaml differ
+Files neuralbench/tasks/eeg/audiovisual_stimulus/config.yaml and neuralbench/tasks/eeg/audiovisual_stimulus/config.yaml differ
+Files neuralbench/tasks/eeg/clinical_event/config.yaml and neuralbench/tasks/eeg/clinical_event/config.yaml differ
+Files neuralbench/tasks/eeg/cvep/config.yaml and neuralbench/tasks/eeg/cvep/config.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/castillos2023burstcvep100.yaml and neuralbench/tasks/eeg/cvep/datasets/castillos2023burstcvep100.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/castillos2023burstvep100.yaml and neuralbench/tasks/eeg/cvep/datasets/castillos2023burstvep100.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/castillos2023burstvep40.yaml and neuralbench/tasks/eeg/cvep/datasets/castillos2023burstvep40.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/castillos2023cvep40.yaml and neuralbench/tasks/eeg/cvep/datasets/castillos2023cvep40.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/martinezCagigal2023checker.yaml and neuralbench/tasks/eeg/cvep/datasets/martinezCagigal2023checker.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/martinezCagigal2023pary.yaml and neuralbench/tasks/eeg/cvep/datasets/martinezCagigal2023pary.yaml differ
+Files neuralbench/tasks/eeg/cvep/datasets/thielen2015.yaml and neuralbench/tasks/eeg/cvep/datasets/thielen2015.yaml differ
+Files neuralbench/tasks/eeg/dementia_diagnosis/config.yaml and neuralbench/tasks/eeg/dementia_diagnosis/config.yaml differ
+Files neuralbench/tasks/eeg/depression_diagnosis/config.yaml and neuralbench/tasks/eeg/depression_diagnosis/config.yaml differ
+Files neuralbench/tasks/eeg/emotion/config.yaml and neuralbench/tasks/eeg/emotion/config.yaml differ
+Files neuralbench/tasks/eeg/ern/config.yaml and neuralbench/tasks/eeg/ern/config.yaml differ
+Files neuralbench/tasks/eeg/image/config.yaml and neuralbench/tasks/eeg/image/config.yaml differ
+Only in neuralbench/tasks/eeg: __init__.py
+Files neuralbench/tasks/eeg/lrp/config.yaml and neuralbench/tasks/eeg/lrp/config.yaml differ
+Files neuralbench/tasks/eeg/mental_arithmetic/config.yaml and neuralbench/tasks/eeg/mental_arithmetic/config.yaml differ
+Files neuralbench/tasks/eeg/mental_imagery/config.yaml and neuralbench/tasks/eeg/mental_imagery/config.yaml differ
+Files neuralbench/tasks/eeg/mental_workload/config.yaml and neuralbench/tasks/eeg/mental_workload/config.yaml differ
+Files neuralbench/tasks/eeg/mental_workload/datasets/hinss2021.yaml and neuralbench/tasks/eeg/mental_workload/datasets/hinss2021.yaml differ
+Files neuralbench/tasks/eeg/mental_workload/datasets/jao2023.yaml and neuralbench/tasks/eeg/mental_workload/datasets/jao2023.yaml differ
+Files neuralbench/tasks/eeg/mismatch_negativity/config.yaml and neuralbench/tasks/eeg/mismatch_negativity/config.yaml differ
+Files neuralbench/tasks/eeg/motor_execution/config.yaml and neuralbench/tasks/eeg/motor_execution/config.yaml differ
+Files neuralbench/tasks/eeg/motor_execution/datasets/ofner2017.yaml and neuralbench/tasks/eeg/motor_execution/datasets/ofner2017.yaml differ
+Files neuralbench/tasks/eeg/motor_execution/datasets/schirrmeister2017.yaml and neuralbench/tasks/eeg/motor_execution/datasets/schirrmeister2017.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/config.yaml and neuralbench/tasks/eeg/motor_imagery/config.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/barachant2012.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/barachant2012.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/cho2017.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/cho2017.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/dornhege2004.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/dornhege2004.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/dreyer2023.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/dreyer2023.yaml differ
+Only in neuralbench/tasks/eeg/motor_imagery/datasets: dreyer2026proteus.yaml
+Files neuralbench/tasks/eeg/motor_imagery/datasets/faller2012.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/faller2012.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/grossewentrup2009.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/grossewentrup2009.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/lee2019mi.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/lee2019mi.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/leeb2007.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/leeb2007.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/liu2024imagery.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/liu2024imagery.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/scherer2012.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/scherer2012.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/schwarz2020.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/schwarz2020.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/shin2017a.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/shin2017a.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/wei2022a.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/wei2022a.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/wei2022b.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/wei2022b.yaml differ
+Files neuralbench/tasks/eeg/motor_imagery/datasets/zhou2016.yaml and neuralbench/tasks/eeg/motor_imagery/datasets/zhou2016.yaml differ
+Only in neuralbench/tasks/eeg: _motor_imagery_stream
+Files neuralbench/tasks/eeg/n170/config.yaml and neuralbench/tasks/eeg/n170/config.yaml differ
+Files neuralbench/tasks/eeg/n2pc/config.yaml and neuralbench/tasks/eeg/n2pc/config.yaml differ
+Files neuralbench/tasks/eeg/n400/config.yaml and neuralbench/tasks/eeg/n400/config.yaml differ
+Files neuralbench/tasks/eeg/p3/config.yaml and neuralbench/tasks/eeg/p3/config.yaml differ
+Files neuralbench/tasks/eeg/p3/datasets/cattan2019vr.yaml and neuralbench/tasks/eeg/p3/datasets/cattan2019vr.yaml differ
+Files neuralbench/tasks/eeg/p3/datasets/sosulski2019.yaml and neuralbench/tasks/eeg/p3/datasets/sosulski2019.yaml differ
+Files neuralbench/tasks/eeg/parkinsons_diagnosis/config.yaml and neuralbench/tasks/eeg/parkinsons_diagnosis/config.yaml differ
+Files neuralbench/tasks/eeg/pathology/config.yaml and neuralbench/tasks/eeg/pathology/config.yaml differ
+Files neuralbench/tasks/eeg/psychopathology/config.yaml and neuralbench/tasks/eeg/psychopathology/config.yaml differ
+Files neuralbench/tasks/eeg/reaction_time/config.yaml and neuralbench/tasks/eeg/reaction_time/config.yaml differ
+Files neuralbench/tasks/eeg/schizophrenia_diagnosis/config.yaml and neuralbench/tasks/eeg/schizophrenia_diagnosis/config.yaml differ
+Files neuralbench/tasks/eeg/seizure/config.yaml and neuralbench/tasks/eeg/seizure/config.yaml differ
+Files neuralbench/tasks/eeg/sentence/config.yaml and neuralbench/tasks/eeg/sentence/config.yaml differ
+Files neuralbench/tasks/eeg/sex/config.yaml and neuralbench/tasks/eeg/sex/config.yaml differ
+Files neuralbench/tasks/eeg/sleep_arousal/config.yaml and neuralbench/tasks/eeg/sleep_arousal/config.yaml differ
+Files neuralbench/tasks/eeg/sleep_onset/config.yaml and neuralbench/tasks/eeg/sleep_onset/config.yaml differ
+Only in neuralbench/tasks/eeg/sleep_onset/datasets: interaxon2026muse.yaml
+Only in neuralbench/tasks/eeg: _sleep_onset_stream
+Files neuralbench/tasks/eeg/sleep_stage/config.yaml and neuralbench/tasks/eeg/sleep_stage/config.yaml differ
+Files neuralbench/tasks/eeg/speech/config.yaml and neuralbench/tasks/eeg/speech/config.yaml differ
+Files neuralbench/tasks/eeg/ssvep/config.yaml and neuralbench/tasks/eeg/ssvep/config.yaml differ
+Files neuralbench/tasks/eeg/ssvep/datasets/kalunga2016.yaml and neuralbench/tasks/eeg/ssvep/datasets/kalunga2016.yaml differ
+Files neuralbench/tasks/eeg/ssvep/datasets/lee2019ssvep.yaml and neuralbench/tasks/eeg/ssvep/datasets/lee2019ssvep.yaml differ
+Files neuralbench/tasks/eeg/ssvep/datasets/nakanishi2015.yaml and neuralbench/tasks/eeg/ssvep/datasets/nakanishi2015.yaml differ
+Files neuralbench/tasks/eeg/ssvep/datasets/oikonomou2016a.yaml and neuralbench/tasks/eeg/ssvep/datasets/oikonomou2016a.yaml differ
+Files neuralbench/tasks/eeg/ssvep/datasets/oikonomou2016b.yaml and neuralbench/tasks/eeg/ssvep/datasets/oikonomou2016b.yaml differ
+Files neuralbench/tasks/eeg/ssvep/datasets/oikonomou2016c.yaml and neuralbench/tasks/eeg/ssvep/datasets/oikonomou2016c.yaml differ
+Files neuralbench/tasks/eeg/typing/config.yaml and neuralbench/tasks/eeg/typing/config.yaml differ
+Files neuralbench/tasks/eeg/video/config.yaml and neuralbench/tasks/eeg/video/config.yaml differ
+Files neuralbench/tasks/eeg/word/config.yaml and neuralbench/tasks/eeg/word/config.yaml differ
+Only in neuralbench/tasks/emg: __init__.py
+Files neuralbench/tasks/emg/pose/config.yaml and neuralbench/tasks/emg/pose/config.yaml differ
+Only in neuralbench/tasks/emg/pose: __init__.py
+Files neuralbench/tasks/emg/typing/config.yaml and neuralbench/tasks/emg/typing/config.yaml differ
+Only in neuralbench/tasks/emg/typing: __init__.py
+Files neuralbench/tasks/fmri/image/config.yaml and neuralbench/tasks/fmri/image/config.yaml differ
+Files neuralbench/tasks/fmri/image/datasets/Allen2022MassiveRaw.yaml and neuralbench/tasks/fmri/image/datasets/Allen2022MassiveRaw.yaml differ
+Only in neuralbench/tasks/fmri/image/datasets: Chang2019Bold5000.yaml
+Only in neuralbench/tasks/fmri/image: spaces
+Only in neuralbench/tasks: __init__.py
+Files neuralbench/tasks/meg/image/config.yaml and neuralbench/tasks/meg/image/config.yaml differ
+Files neuralbench/tasks/meg/typing/config.yaml and neuralbench/tasks/meg/typing/config.yaml differ
+Files neuralbench/test_aggregator.py and neuralbench/test_aggregator.py differ
+Files neuralbench/test_callbacks.py and neuralbench/test_callbacks.py differ
+Files neuralbench/test_cli.py and neuralbench/test_cli.py differ
+Files neuralbench/test_data.py and neuralbench/test_data.py differ
+Files neuralbench/test_evaluate.py and neuralbench/test_evaluate.py differ
+Files neuralbench/test_experiment_config.py and neuralbench/test_experiment_config.py differ
+Files neuralbench/test_main.py and neuralbench/test_main.py differ
+Files neuralbench/test_metrics.py and neuralbench/test_metrics.py differ
+Files neuralbench/test_model_factory.py and neuralbench/test_model_factory.py differ
+Files neuralbench/test_modules.py and neuralbench/test_modules.py differ
+Files neuralbench/test_registry.py and neuralbench/test_registry.py differ
+Files neuralbench/test_transforms.py and neuralbench/test_transforms.py differ
+Files neuralbench/transforms.py and neuralbench/transforms.py differ
