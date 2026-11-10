@@ -1,0 +1,17 @@
+zC_all4: members [('m1_things_h.pt', 'harness'), ('m2_things_ep10.pt', 'harness'), ('m3_teammate_reve_full.pt', 'plain'), ('m4_adi_b04.pt', 'plain')]; load 13.4 s
+  B=64: shape (64, 1536) dtype torch.float32 finite True
+  B=3: shape (3, 1536) dtype torch.float32 finite True
+  B=1: shape (1, 1536) dtype torch.float32 finite True
+  ensemble vs mean of members: max|diff| 0.000e+00
+  B=1 vs row 0 of B=64: max|diff| 6.676e-06; B=3 vs rows 0-2: 6.080e-06
+  member output norms (mean): [123.91, 147.28, 141.07, 83.69]
+  CPU time B=64 per member (8 threads): [0.6, 0.59, 0.65, 0.63] s
+  m1_things_h.pt (harness) vs original harness Solver: max|diff| 0.0
+  m2_things_ep10.pt (harness) vs original harness Solver: max|diff| 0.0
+  m3_teammate_reve_full.pt (plain) vs original plain Solver: max|diff| 0.0
+  m3_teammate_reve_full.pt: load_state_dict(strict=True) missing [] unexpected [] -> passes
+  m4_adi_b04.pt (plain) vs original plain Solver: max|diff| 0.0
+  m4_adi_b04.pt: load_state_dict(strict=True) missing [] unexpected [] -> passes
+  shuffled + 'EEG X-REF' names vs plain order: max|diff| 0.0
+  missing channel -> ValueError: input lacks 1 training channel(s) ['AF8']; input has ['Fp1', 'F3', 'F7', 'FT9', 'FC5', 'FC...
+  peak RSS 4179712 KB, wall 33.60 s

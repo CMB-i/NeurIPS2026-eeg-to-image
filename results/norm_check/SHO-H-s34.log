@@ -1,0 +1,17 @@
+SHO-H-s34: n=64754  ||e|| mean 38.6300 std 13.9334 (cv 0.361) min 11.5833 max 102.5537
+per subject_id ||e|| mean/std:
+       mean      std
+3   48.3321  13.8075
+6   37.7146  11.0754
+9   41.1329  11.7030
+19  27.2414   9.7799
+subject x image raw-mean vectors: n=800  norm mean 21.5145 std 7.1698  (ratio to trial-norm mean 0.557)
+CONTROL raw: subj-agg 0.18000000715255737 vs logged 0.18000000715255737; single@250 0.06923124194145203 vs logged 0.06923124194145203 -> EXACT MATCH
+manual replication on raw: subj-agg 0.18000000715255737 (function 0.18000000715255737)
+
+variant       subj-agg top5  subj-agg top1  single top5@250  single top1@250
+raw                  0.1800         0.0400           0.0692           0.0169
+l2n                  0.1750         0.0400           0.0692           0.0169
+l2n+renorm           0.1750         0.0400           0.0692           0.0169
+exact values: {"raw": {"top5_acc_subject-agg": 0.18000000715255737, "top1_acc_subject-agg": 0.03999999910593033, "top5_acc_size=250": 0.06923124194145203, "top1_acc_size=250": 0.016894709318876266}, "l2n": {"top5_acc_subject-agg": 0.17499999701976776, "top1_acc_subject-agg": 0.03999999910593033, "top5_acc_size=250": 0.06923124194145203, "top1_acc_size=250": 0.016894709318876266}, "l2n+renorm": {"top5_acc_subject-agg": 0.17499999701976776, "top1_acc_subject-agg": 0.03999999910593033, "top5_acc_size=250": 0.06923124194145203, "top1_acc_size=250": 0.016894709318876266}}
+wrote /dgxa_home/se24ucse119/neurips2026-eeg-to-image/results/norm_check/SHO-H-s34.json

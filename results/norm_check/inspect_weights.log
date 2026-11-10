@@ -1,0 +1,77 @@
+things_best_load.pt: 146 keys, sha256 e9d271cf73345ba9d73515a8d9c30c9e37ad128d06f816cf85647f66f9b4f68c
+ep10 best.ckpt: /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,task_name=image,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={name=ClipLoss,symmetric=Fal...924-00e1a5e5/best.ckpt
+  epoch 5 step 36000; state_dict 147 keys, dropped non-model.: ['loss.temperature']; converted 146 keys
+
+====================================================================================================
+/dgxa_home/se24ucse119/adi_sub/weights.pt
+  size 280470990 B  sha256 b9cea7d5099cbfe1815e35db88c8e1c703465f1ddd779899d9c98777aa1a2796
+  top-level type dict, top-level keys 146
+  nested dicts at top level: []
+  tensors 146, non-tensor entries 0; total params 70,106,303; dtypes Counter({'torch.float32': 146})
+  key prefixes (first component): Counter({'reve': 143, 'head': 2, 'bank_positions': 1})
+  key prefixes (two components): [('reve.transformer', 132), ('reve.final_layer', 4), ('reve.mlp4d', 3), ('reve.to_patch_embedding', 2), ('reve.ln', 2), ('bank_positions', 1), ('head.weight', 1), ('head.bias', 1)]
+  bank_positions: (63, 3)
+  head.weight: (1536, 512)
+  head.bias: (1536,)
+  bank_positions[:3] =
+tensor([[-0.0294,  0.0839, -0.0070],
+        [-0.0502,  0.0531,  0.0422],
+        [-0.0703,  0.0425, -0.0114]])
+  reve transformer layer indices: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21']
+  tensors beyond the 146-key layout of things_best_load.pt: 0 []
+  load-layout keys missing from teammate file: []
+[vs things_best_load] common 146 | only teammate 0 [] | only ref 0 [] | shape mismatch []
+[vs things_best_load] max|diff| over all common tensors = 0.342394; tensors bit-identical: 5/146
+[vs things_best_load]   wrapped_model.model.           n= 143 max|diff|=0.342394
+[vs things_best_load]   wrapped_model.bank_positions   n=   1 max|diff|=0
+[vs things_best_load]   probe.                         n=   2 max|diff|=0.13238
+[vs things_best_load]   largest: wrapped_model.model.ln.weight=0.3424; wrapped_model.model.transformer.layers.10.1.net.3.weight=0.1714; wrapped_model.model.transformer.layers.13.0.to_qkv.weight=0.1648; wrapped_model.model.transformer.layers.10.0.to_qkv.weight=0.163; wrapped_model.model.transformer.layers.11.1.net.1.weight=0.1597
+[vs THINGS-H-ep10 best.ckpt (converted)] common 146 | only teammate 0 [] | only ref 0 [] | shape mismatch []
+[vs THINGS-H-ep10 best.ckpt (converted)] max|diff| over all common tensors = 0.1577; tensors bit-identical: 5/146
+[vs THINGS-H-ep10 best.ckpt (converted)]   wrapped_model.model.           n= 143 max|diff|=0.1577
+[vs THINGS-H-ep10 best.ckpt (converted)]   wrapped_model.bank_positions   n=   1 max|diff|=0
+[vs THINGS-H-ep10 best.ckpt (converted)]   probe.                         n=   2 max|diff|=0.132743
+[vs THINGS-H-ep10 best.ckpt (converted)]   largest: wrapped_model.model.transformer.layers.17.0.to_out.weight=0.1577; wrapped_model.model.transformer.layers.18.0.to_qkv.weight=0.144; wrapped_model.model.transformer.layers.5.1.net.1.weight=0.143; wrapped_model.model.transformer.layers.18.1.net.1.weight=0.1364; wrapped_model.model.transformer.layers.21.1.net.1.weight=0.1363
+[ep10 vs things_best_load (sanity)] common 146 | only teammate 0 [] | only ref 0 [] | shape mismatch []
+[ep10 vs things_best_load (sanity)] max|diff| over all common tensors = 0.214816; tensors bit-identical: 5/146
+[ep10 vs things_best_load (sanity)]   wrapped_model.model.           n= 143 max|diff|=0.214816
+[ep10 vs things_best_load (sanity)]   wrapped_model.bank_positions   n=   1 max|diff|=0
+[ep10 vs things_best_load (sanity)]   probe.                         n=   2 max|diff|=0.086443
+[ep10 vs things_best_load (sanity)]   largest: wrapped_model.model.ln.weight=0.2148; wrapped_model.model.transformer.layers.21.0.to_qkv.weight=0.1167; wrapped_model.model.transformer.layers.17.1.net.1.weight=0.1131; wrapped_model.model.transformer.layers.10.1.net.1.weight=0.1098; wrapped_model.model.transformer.layers.13.0.to_qkv.weight=0.1092
+
+====================================================================================================
+/dgxa_home/se24ucse119/teammate_sub/reve_full/weights.pt
+  size 280470990 B  sha256 4b506159789fa45f749016846dbbe3df0644f5f647baeaa052e55187e6646d1f
+  top-level type dict, top-level keys 146
+  nested dicts at top level: []
+  tensors 146, non-tensor entries 0; total params 70,106,303; dtypes Counter({'torch.float32': 146})
+  key prefixes (first component): Counter({'reve': 143, 'head': 2, 'bank_positions': 1})
+  key prefixes (two components): [('reve.transformer', 132), ('reve.final_layer', 4), ('reve.mlp4d', 3), ('reve.to_patch_embedding', 2), ('reve.ln', 2), ('bank_positions', 1), ('head.weight', 1), ('head.bias', 1)]
+  bank_positions: (63, 3)
+  head.weight: (1536, 512)
+  head.bias: (1536,)
+  bank_positions[:3] =
+tensor([[-0.0294,  0.0839, -0.0070],
+        [-0.0502,  0.0531,  0.0422],
+        [-0.0703,  0.0425, -0.0114]])
+  reve transformer layer indices: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21']
+  tensors beyond the 146-key layout of things_best_load.pt: 0 []
+  load-layout keys missing from teammate file: []
+[vs things_best_load] common 146 | only teammate 0 [] | only ref 0 [] | shape mismatch []
+[vs things_best_load] max|diff| over all common tensors = 0.340018; tensors bit-identical: 5/146
+[vs things_best_load]   wrapped_model.model.           n= 143 max|diff|=0.340018
+[vs things_best_load]   wrapped_model.bank_positions   n=   1 max|diff|=0
+[vs things_best_load]   probe.                         n=   2 max|diff|=0.122434
+[vs things_best_load]   largest: wrapped_model.model.ln.weight=0.34; wrapped_model.model.transformer.layers.18.1.net.1.weight=0.1946; wrapped_model.model.transformer.layers.21.1.net.3.weight=0.1882; wrapped_model.model.transformer.layers.7.1.net.1.weight=0.1719; wrapped_model.model.transformer.layers.10.0.to_qkv.weight=0.165
+[vs THINGS-H-ep10 best.ckpt (converted)] common 146 | only teammate 0 [] | only ref 0 [] | shape mismatch []
+[vs THINGS-H-ep10 best.ckpt (converted)] max|diff| over all common tensors = 0.189515; tensors bit-identical: 5/146
+[vs THINGS-H-ep10 best.ckpt (converted)]   wrapped_model.model.           n= 143 max|diff|=0.189515
+[vs THINGS-H-ep10 best.ckpt (converted)]   wrapped_model.bank_positions   n=   1 max|diff|=0
+[vs THINGS-H-ep10 best.ckpt (converted)]   probe.                         n=   2 max|diff|=0.12927
+[vs THINGS-H-ep10 best.ckpt (converted)]   largest: wrapped_model.model.transformer.layers.21.1.net.3.weight=0.1895; wrapped_model.model.transformer.layers.16.1.net.1.weight=0.1661; wrapped_model.model.transformer.layers.18.1.net.1.weight=0.1507; wrapped_model.model.transformer.layers.3.1.net.1.weight=0.1476; wrapped_model.model.transformer.layers.17.1.net.1.weight=0.1463
+[ep10 vs things_best_load (sanity)] common 146 | only teammate 0 [] | only ref 0 [] | shape mismatch []
+[ep10 vs things_best_load (sanity)] max|diff| over all common tensors = 0.214816; tensors bit-identical: 5/146
+[ep10 vs things_best_load (sanity)]   wrapped_model.model.           n= 143 max|diff|=0.214816
+[ep10 vs things_best_load (sanity)]   wrapped_model.bank_positions   n=   1 max|diff|=0
+[ep10 vs things_best_load (sanity)]   probe.                         n=   2 max|diff|=0.086443
+[ep10 vs things_best_load (sanity)]   largest: wrapped_model.model.ln.weight=0.2148; wrapped_model.model.transformer.layers.21.0.to_qkv.weight=0.1167; wrapped_model.model.transformer.layers.17.1.net.1.weight=0.1131; wrapped_model.model.transformer.layers.10.1.net.1.weight=0.1098; wrapped_model.model.transformer.layers.13.0.to_qkv.weight=0.1092

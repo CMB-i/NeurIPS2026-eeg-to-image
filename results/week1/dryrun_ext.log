@@ -1,0 +1,36 @@
+  reading config.yaml from config.yaml.job28119
+  reading grid.yaml from grid.yaml.job28119
+== sanity: predictor reproduces existing uids
+  reve_harness s36: …9273d9ee exists=True want …9273d9ee: OK
+  reve_harness_sealed_a s33: …d69579ce exists=True want …d69579ce: OK
+  reve_harness_sealed_final s33: …d69579ce exists=True want …d69579ce: OK
+
+== A: gated seeds 35/36 (subjho, save_preds)
+  wd03 s35: uid …,loss={...950-04a472fc exists=False | vs reve_harness s35+preds: ['lightning_optimizer_config.optimizer.kwargs.weight_decay'] | vs SHO-H s33: ['lightning_optimizer_config.optimizer.kwargs.weight_decay', 'save_test_predictions', 'seed'] | value 0.3 -> PASS
+  wd03 s36: uid …,loss={...950-d348213a exists=False | vs reve_harness s36+preds: ['lightning_optimizer_config.optimizer.kwargs.weight_decay'] | vs SHO-H s33: ['lightning_optimizer_config.optimizer.kwargs.weight_decay', 'save_test_predictions', 'seed'] | value 0.3 -> PASS
+  bs128 s35: uid …,loss={...950-f427c6a6 exists=False | vs reve_harness s35+preds: ['data.batch_size'] | vs SHO-H s33: ['data.batch_size', 'save_test_predictions', 'seed'] | value 128 -> PASS
+  bs128 s36: uid …,loss={...950-da3e1fa4 exists=False | vs reve_harness s36+preds: ['data.batch_size'] | vs SHO-H s33: ['data.batch_size', 'save_test_predictions', 'seed'] | value 128 -> PASS
+  bs256 s35: uid …,loss={...950-3eb11e68 exists=False | vs reve_harness s35+preds: ['data.batch_size'] | vs SHO-H s33: ['data.batch_size', 'save_test_predictions', 'seed'] | value 256 -> PASS
+  bs256 s36: uid …,loss={...950-6cdd61a2 exists=False | vs reve_harness s36+preds: ['data.batch_size'] | vs SHO-H s33: ['data.batch_size', 'save_test_predictions', 'seed'] | value 256 -> PASS
+
+== B: sealed candidates (seed 33, no --dataset, no save_preds)
+  method check: rebuilt sealed_a dump vs SEALED-A-s33 config.yaml as run: ['data.target.device']
+  method check: rebuilt sealed_a dump vs SEALED-A-s33 uid.yaml as run: []
+  rebuilt sealed_a vs sealed_final: [] (monitor explicit in final; same value on 0.3.1: 'val/batch_top5_acc')
+  sealed_wd03: uid …ric=Fal...923-4fd18f39 exists=False
+     vs SEALED-A rebuilt: {'lightning_optimizer_config.optimizer.kwargs.weight_decay': (0.05, 0.3)}
+     vs sealed_final: ['lightning_optimizer_config.optimizer.kwargs.weight_decay']
+     vs SEALED-A-s33 AS RUN: config.yaml {'data.target.device': ('cuda', 'cpu'), 'lightning_optimizer_config.optimizer.kwargs.weight_decay': (0.05, 0.3)}; uid.yaml {'lightning_optimizer_config.optimizer.kwargs.weight_decay': (0.05, 0.3)}
+     monitor 'val/batch_top5_acc', value 0.3 -> PASS
+  sealed_bs128: uid …ric=Fal...923-789b31dd exists=False
+     vs SEALED-A rebuilt: {'data.batch_size': (64, 128)}
+     vs sealed_final: ['data.batch_size']
+     vs SEALED-A-s33 AS RUN: config.yaml {'data.batch_size': (64, 128), 'data.target.device': ('cuda', 'cpu')}; uid.yaml {'data.batch_size': ('<absent>', 128)}
+     monitor 'val/batch_top5_acc', value 128 -> PASS
+  sealed_bs256: uid …ric=Fal...923-fe061072 exists=False
+     vs SEALED-A rebuilt: {'data.batch_size': (64, 256)}
+     vs sealed_final: ['data.batch_size']
+     vs SEALED-A-s33 AS RUN: config.yaml {'data.batch_size': (64, 256), 'data.target.device': ('cuda', 'cpu')}; uid.yaml {'data.batch_size': ('<absent>', 256)}
+     monitor 'val/batch_top5_acc', value 256 -> PASS
+
+ALL PASS

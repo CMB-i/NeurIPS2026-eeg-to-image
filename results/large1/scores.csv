@@ -1,0 +1,2 @@
+variant,seed,uid,status,full_subj_agg,single_trial,train_job,train_state,train_elapsed,gpu,post_run_check,refusals,oom,intended_key,score_peak_rss_gb,note,scored_at
+LARGE,33,.950-35b9f1fd,MISSING,,,28141,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,,,no .950-35b9f1fd/test_predictions (uid folder exists: True),2026-10-17T17:14:54

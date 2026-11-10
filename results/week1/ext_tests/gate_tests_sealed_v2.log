@@ -1,0 +1,20 @@
+## sealed / no_summary
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+## sealed / stale
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+## sealed / all_drop
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+## sealed / one_promising
+[week1-gate] DECISION: BEST wd03 -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image -m reve_harness_sealed_wd03 --retry (NB_SEED=33)
+FAKE-NB RAN: NB_SEED=33 NB_SAVE_PREDS=unset NB_EVAL_ONLY=unset args: eeg image -m reve_harness_sealed_wd03 --retry
+## sealed / best_none
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+## sealed / best_present
+[week1-gate] DECISION: BEST bs128 -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image -m reve_harness_sealed_bs128 --retry (NB_SEED=33)
+FAKE-NB RAN: NB_SEED=33 NB_SAVE_PREDS=unset NB_EVAL_ONLY=unset args: eeg image -m reve_harness_sealed_bs128 --retry
+## sealed / best_no_yaml
+[week1-gate] DECISION: /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/models_empty/reve_harness_sealed_bs128.yaml missing -> refusing
+## sealed / best_malformed
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+## sealed / dup_gate
+[week1-gate] DECISION: BEST wd03 but its GATE line is not a single 'GATE wd03 PROMISING' -> refusing

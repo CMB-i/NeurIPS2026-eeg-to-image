@@ -1,0 +1,20 @@
+brain-bzh/reve-base: built in 1.2s | embed_dim 512 depth 22 heads 8 | params 69,254,658 (0.26 GiB fp32)
+  host RSS: before 0.70 GiB, peak during build 1.22 GiB, settled 0.96 GiB
+  safetensors keys 140, model keys 143, matched 139, max|model - file| 0.0; model keys not in file: ['final_layer.1.weight', 'final_layer.1.bias', 'final_layer.2.weight', 'final_layer.2.bias']
+  B=2: output (2, 1536), saved activations 0.316 GiB
+  B=4: output (4, 1536), saved activations 0.372 GiB
+  B=8: output (8, 1536), saved activations 0.484 GiB
+  B=16: output (16, 1536), saved activations 0.707 GiB
+  EXTRAPOLATED B=32: activations 1.15 GiB + params/grads/AdamW 1.04 GiB = 2.20 GiB (+ CUDA context ~0.5 GiB)
+  EXTRAPOLATED B=64: activations 2.05 GiB + params/grads/AdamW 1.04 GiB = 3.09 GiB (+ CUDA context ~0.5 GiB)
+  final host peak RSS 1.86 GiB
+brain-bzh/reve-large: built in 2.8s | embed_dim 1216 depth 22 heads 19 | params 390,132,930 (1.45 GiB fp32)
+  host RSS: before 0.70 GiB, peak during build 3.60 GiB, settled 2.15 GiB
+  safetensors keys 140, model keys 143, matched 139, max|model - file| 0.0; model keys not in file: ['final_layer.1.weight', 'final_layer.1.bias', 'final_layer.2.weight', 'final_layer.2.bias']
+  B=2: output (2, 1536), saved activations 1.591 GiB
+  B=4: output (4, 1536), saved activations 1.724 GiB
+  B=8: output (8, 1536), saved activations 1.990 GiB
+  B=16: output (16, 1536), saved activations 2.520 GiB
+  EXTRAPOLATED B=32: activations 3.58 GiB + params/grads/AdamW 5.84 GiB = 9.42 GiB (+ CUDA context ~0.5 GiB)
+  EXTRAPOLATED B=64: activations 5.70 GiB + params/grads/AdamW 5.84 GiB = 11.55 GiB (+ CUDA context ~0.5 GiB)
+  final host peak RSS 4.41 GiB

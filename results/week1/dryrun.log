@@ -1,0 +1,81 @@
+== predictor sanity: rebuilt SHO-H uids vs known folders
+reve_harness seed 33 save_preds=False: me=ClipLoss,symmetric=Fal...923-635444c8 exists=True expected …635444c8: OK
+reve_harness seed 34 save_preds=False: me=ClipLoss,symmetric=Fal...923-70dc0f6e exists=True expected …70dc0f6e: OK
+reve_harness seed 36 save_preds=True: r.aggregation=mean,loss={...950-9273d9ee exists=True expected …9273d9ee: OK
+  SHO-H s33 resolved data.batch_size = 64
+  SHO-H s33 resolved lightning_optimizer_config.optimizer.kwargs.weight_decay = 0.05
+  SHO-H s33 resolved lightning_optimizer_config.optimizer.lr = 0.0001
+  SHO-H s33 resolved trainer_config.limit_train_batches = 6000
+  SHO-H s33 resolved trainer_config.monitor = 'val/batch_top5_acc'
+
+== reve_harness_bs128 seed 33 (NB_SAVE_PREDS=1)
+uid seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-77690729
+  exists: False
+  vs SHO-H s33 (reve_harness seed 33, as trained): 2 differing keys
+    data.batch_size: 64 -> 128
+    save_test_predictions: '<absent>' -> True
+  vs reve_harness seed 33 + save_preds: 1 differing keys: ['data.batch_size']
+  key data.batch_size exists in SHO-H resolved config: True; instantiated value 128 (want 128)
+  -> PASS
+
+== reve_harness_bs128 seed 34 (NB_SAVE_PREDS=1)
+uid seed=34,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-346a362a
+  exists: False
+  vs SHO-H s33 (reve_harness seed 33, as trained): 3 differing keys
+    data.batch_size: 64 -> 128
+    save_test_predictions: '<absent>' -> True
+    seed: 33 -> 34
+  vs reve_harness seed 34 + save_preds: 1 differing keys: ['data.batch_size']
+  key data.batch_size exists in SHO-H resolved config: True; instantiated value 128 (want 128)
+  -> PASS
+
+== reve_harness_bs256 seed 33 (NB_SAVE_PREDS=1)
+uid seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-96fc8cea
+  exists: False
+  vs SHO-H s33 (reve_harness seed 33, as trained): 2 differing keys
+    data.batch_size: 64 -> 256
+    save_test_predictions: '<absent>' -> True
+  vs reve_harness seed 33 + save_preds: 1 differing keys: ['data.batch_size']
+  key data.batch_size exists in SHO-H resolved config: True; instantiated value 256 (want 256)
+  -> PASS
+
+== reve_harness_bs256 seed 34 (NB_SAVE_PREDS=1)
+uid seed=34,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-678e336c
+  exists: False
+  vs SHO-H s33 (reve_harness seed 33, as trained): 3 differing keys
+    data.batch_size: 64 -> 256
+    save_test_predictions: '<absent>' -> True
+    seed: 33 -> 34
+  vs reve_harness seed 34 + save_preds: 1 differing keys: ['data.batch_size']
+  key data.batch_size exists in SHO-H resolved config: True; instantiated value 256 (want 256)
+  -> PASS
+
+== reve_harness_wd03 seed 33 (NB_SAVE_PREDS=1)
+uid seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-526c9d83
+  exists: False
+  vs SHO-H s33 (reve_harness seed 33, as trained): 2 differing keys
+    lightning_optimizer_config.optimizer.kwargs.weight_decay: 0.05 -> 0.3
+    save_test_predictions: '<absent>' -> True
+  vs reve_harness seed 33 + save_preds: 1 differing keys: ['lightning_optimizer_config.optimizer.kwargs.weight_decay']
+  key lightning_optimizer_config.optimizer.kwargs.weight_decay exists in SHO-H resolved config: True; instantiated value 0.3 (want 0.3)
+  -> PASS
+
+== reve_harness_wd03 seed 34 (NB_SAVE_PREDS=1)
+uid seed=34,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-5bb34398
+  exists: False
+  vs SHO-H s33 (reve_harness seed 33, as trained): 3 differing keys
+    lightning_optimizer_config.optimizer.kwargs.weight_decay: 0.05 -> 0.3
+    save_test_predictions: '<absent>' -> True
+    seed: 33 -> 34
+  vs reve_harness seed 34 + save_preds: 1 differing keys: ['lightning_optimizer_config.optimizer.kwargs.weight_decay']
+  key lightning_optimizer_config.optimizer.kwargs.weight_decay exists in SHO-H resolved config: True; instantiated value 0.3 (want 0.3)
+  -> PASS
+
+SUMMARY
+  bs128 s33: PASS  seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-77690729
+  bs128 s34: PASS  seed=34,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-346a362a
+  bs256 s33: PASS  seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-96fc8cea
+  bs256 s34: PASS  seed=34,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-678e336c
+  wd03 s33: PASS  seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-526c9d83
+  wd03 s34: PASS  seed=34,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-5bb34398
+ALL PASS

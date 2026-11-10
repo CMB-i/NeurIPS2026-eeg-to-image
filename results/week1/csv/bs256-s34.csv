@@ -1,0 +1,3 @@
+variant,subset,n_seg,test/full_retrieval/top1_acc,test/full_retrieval/top1_acc_subject-agg,test/full_retrieval/top5_acc,test/full_retrieval/top5_acc_subject-agg,test/full_retrieval/top1_acc_size=250,test/full_retrieval/top1_acc_subject-agg_size=250,test/full_retrieval/top5_acc_size=250,test/full_retrieval/top5_acc_subject-agg_size=250
+bs256-s34,every8,8192,0.0166015625,0.038750000298023224,0.0662841796875,0.13625000417232513,0.0166015625,0.038750000298023224,0.0662841796875,0.13625000417232513
+bs256-s34,full,64754,0.016647620126605034,0.04749999940395355,0.06781048327684402,0.1599999964237213,0.016647620126605034,0.04749999940395355,0.06781048327684402,0.1599999964237213

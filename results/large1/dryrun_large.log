@@ -1,0 +1,19 @@
+reve_harness s33 (+save_preds): uid seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-85912056
+  exists: False
+  SHO-H s33 rebuilt uid …635444c8 exists=True (expect 635444c8)
+  vs SHO-H s33: 1 differing keys
+    save_test_predictions: '<absent>' -> True
+  built in 1.2s: REVE embed_dim 512, heads 8, depth 22; backbone keys 144; wrapped params 70,042,626 (trainable 70,042,626)
+  forward (2, 32, 120) -> (2, 1536) finite True
+  peak host RSS 1.35 GiB
+PASS
+reve_harness_large s33 (+save_preds): uid seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-35b9f1fd
+  exists: False
+  SHO-H s33 rebuilt uid …635444c8 exists=True (expect 635444c8)
+  vs SHO-H s33: 2 differing keys
+    brain_model_config.from_pretrained_name: 'brain-bzh/reve-base' -> 'brain-bzh/reve-large'
+    save_test_predictions: '<absent>' -> True
+  built in 3.6s: REVE embed_dim 1216, heads 19, depth 22; backbone keys 144; wrapped params 392,002,242 (trainable 392,002,242)
+  forward (2, 32, 120) -> (2, 1536) finite True
+  peak host RSS 3.74 GiB
+PASS

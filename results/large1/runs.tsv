@@ -1,0 +1,2 @@
+variant	seed	model	uid_folder
+LARGE	33	reve_harness_large	/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregation=mean,loss={...950-35b9f1fd

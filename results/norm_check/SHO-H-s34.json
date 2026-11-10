@@ -1,0 +1,43 @@
+{
+ "name": "SHO-H-s34",
+ "folder": "/dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,eval_only=True,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregat...1043-c33b674f",
+ "n": 64754,
+ "norm_mean": 38.630001068115234,
+ "norm_std": 13.933351516723633,
+ "agg_norm_mean": 21.514514923095703,
+ "agg_norm_std": 7.169776439666748,
+ "by_subject": {
+  "mean": {
+   "3": 48.33209228515625,
+   "6": 37.714569091796875,
+   "9": 41.13288116455078,
+   "19": 27.241416931152344
+  },
+  "std": {
+   "3": 13.807537078857422,
+   "6": 11.07544994354248,
+   "9": 11.70299243927002,
+   "19": 9.77993106842041
+  }
+ },
+ "scores": {
+  "raw": {
+   "top5_acc_subject-agg": 0.18000000715255737,
+   "top1_acc_subject-agg": 0.03999999910593033,
+   "top5_acc_size=250": 0.06923124194145203,
+   "top1_acc_size=250": 0.016894709318876266
+  },
+  "l2n": {
+   "top5_acc_subject-agg": 0.17499999701976776,
+   "top1_acc_subject-agg": 0.03999999910593033,
+   "top5_acc_size=250": 0.06923124194145203,
+   "top1_acc_size=250": 0.016894709318876266
+  },
+  "l2n+renorm": {
+   "top5_acc_subject-agg": 0.17499999701976776,
+   "top1_acc_subject-agg": 0.03999999910593033,
+   "top5_acc_size=250": 0.06923124194145203,
+   "top1_acc_size=250": 0.016894709318876266
+  }
+ }
+}

@@ -1,0 +1,10 @@
+params 70,042,626; fixed (params+grads+AdamW) 1.04 GiB
+  B=4: token output shape (4, 32, 512)
+  B=8: token output shape (8, 32, 512)
+  B=16: token output shape (16, 32, 512)
+  saved activations B=4: 0.372 GiB (95.3 MiB/sample)
+  saved activations B=8: 0.484 GiB (61.9 MiB/sample)
+  saved activations B=16: 0.707 GiB (45.3 MiB/sample)
+EXTRAPOLATED B=64: activations 2.05 GiB + fixed 1.04 = 3.09 GiB (excl. CUDA context ~0.5 GiB, allocator slack, transient peaks)
+EXTRAPOLATED B=128: activations 3.84 GiB + fixed 1.04 = 4.88 GiB (excl. CUDA context ~0.5 GiB, allocator slack, transient peaks)
+EXTRAPOLATED B=256: activations 7.41 GiB + fixed 1.04 = 8.46 GiB (excl. CUDA context ~0.5 GiB, allocator slack, transient peaks)

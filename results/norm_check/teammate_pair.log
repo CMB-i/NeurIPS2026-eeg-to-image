@@ -1,0 +1,3 @@
+adi_sub vs teammate_sub/reve_full: max|diff| 0.2024536430835724 bit-identical 5 / 146
+identical keys: ['bank_positions', 'reve.final_layer.1.weight', 'reve.final_layer.1.bias', 'reve.final_layer.2.weight', 'reve.final_layer.2.bias']
+identical to things_best_load (adi): ['bank_positions', 'reve.final_layer.1.weight', 'reve.final_layer.1.bias', 'reve.final_layer.2.weight', 'reve.final_layer.2.bias']

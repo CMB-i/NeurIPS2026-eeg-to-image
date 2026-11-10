@@ -1,0 +1,148 @@
+################ CASE no_summary   ()
+--- train wd03 s35:
+[week1-gate] no /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/no_summary/SUMMARY.md
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- train bs128 s35:
+[week1-gate] no /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/no_summary/SUMMARY.md
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- score:
+[week1-gate] DECISION wd03 s35: gate closed -> not scored
+[week1-gate] DECISION bs128 s35: gate closed -> not scored
+--- sealed:
+[week1-gate] no /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/no_summary/SUMMARY.md
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+################ CASE stale   (GATE wd03 PROMISING;GATE bs128 AMBIGUOUS;GATE bs256 DROP;BEST wd03;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/stale/SUMMARY.md (2026-10-16T13:39:02+05:30) is not newer than /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/gate_after.log (2026-10-16T14:39:02+05:30): stale
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/stale/SUMMARY.md (2026-10-16T13:39:02+05:30) is not newer than /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/gate_after.log (2026-10-16T14:39:02+05:30): stale
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- score:
+[week1-gate] DECISION wd03 s35: gate closed -> not scored
+[week1-gate] DECISION bs128 s35: gate closed -> not scored
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/stale/SUMMARY.md (2026-10-16T13:39:02+05:30) is not newer than /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/gate_after.log (2026-10-16T14:39:02+05:30): stale
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+################ CASE all_drop   (GATE wd03 DROP;GATE bs128 DROP;GATE bs256 DROP;BEST none;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/all_drop/SUMMARY.md: GATE wd03 DROP
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/all_drop/SUMMARY.md: GATE bs128 DROP
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- score:
+[week1-gate] DECISION wd03 s35: gate closed -> not scored
+[week1-gate] DECISION bs128 s35: gate closed -> not scored
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/all_drop/SUMMARY.md: BEST none
+[week1-gate] BEST none
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+################ CASE one_promising   (GATE wd03 PROMISING;GATE bs128 AMBIGUOUS;GATE bs256 DROP;BEST wd03;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/one_promising/SUMMARY.md: GATE wd03 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/one_promising/SUMMARY.md: GATE bs128 AMBIGUOUS
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- score:
+[week1-gate] DECISION wd03 s35: PROMISING -> scoring (train job 901)
+FAKE-SCORE RAN: --variant wd03 --seed 35 --train-job 901
+[week1-gate] DECISION bs128 s35: gate closed -> not scored
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/one_promising/SUMMARY.md: BEST wd03
+[week1-gate] DECISION: BEST wd03 -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image -m reve_harness_sealed_wd03 --retry (NB_SEED=33)
+FAKE-NB RAN: NB_SEED=33 NB_SAVE_PREDS=unset NB_EVAL_ONLY=unset args: eeg image -m reve_harness_sealed_wd03 --retry
+################ CASE best_none   (GATE wd03 DROP;GATE bs128 DROP;GATE bs256 DROP;BEST none;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_none/SUMMARY.md: GATE wd03 DROP
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_none/SUMMARY.md: GATE bs128 DROP
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- score:
+[week1-gate] DECISION wd03 s35: gate closed -> not scored
+[week1-gate] DECISION bs128 s35: gate closed -> not scored
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_none/SUMMARY.md: BEST none
+[week1-gate] BEST none
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+################ CASE best_present   (GATE wd03 PROMISING;GATE bs128 PROMISING;GATE bs256 INCOMPLETE;BEST bs128;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_present/SUMMARY.md: GATE wd03 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_present/SUMMARY.md: GATE bs128 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_bs128 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_bs128 --retry
+--- score:
+[week1-gate] DECISION wd03 s35: PROMISING -> scoring (train job 901)
+FAKE-SCORE RAN: --variant wd03 --seed 35 --train-job 901
+[week1-gate] DECISION bs128 s35: PROMISING -> scoring (train job 903)
+FAKE-SCORE RAN: --variant bs128 --seed 35 --train-job 903
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_present/SUMMARY.md: BEST bs128
+[week1-gate] DECISION: BEST bs128 -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image -m reve_harness_sealed_bs128 --retry (NB_SEED=33)
+FAKE-NB RAN: NB_SEED=33 NB_SAVE_PREDS=unset NB_EVAL_ONLY=unset args: eeg image -m reve_harness_sealed_bs128 --retry
+################ CASE best_no_yaml   (GATE wd03 PROMISING;GATE bs128 PROMISING;GATE bs256 INCOMPLETE;BEST bs128;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_no_yaml/SUMMARY.md: GATE wd03 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_no_yaml/SUMMARY.md: GATE bs128 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_bs128 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_bs128 --retry
+--- score:
+[week1-gate] DECISION wd03 s35: PROMISING -> scoring (train job 901)
+FAKE-SCORE RAN: --variant wd03 --seed 35 --train-job 901
+[week1-gate] DECISION bs128 s35: PROMISING -> scoring (train job 903)
+FAKE-SCORE RAN: --variant bs128 --seed 35 --train-job 903
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_no_yaml/SUMMARY.md: BEST bs128
+[week1-gate] DECISION: /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/models_empty/reve_harness_sealed_bs128.yaml missing -> refusing
+################ CASE best_malformed   (GATE wd03 PROMISING;GATE bs128 PROMISING;GATE bs256 INCOMPLETE;BEST foo;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_malformed/SUMMARY.md: GATE wd03 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_wd03 --retry
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_malformed/SUMMARY.md: GATE bs128 PROMISING
+[week1-gate] DECISION: PROMISING -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness_bs128 --retry
+FAKE-NB RAN: NB_SEED=35 NB_SAVE_PREDS=1 NB_EVAL_ONLY=unset args: eeg image --dataset xu2025alljoined_subjho -m reve_harness_bs128 --retry
+--- score:
+[week1-gate] DECISION wd03 s35: PROMISING -> scoring (train job 901)
+FAKE-SCORE RAN: --variant wd03 --seed 35 --train-job 901
+[week1-gate] DECISION bs128 s35: PROMISING -> scoring (train job 903)
+FAKE-SCORE RAN: --variant bs128 --seed 35 --train-job 903
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/best_malformed/SUMMARY.md: BEST foo
+[week1-gate] BEST 'foo' is not one of: wd03 bs128 bs256
+[week1-gate] DECISION: no BEST variant / summary not trusted -> not training
+################ CASE dup_gate   (GATE wd03 PROMISING;GATE bs128 AMBIGUOUS;GATE wd03 PROMISING;BEST wd03;)
+--- train wd03 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/dup_gate/SUMMARY.md: GATE wd03 PROMISING
+[week1-gate] expected exactly 1 GATE line for wd03, found 2
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- train bs128 s35:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/dup_gate/SUMMARY.md: GATE bs128 AMBIGUOUS
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+--- score:
+[week1-gate] DECISION wd03 s35: gate closed -> not scored
+[week1-gate] DECISION bs128 s35: gate closed -> not scored
+--- sealed:
+[week1-gate] /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/dup_gate/SUMMARY.md: BEST wd03
+[week1-gate] DECISION: BEST wd03 -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image -m reve_harness_sealed_wd03 --retry (NB_SEED=33)
+FAKE-NB RAN: NB_SEED=33 NB_SAVE_PREDS=unset NB_EVAL_ONLY=unset args: eeg image -m reve_harness_sealed_wd03 --retry
+################ CASE gate_after_unset (one_promising summary)
+[week1-gate] GATE_AFTER=<unset> does not exist
+[week1-gate] DECISION: not PROMISING / not trusted -> not training
+################ CASE wrong_model (one_promising, GATE_TAG=wd03 but -m reve_harness_bs128)
+[week1-gate] DECISION: arguments do not select -m reve_harness_wd03 -> refusing
+################ CASE no_save_preds (one_promising, wd03, NB_SAVE_PREDS unset)
+[week1-gate] DECISION: needs NB_SEED and NB_SAVE_PREDS=1 (and no NB_EVAL_ONLY) -> refusing
+################ CASE sealed with NB_SAVE_PREDS=1 leaking from env (best_present)
+[week1-gate] DECISION: BEST bs128 -> running /tmp/claude-1316/-dgxa-home-se24ucse119/f7c9f56d-ae5e-462b-a503-fdab3c03c468/scratchpad/gatetest/fake_nb.sbatch eeg image -m reve_harness_sealed_bs128 --retry (NB_SEED=33)
+FAKE-NB RAN: NB_SEED=33 NB_SAVE_PREDS=unset NB_EVAL_ONLY=unset args: eeg image -m reve_harness_sealed_bs128 --retry

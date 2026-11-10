@@ -1,0 +1,13 @@
+zA_things_h_ep10: members [('m1_things_h.pt', 'harness'), ('m2_things_ep10.pt', 'harness')]; load 17.2 s
+  B=64: shape (64, 1536) dtype torch.float32 finite True
+  B=3: shape (3, 1536) dtype torch.float32 finite True
+  B=1: shape (1, 1536) dtype torch.float32 finite True
+  ensemble vs mean of members: max|diff| 0.000e+00
+  B=1 vs row 0 of B=64: max|diff| 1.287e-05; B=3 vs rows 0-2: 1.144e-05
+  member output norms (mean): [123.91, 147.28]
+  CPU time B=64 per member (8 threads): [0.74, 0.72] s
+  m1_things_h.pt (harness) vs original harness Solver: max|diff| 0.0
+  m2_things_ep10.pt (harness) vs original harness Solver: max|diff| 0.0
+  shuffled + 'EEG X-REF' names vs plain order: max|diff| 0.0
+  missing channel -> ValueError: input lacks 1 training channel(s) ['AF8']; input has ['Fp1', 'F3', 'F7', 'FT9', 'FC5', 'FC...
+  peak RSS 2737124 KB, wall 29.67 s

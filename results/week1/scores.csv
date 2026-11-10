@@ -1,0 +1,9 @@
+variant,seed,uid,status,full_subj_agg,single_trial,train_job,train_state,train_elapsed,gpu,post_run_check,refusals,oom,intended_key,score_peak_rss_gb,note,scored_at
+SHO-H,33,1039-3caa0423,ok,0.19875000417232513,0.07045124471187592,,,,,,,,,4.12,control reproduces 0.19875000417232513,2026-10-16T16:19:09
+SHO-H,34,1043-c33b674f,ok,0.18000000715255737,0.06923124194145203,,,,,,,,,4.14,control reproduces 0.18000000715255737,2026-10-16T16:19:27
+wd03,33,.950-526c9d83,ok,0.17499999701976776,0.07051301747560501,28119,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,lightning_optimizer_config.optimizer.kwargs.weight_decay=0.3 (OK),4.13,,2026-10-16T18:12:21
+wd03,34,.950-5bb34398,ok,0.20250000059604645,0.0721808671951294,28121,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,lightning_optimizer_config.optimizer.kwargs.weight_decay=0.3 (OK),4.10,,2026-10-16T20:06:47
+bs128,33,.950-77690729,ok,0.17249999940395355,0.06655959784984589,28123,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,data.batch_size=128 (OK),4.11,,2026-10-16T23:18:00
+bs128,34,.950-346a362a,ok,0.17249999940395355,0.06623528897762299,28125,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,data.batch_size=128 (OK),4.13,,2026-10-17T02:28:00
+bs256,33,.950-96fc8cea,ok,0.17499999701976776,0.0682428851723671,28127,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,data.batch_size=256 (OK),4.15,,2026-10-17T05:45:14
+bs256,34,.950-678e336c,ok,0.1599999964237213,0.06781048327684402,28129,<no sacct>,,A100-SXM4-40GB MIG 3g.20gb,0,,no,data.batch_size=256 (OK),4.16,,2026-10-17T09:02:19

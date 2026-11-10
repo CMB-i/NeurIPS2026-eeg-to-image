@@ -1,0 +1,70 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+brain_model_config:
+  =replace=: true
+  name: NtReve
+  from_pretrained_name: brain-bzh/reve-base
+  channel_mapping: !include channel_mappings/reve.json
+downstream_model_wrapper:
+  model_output_key: null
+  aggregation: mean
+  probe_config: linear
+  # transformer.layers.*.0.{to_qkv,to_out}, as in the REVE paper
+  lora_target_modules:
+    - to_qkv
+    - to_out
+
+# Paper config (El Ouahidi et al. NeurIPS 2025): StableAdamW, warmup + ReduceOnPlateau, attn-pool or flatten + Linear head, 2-step (linear probe then LoRA on QKVO); most downstream hyperparams unspecified.
+
+# SEALED candidate (a) - DRAFT, not run. Copy into neuralbench/models/, then:
+#   NB_SEED=33 sbatch --export=ALL slurm/nb.sbatch eeg image -m reve_harness_sealed_a --retry   (no --dataset)
+# Only the data split differs from SHO-H (reve_harness on xu2025alljoined_subjho):
+#   train/val = stim_train trials of ALL 20 Xu2025 subjects (SHO-H held 9 12 15 18 out);
+#   val       = 10% of those recordings (valid_split_ratio is a fraction of the training set),
+#               random by timeline, seed 33; NOT stratified per subject (PredefinedSplit);
+#               checkpoint = best val/batch_top5_acc, as before;
+#   test      = stim_test trials of 9 12 15 18 (PredefinedSplit requires a test split); those
+#               subjects are now SEEN, so the test score is image-held-out only.
+data:
+  # SEALED-bs128 (WEEK1 ext B): = reve_harness_sealed_final.yaml + data.batch_size 64 -> 128 only
+  batch_size: 128
+  channel_positions:
+    # REVE's pretrained position bank is in MNE head-frame metres.
+    normalize: false
+  # Full study block, because a --dataset overlay is merged AFTER the model yaml and its
+  # data.study =replace= would wipe split keys set here (experiment_config.py:285-301).
+  # Run WITHOUT --dataset. source: mirrors datasets/xu2025alljoined_subjho.yaml plus the
+  # path/infra defaults that _merge_dataset_config restores (experiment_config.py:157-161),
+  # so the cached Xu2025 events are reused (dry-run checks the resolved source is identical).
+  study:
+    =replace=: true
+    source:
+      name: Xu2025Alljoined
+      path: !!python/name:neuralbench.config_manager.DATA_DIR
+      infra:
+        backend: Cached
+        folder: !!python/name:neuralbench.config_manager.CACHE_DIR
+      timelines:
+        infra:
+          backend: ProcessPool
+          folder: CACHE_DIR
+          max_jobs: 1
+    filter_stimuli:
+      name: QueryEvents
+      query: "type != 'Image' or label == 'stim_train' or (label == 'stim_test' and subject in ['Xu2025Alljoined/9', 'Xu2025Alljoined/12', 'Xu2025Alljoined/15', 'Xu2025Alljoined/18'])"
+    split:
+      name: PredefinedSplit
+      test_split_query: "label == 'stim_test'"
+      col_name: split
+      valid_split_by: timeline
+      valid_split_ratio: 0.1
+      valid_random_state: 33
+  summary_columns: [filepath]
+# SEALED-FINAL: = reve_harness_sealed_a.yaml + an explicit checkpoint/EarlyStopping monitor, so the
+# recipe does not depend on the image task default (0.3.1 val/batch_top5_acc; 0.4.0 changes it).
+trainer_config:
+  monitor: val/batch_top5_acc

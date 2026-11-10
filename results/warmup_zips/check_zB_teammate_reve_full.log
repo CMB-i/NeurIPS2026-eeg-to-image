@@ -1,0 +1,13 @@
+zB_teammate_reve_full: members [('m3_teammate_reve_full.pt', 'plain')]; load 16.4 s
+  B=64: shape (64, 1536) dtype torch.float32 finite True
+  B=3: shape (3, 1536) dtype torch.float32 finite True
+  B=1: shape (1, 1536) dtype torch.float32 finite True
+  ensemble vs mean of members: max|diff| 0.000e+00
+  B=1 vs row 0 of B=64: max|diff| 7.629e-06; B=3 vs rows 0-2: 8.583e-06
+  member output norms (mean): [141.07]
+  CPU time B=64 per member (8 threads): [0.77] s
+  m3_teammate_reve_full.pt (plain) vs original plain Solver: max|diff| 0.0
+  m3_teammate_reve_full.pt: load_state_dict(strict=True) missing [] unexpected [] -> passes
+  shuffled + 'EEG X-REF' names vs plain order: max|diff| 0.0
+  missing channel -> ValueError: input lacks 1 training channel(s) ['AF8']; input has ['Fp1', 'F3', 'F7', 'FT9', 'FC5', 'FC...
+  peak RSS 2457076 KB, wall 25.07 s

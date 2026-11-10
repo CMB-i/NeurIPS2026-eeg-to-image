@@ -1,0 +1,20 @@
+all_drop: GATE wd03 DROP
+all_drop: GATE bs128 DROP
+all_drop: GATE bs256 DROP
+all_drop: BEST none
+boundaries: GATE wd03 AMBIGUOUS
+boundaries: GATE bs128 PROMISING
+boundaries: GATE bs256 AMBIGUOUS
+boundaries: BEST bs128
+none_scored: GATE wd03 INCOMPLETE
+none_scored: GATE bs128 INCOMPLETE
+none_scored: GATE bs256 INCOMPLETE
+none_scored: BEST none
+one_promising: GATE wd03 PROMISING
+one_promising: GATE bs128 AMBIGUOUS
+one_promising: GATE bs256 DROP
+one_promising: BEST wd03
+two_promising: GATE wd03 PROMISING
+two_promising: GATE bs128 PROMISING
+two_promising: GATE bs256 INCOMPLETE
+two_promising: BEST bs128
