@@ -1,5 +1,5 @@
 --- /dgxa_home/se24ucse119/main.py.pre-ckpt	2026-10-01 07:40:55.914690581 +0530
-+++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/main.py	2026-10-01 07:40:55.934690946 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/main.py	2026-10-08 08:57:13.550479595 +0530
 @@ -111,7 +111,7 @@
  
      # Others
@@ -9,3 +9,12 @@
      infra: TaskInfra = TaskInfra(version="1")
      dummy: dict[str, tp.Any] = {}  # Useful to avoid overwriting experiments between grids
      brain_model_name: str = ""
+@@ -170,6 +170,8 @@
+             val_loader=val_loader,
+             wandb_logger=self._wandb_logger,
+             loss=self.loss,
++            # PATCH (AUG-1): train-only harness augmentation preset; dummy is in the cache uid
++            harness_aug=self.dummy.get("harness_aug"),
+         )
+ 
+         if self.target_scaler is not None:

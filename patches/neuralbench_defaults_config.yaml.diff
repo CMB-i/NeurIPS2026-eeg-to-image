@@ -1,5 +1,5 @@
 --- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/defaults/config.yaml.bak	2026-09-25 00:08:54.903604939 +0530
-+++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/defaults/config.yaml	2026-10-03 22:38:34.267526450 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/defaults/config.yaml	2026-10-17 09:02:49.028794809 +0530
 @@ -20,7 +20,7 @@
    gpus_per_node: 1
    cpus_per_task: !!python/name:neuralbench.config_manager.N_CPUS
@@ -9,7 +9,7 @@
    slurm_constraint: !!python/name:neuralbench.config_manager.SLURM_CONSTRAINT
    mode: cached
  trainer_config:
-@@ -28,7 +28,7 @@
+@@ -28,10 +28,10 @@
    mode: min
    patience: 5
    fast_dev_run: false
@@ -17,7 +17,11 @@
 +  n_epochs: 5
    precision: "32-true"
    gradient_clip_val: 1.0
-   limit_train_batches: null
+-  limit_train_batches: null
++  limit_train_batches: 6000
+   limit_val_batches: null
+   num_sanity_val_steps: 0
+ lightning_optimizer_config:
 @@ -68,13 +68,14 @@
      scaler: RobustScaler
      clamp: 20.0
