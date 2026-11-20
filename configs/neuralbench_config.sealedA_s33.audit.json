@@ -1,0 +1,13 @@
+{
+  "USER": "se24ucse099",
+  "ENTITY_NAME": "se24ucse099",
+  "PROJECT_NAME": "neuralbench",
+  "SLURM_PARTITION": "gpu_student",
+  "SLURM_CONSTRAINT": "",
+  "N_CPUS": 10,
+  "CLUSTER": null,
+  "CACHE_DIR": "/dgxa_home/se24ucse099/.cache/neuralset",
+  "SAVE_DIR": "/dgxa_home/se24ucse099/NeurIPS2026-eeg-to-image/audit_runs/sealedA_s33",
+  "DATA_DIR": "/dgxa_home/se24ucse099/neuralbench_datasets",
+  "WANDB_HOST": ""
+}
