@@ -104,3 +104,10 @@ Expected uid: `923-d69579ce`. Expected `best.ckpt` sha256: `47fd1c69e1c1be24eca7
 Reproduction evidence: `docs/SEALED_A_FINAL_REPRODUCTION_REPORT.md` (source-identity SHA-256s, environment and configuration parity, data/split/cache verification).
 
 Submission export: `tools/export_submission.py` converts the Lightning checkpoint (strip `model.` prefix, drop `loss.temperature`) into `weights.pt` for the Solver. The equivalence check `tools/solver_equivalence.py` must pass (max absolute difference 0.0) between NeuralBench output and Solver output on real batches before zipping and uploading.
+
+## Alternative candidates
+
+For the sealed phase we also prepared:
+
+- **sealedA_s34**: same `reve_harness_sealed_a` recipe as sealedA_s33, seed 34. Checkpoint sha256 `adef4172db75e77c53bb43545b1ec6bab50ae78b1b456c2c497b2d52636db2ce`. Exported with `tools/export_submission.py --channels xu2025`; submission zip sha256 `570bdc054709a5766106c28c7e902dad5daf126cd7251186e00e2b05365770a6`. Covered by tag `sealed-final` (same recipe, different seed — audit team invokes with `NB_SEED=34`).
+- **sealed_all33**: alternative candidate, single seed 33, trained on the all-20-subjects training set plus `stim_test` from the Alljoined public partition (TODO: confirm exact held-out subject from the training logs). Allowed per the rules (training on public `stim_test` is explicitly permitted; sealed test is 11 new subjects with unseen images). TODO: commit recipe yaml filename before audit.
