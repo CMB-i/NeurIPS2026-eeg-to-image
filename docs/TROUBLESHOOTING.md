@@ -42,7 +42,9 @@ Every failure we hit, in the order we hit it. Check here before debugging someth
 | 36 | `rsync` without excludes overwrote the Mac master docs with older DGX copies | DGX docs lag the Mac masters | `git checkout -- <the five docs>`; keep the excludes |
 | 37 | Codabench upload of a 1 GB zip fails during transfer | size or timeout on a slow link (260-500 MB zips upload fine) | drop it, or upload from campus |
 | 38 | `pip index versions neuralbench` shows only 0.0.1 | wrong venv or index | `conda activate neuralbench`, then `--index-url https://pypi.org/simple` |
-
+| 39 | Cross-account file access on DGX: `ls /dgxa_home/<other-user>/...` returns "Permission denied" even for teammate's shared project | Home-dir default perms are `drwxr-x---`, blocking other-account traverse | Owner runs `chmod -R a+rX ~/<project>/` and `chmod a+x ~/` (grants read + dir-traverse to all); do NOT share logins |
+| 40 | NeuralBench training hangs or crashes on first batch with `num_workers=10` | Our account quota is 2 CPUs; 10 DataLoader workers oversubscribe | Set `N_CPUS: 2` in `~/.neuralbench/config.json` (matches account quota). Equivalent to `num_workers=2` in the resolved uid.yaml. Does NOT change the trained checkpoint identity (not in uid hash) |
+| 41 | `git log --oneline <hash>..HEAD` returns `fatal: ambiguous argument '<hash>..HEAD': unknown revision` | The commit was in a local-only repo that was later re-created with new history and pushed to GitHub; the original hash is gone | Audit team only sees GitHub history. Reference hashes that exist on `origin/main` (and tag `sealed-final`), not legacy local-only hashes |
 ## Useful commands
 
 ```bash
