@@ -4,6 +4,8 @@ NeurIPS 2026 EEG/EMG Foundation Challenge — Track 1 (EEG-to-image retrieval)
 Team: visualtranslators
 Audit tag: `sealed-final` (commit ad2096b, GitHub `CMB-i/NeurIPS2026-eeg-to-image`)
 
+The final submitted entry is the two-member ensemble `ens2` (see [Final submission](#final-submission)). Everything below up to that section describes the single-model recipe (sealedA seed 33) that both members and the audit reproduction share.
+
 ## Model
 
 REVE-base (brain-bzh/reve-base, ~70M parameters) initialised from the public pretrained checkpoint, wrapped in a thin harness that interpolates 120-sample windows to the 200 samples REVE expects. Output: linear projection to 1536 dimensions, matching DINOv2-giant's embedding space. Aggregation across tokens: mean.
@@ -68,7 +70,7 @@ Inference: full sealed test pass in ~5 minutes on one A100 (observed 477 s durin
 - REVE-base: public weights from `brain-bzh/reve-base` on HuggingFace. Original paper: El Ouahidi, Y., et al. "REVE: A Foundation Model for EEG Across Tasks and Montages" (arXiv:2510.21585). Used as initialization; all REVE weights are fine-tuned during our training.
 - DINOv2-giant: public weights from `facebook/dinov2-giant` on HuggingFace. Used frozen as the target embedding space; never fine-tuned.
 - No other pre-training.
-- THINGS-EEG2 (`gifford2022large`) was explored during warm-up but is NOT used in the final sealed recipe.
+- THINGS-EEG2 (`gifford2022large`) was used only in warm-up and exploratory runs (`experiments/registry.csv`: THINGS-H, THINGS-INIT, EXP-B). It is not part of the `reve_harness_sealed_a` recipe: `patches/reve_harness_sealed_a.yaml` declares only the `Xu2025Alljoined` study and loads REVE from `brain-bzh/reve-base`, and the documented training command (below) passes no `-c` warm-start checkpoint. THINGS-INIT was judged AMBIGUOUS and not adopted (`docs/ROADMAP.md`).
 
 ## Inference
 
@@ -105,9 +107,76 @@ Reproduction evidence: `docs/SEALED_A_FINAL_REPRODUCTION_REPORT.md` (source-iden
 
 Submission export: `tools/export_submission.py` converts the Lightning checkpoint (strip `model.` prefix, drop `loss.temperature`) into `weights.pt` for the Solver. The equivalence check `tools/solver_equivalence.py` must pass (max absolute difference 0.0) between NeuralBench output and Solver output on real batches before zipping and uploading.
 
-## Alternative candidates
+## Final submission
 
-For the sealed phase we also prepared:
+The final submitted entry is a **two-member ensemble, `ens2`**:
 
-- **sealedA_s34**: same `reve_harness_sealed_a` recipe as sealedA_s33, seed 34. Checkpoint sha256 `adef4172db75e77c53bb43545b1ec6bab50ae78b1b456c2c497b2d52636db2ce`. Exported with `tools/export_submission.py --channels xu2025`; submission zip sha256 `570bdc054709a5766106c28c7e902dad5daf126cd7251186e00e2b05365770a6`. Covered by tag `sealed-final` (same recipe, different seed — audit team invokes with `NB_SEED=34`).
-- **sealed_all33**: alternative candidate, single seed 33, trained on the all-20-subjects training set plus `stim_test` from the Alljoined public partition (TODO: confirm exact held-out subject from the training logs). Allowed per the rules (training on public `stim_test` is explicitly permitted; sealed test is 11 new subjects with unseen images). TODO: commit recipe yaml filename before audit.
+| Member | Recipe | Seed | Weights md5 |
+|---|---|---|---|
+| sealedA s33 | `reve_harness_sealed_a` | 33 | `5a7986cbb26efcb5c396921e6d71099f` |
+| sealedA s34 | `reve_harness_sealed_a` | 34 | `3594f8feec58f06ec7c6d8ef2f884171` |
+
+- Both members: REVE-base + Linear(512 → 1536) head, harness-matched preprocessing (as above), trained on all 20 Xu2025 subjects with the same recipe.
+- Output: the **raw mean** of the two members' 1536-d outputs (no normalisation, no weighting).
+- Solver: `submission/submission_ens2.py` (sha256 starts `d9dfc75f`; full value `d9dfc75f41d0ddfe12a9d655901c953b00b78ebba858b0f2ef8d54640ddcd1a4`, verified against the file in this repo). Checker: `submission/check_ens2.py`.
+- `ens2` zip: sha256 `cd1a00d3a82c5c6cf560edd545929d5f2d5a66e20a40d13128d4a513472f3366`, 520,156,114 B (not in git; see `docs/ARTIFACTS.md`).
+- The member that scored 0.000876 alone is sealedA s33, shipped as `sealedA_s33_v3_submission.zip` (sha256 `2bf85b37d40d6fbbdcc6b424c546fe603be7bccf7a078354c1fb41611ab9cec7`, also recorded in `docs/SEALED_RETRAIN.md`).
+
+### Correctness checks (256 real windows)
+
+From `experiments/dgx_nov21_22/ens2_check/checks_42773.log` (CPU, 256 real test windows of shape 32 × 120, dataset order equal to training order):
+
+| Check | Result |
+|---|---|
+| Ensemble output vs manual mean of the two members, max abs diff | 0.0 |
+| 1-member ensemble vs the shipped v3 Solver on the same weights, max abs diff | 0.0 |
+| Shuffled rows / repeated call, max abs diff | 0.0 / 0.0 |
+| Batch sizes 1, 7, 64, max abs diff | 1.9e-6 |
+| Members differ (sanity) | 3.5 max abs diff; mean cosine between members 0.667 |
+| CPU ms per batch of 64: one member / ensemble | 4325.7 / 8490.4 (ratio 1.96) |
+
+Projected grader runtime of about 5,166 s was extrapolated by the maintainers from this CPU timing ratio. It was not measured on the grader. The absolute figure is not in a repo log.
+
+### Scores
+
+| Entry | Sealed-board score | Source |
+|---|---|---|
+| `ens2` (s33 + s34) | [FILL ME: score], rank 63 | maintainer-reported (Codabench); not in repo files |
+| sealedA s33, single | 0.000876 (rank 64 at the time) | `docs/ROADMAP.md` for the score; rank maintainer-reported |
+| sealedA s35, single | 0.000807 | maintainer-reported |
+| sealed_all33 | 0.000479 | maintainer-reported |
+| Adi's 6-member ensemble | 0.00075 | maintainer-reported |
+
+### Evidence for the ensemble choice
+
+The offline control blending the two members (0.5·s33 + 0.5·s34, px_eval, sharp 200-way gallery, 800 queries, paired bootstrap against s33 alone) gave top-5 **+0.0050** with a 95% CI of [−0.0125, +0.0225] (`experiments/dgx_nov21_22/ubp_test/blend_42733.log`). The interval spans zero, so **the ensemble choice was not statistically supported offline**.
+
+### Alternative candidates (not submitted as final)
+
+- **sealedA_s34** alone: same recipe, seed 34. Checkpoint sha256 `adef4172db75e77c53bb43545b1ec6bab50ae78b1b456c2c497b2d52636db2ce`; single-model zip sha256 `570bdc054709a5766106c28c7e902dad5daf126cd7251186e00e2b05365770a6`. It is the second member of `ens2`.
+- **sealed_all33**: single seed 33 trained on the all-20-subjects set including `stim_test` trials from the public partition (allowed by the rules; the sealed test is 11 new subjects). Sealed score 0.000479 (maintainer-reported), below sealedA s33. We make no claim about why. The exact held-out subject and the recipe yaml filename were not recorded in the repo.
+
+## Patches in the installed NeuralBench that did not touch the sealed models
+
+### RKD-1 (train-only relational loss)
+
+The installed NeuralBench 0.3.1 also carries RKD-1. It changes `pl_module.py` and `main.py`; see
+`patches/neuralbench_pl_module_rkd1.diff`, `patches/neuralbench_main_rkd1.diff`, `patches/reve_harness_rkd.yaml`
+and `patches/README_RKD1.md`.
+
+- **What it does:** adds a train-only RKD-style relational auxiliary loss, `L = L_clip + λ·L_rel` with λ = 17.5.
+- **When it's active:** only when env `NB_RKD=1` and `dummy.rkd > 0` (yaml `reve_harness_rkd`) are both set. Eval-only runs force λ = 0.
+- **Effect when inactive:** the code path is bitwise identical to the unpatched module, and baseline cache uids are unchanged.
+- **Sealed models:** it played no part in training or packaging any sealed model. All sealed-A runs predate it (installed 2026-11-19), and the export script and solver do not import NeuralBench.
+- **Result:** the single experiment that used it lost (subj-agg top-5 0.1637 vs 0.1988).
+
+Post-deadline experiments (Nov 21–22) used further local patches to `pl_module.py` / `main.py` / `image.py` (bank loss, AUX-CONCEPT, TEXT-1, image blur). Their diffs are under `experiments/dgx_nov21_22/*/`; none was used for any submitted weights, and results are in `docs/NEGATIVE_RESULTS.md`.
+
+## Declarations
+
+- **Data:** Xu2025 Alljoined-1.6M (`xu2025alljoined`), downloaded from HuggingFace after accepting its licence gate. The repo's loader declares the licence as `CC-BY-NC-SA-4.0` (`patches/xu2025alljoined_loader.py:67`); use is non-commercial. Training used the public `stim_train` trials of all 20 subjects (plus the public `stim_test` trials of subjects 9/12/15/18 as a local test set). No access to the sealed test split at any point.
+- **Pretrained models:** REVE-base (`brain-bzh/reve-base`, fine-tuned end to end) and frozen DINOv2-giant (`facebook/dinov2-giant`, target space only).
+- **THINGS-EEG2:** warm-up and exploratory runs only (see Pre-training disclosures); no submitted weights derive from it according to `patches/reve_harness_sealed_a.yaml` and the training command above.
+- **CLIP text tower:** used only in the post-deadline TEXT-1 experiment (`experiments/dgx_nov21_22/post_deadline/text/`); not in any submitted model.
+- **Scoring harness:** unmodified. Our changes are confined to the NeuralBench training environment (`patches/`) and the Solver.
+- **Compute:** 2 CPU / 16 GB RAM / one A100 MIG slice per account via `sbatch` (see Compute estimate).
