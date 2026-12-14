@@ -1,0 +1,62 @@
+--- image.py.current	2026-11-21 16:44:48.507981727 +0530
++++ image.py.proposed	2026-11-21 16:45:19.820572171 +0530
+@@ -100,6 +100,40 @@
+     return str(event.study_relative_path())
+ 
+ 
++# PATCH (UBP-1): optional static blur of each image before the frozen encoder. Port of UBP's
++# FoveaBlur (github HaitaoWuTJU/Uncertainty-aware-Blur-Prior, base/inpating_data.py; configs/eeg/ubp.yaml:
++# h=w=224, blur_kernel_size=51, curve_type=exp, system_g=3). UBP blurs 224x224 images with
++# cv2.GaussianBlur((k,k), 0); here the kernel is scaled to the native resolution (sigma, k x min(H,W)/224)
++# so everything after the blur is the unchanged sharp pipeline. Off (None) = unchanged code path.
++def _cv2_sigma(k: int) -> float:  # OpenCV's sigma for sigmaX=0
++    return 0.3 * ((k - 1) * 0.5 - 1) + 0.8
++
++
++class _UbpBlur:
++    def __init__(self, ksize224: int, fovea_g: float | None) -> None:
++        self.ksize224, self.fovea_g = int(ksize224), fovea_g
++
++    def __call__(self, image: tp.Any) -> tp.Any:
++        from torchvision.transforms import functional as TF
++
++        x = TF.pil_to_tensor(image.convert("RGB")).float()  # [3, H, W], 0..255
++        h, w = x.shape[-2:]
++        scale = min(h, w) / 224
++        k = int(round(self.ksize224 * scale)) | 1
++        sig = _cv2_sigma(self.ksize224) * scale
++        blurred = TF.gaussian_blur(x, [k, k], [sig, sig])  # reflect padding == cv2 BORDER_REFLECT_101
++        if self.fovea_g is None:  # uniform blur
++            out = blurred
++        else:  # sharp weight = 0.5 * exp(-g * d / d_max), d from (w//2, h//2) as in UBP FoveaBlur
++            cy, cx = h // 2, w // 2
++            yy, xx = torch.meshgrid(torch.arange(h), torch.arange(w), indexing="ij")
++            dmax = float(((h - cy - 1) ** 2 + (w - cx - 1) ** 2) ** 0.5)
++            d = (((yy - cy) ** 2 + (xx - cx) ** 2).float().sqrt() / dmax).clamp(max=1.0)
++            mask = 0.5 * torch.exp(-self.fovea_g * d)
++            out = mask * x + (1 - mask) * blurred
++        return TF.to_pil_image(out.round().clamp(0, 255).to(torch.uint8))
++
++
+ class HuggingFaceImageConfig(hf.HuggingFaceConfig):
+     processor_kwargs: dict[str, tp.Any] | None = {"do_rescale": False}
+     HF_CLASS_DEFAULTS: tp.ClassVar[dict[str, dict[str, str]]] = {
+@@ -137,6 +171,9 @@
+     infra: MapInfra = MapInfra(version="v6", **CLUSTER_DEFAULTS)
+     batch_size: int = 32
+     imsize: int | None = None
++    # PATCH (UBP-1): None = no blur (default, so existing cache/experiment uids are unchanged)
++    blur_ksize224: int | None = None
++    blur_fovea_g: float | None = None
+     frequency: float | tp.Literal["native"] = 0.0  # type: ignore[assignment]
+ 
+     @classmethod
+@@ -161,6 +198,8 @@
+         transfs = [transforms.ToTensor()]
+         if self.imsize is not None:
+             transfs = [transforms.Resize(self.imsize)] + transfs
++        if self.blur_ksize224 is not None:  # PATCH (UBP-1): blur first, at native resolution
++            transfs = [_UbpBlur(self.blur_ksize224, self.blur_fovea_g)] + transfs
+         dset = _ImageDataset(events, transform=transforms.Compose(transfs))
+         dloader = DataLoader(
+             dset,

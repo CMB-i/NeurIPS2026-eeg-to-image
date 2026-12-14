@@ -1,0 +1,16 @@
+node=dgxa start=2026-11-21T00:10:37+05:30
+[PASS] P shoH_s34_best_load.pt == 70dc0f6e best.ckpt (146 keys, bit-identical)
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+Traceback (most recent call last):
+  File "/dgxa_home/se24ucse119/aux_concept/aux_test.py", line 63, in <module>
+    orig_pl = load_orig("pl_module_orig", "pl_module.py.orig.20261121")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/aux_concept/aux_test.py", line 57, in load_orig
+    mod = importlib.util.module_from_spec(spec)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 810, in module_from_spec
+AttributeError: 'NoneType' object has no attribute 'loader'
+provenance rc=0 tests rc=1 end=2026-11-21T00:10:50+05:30

@@ -1,0 +1,70 @@
+dgxb
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-2412777a-5ba3-0265-76ea-6a7b051248d7)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-c6de2e38-906f-b162-f7d6-a479b2d3a706)
+  MIG 2g.10gb     Device  0: (UUID: MIG-9db1dd91-4d37-5099-a71d-5da39473d5f3)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-04f52cfb-c026-5f47-2b5b-b3d67cfc11b0)
+node=dgxb start=2026-11-21T16:57:52+05:30
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+sharp target folder: neuralset.extractors.image.HuggingFaceImage._get_data,v6/imsize=518,layers=0.67,name=HuggingFaceImage,model_name=facebook-dinov2-giant-707b728a | cache root: /dgxa_home/se24ucse119/neuralbench_storage/cache
+Loading weights:   0%|          | 0/727 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 648/727 [00:00<00:00, 6456.19it/s]Loading weights: 100%|██████████| 727/727 [00:00<00:00, 6397.74it/s]
+sharp recompute vs cache (16 imgs): max|diff| 0.00e+00, min cos 1.00000000
+
+[k=51] target folder: neuralset.extractors.image.HuggingFaceImage._get_data,v6/imsize=518,layers=0.67,blur_fovea_g=3,blur_ksize224=51,name=HuggingFaceImage,model_name=facebook-dinov2-giant-00413c10
+  0%|          | 0/16740 [00:00<?, ?it/s]2026-11-21 16:58:21 - INFO - neuralset.extractors.image:213 - Computing 16740 image latents
+
+Computing image embeddings:   0%|          | 0/2093 [00:00<?, ?it/s][A
+
+Loading weights:   0%|          | 0/727 [00:00<?, ?it/s][A[ALoading weights: 100%|██████████| 727/727 [00:00<00:00, 8884.06it/s]
+Computing image embeddings:   0%|          | 0/2093 [00:01<?, ?it/s]
+Traceback (most recent call last):
+  File "/dgxa_home/se24ucse119/ubp_test/feat_blur.py", line 63, in <module>
+    X = np.stack([np.asarray(x, np.float32) for x in t._get_data(events)])
+                                                     ^^^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/exca/map.py", line 343, in _method_override
+    return self._method_override_futures(items)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/exca/map.py", line 430, in _method_override_futures
+    out = self._call_and_store(
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/exca/map.py", line 494, in _call_and_store
+    for item, output in in_out:
+                        ^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/image.py", line 258, in _get_data
+    yield from self._iter_image_latents(
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/image.py", line 232, in _iter_image_latents
+    batch_images = batch_images.to(self.model_device)
+                                   ^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/hf.py", line 234, in model_device
+    parameter = next(self.model.parameters(), None)
+                     ^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/hf.py", line 229, in model
+    self._model = self.load_model()
+                  ^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/hf.py", line 276, in load_model
+    model.to(self.device)
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3706, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1343, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/torch/nn/modules/module.py", line 903, in _apply
+    module._apply(fn)
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/torch/nn/modules/module.py", line 903, in _apply
+    module._apply(fn)
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/torch/nn/modules/module.py", line 903, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1329, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 9.62 GiB of which 26.94 MiB is free. Process 935294 has 10.34 GiB memory in use. Including non-PyTorch memory, this process has 9.57 GiB memory in use. Of the allocated memory 9.10 GiB is allocated by PyTorch, and 316.63 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+  0%|          | 0/16740 [00:02<?, ?it/s]

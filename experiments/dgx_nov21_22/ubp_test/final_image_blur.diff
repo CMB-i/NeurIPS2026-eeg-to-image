@@ -1,0 +1,78 @@
+--- /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/image.py.orig.20261121	2026-09-25 00:08:48.055482941 +0530
++++ /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/extractors/image.py	2026-11-21 16:56:13.456897445 +0530
+@@ -100,6 +100,56 @@
+     return str(event.study_relative_path())
+ 
+ 
++# PATCH (UBP-1): optional static blur of each image before the frozen encoder. Port of UBP's
++# FoveaBlur (github HaitaoWuTJU/Uncertainty-aware-Blur-Prior, base/inpating_data.py; configs/eeg/ubp.yaml:
++# h=w=224, blur_kernel_size=51, curve_type=exp, system_g=3). UBP blurs 224x224 images with
++# cv2.GaussianBlur((k,k), 0); here the kernel is scaled to the native resolution (sigma, k x min(H,W)/224)
++# so everything after the blur is the unchanged sharp pipeline. Off (None) = unchanged code path.
++def _cv2_sigma(k: int) -> float:  # OpenCV's sigma for sigmaX=0
++    return 0.3 * ((k - 1) * 0.5 - 1) + 0.8
++
++
++def _separable_gaussian(x: torch.Tensor, k: int, sigma: float) -> torch.Tensor:
++    """Same as torchvision gaussian_blur([k,k],[sigma,sigma]) (reflect padding == cv2 BORDER_REFLECT_101),
++    as two 1-D passes, on GPU when available (the 2-D CPU version takes ~3 s per 500x500 image at k=115)."""
++    dev = "cuda" if torch.cuda.is_available() else "cpu"
++    half = (k - 1) * 0.5
++    t = torch.linspace(-half, half, k, dtype=torch.float32, device=dev)
++    g = torch.exp(-0.5 * (t / sigma) ** 2)
++    g = g / g.sum()
++    y = x.to(dev, torch.float32).unsqueeze(1)  # [3, 1, H, W]
++    p = k // 2
++    y = torch.nn.functional.pad(y, [p, p, p, p], mode="reflect")
++    y = torch.nn.functional.conv2d(y, g.view(1, 1, 1, k))
++    y = torch.nn.functional.conv2d(y, g.view(1, 1, k, 1))
++    return y.squeeze(1).cpu()
++
++
++class _UbpBlur:
++    def __init__(self, ksize224: int, fovea_g: float | None) -> None:
++        self.ksize224, self.fovea_g = int(ksize224), fovea_g
++
++    def __call__(self, image: tp.Any) -> tp.Any:
++        from torchvision.transforms import functional as TF
++
++        x = TF.pil_to_tensor(image.convert("RGB")).float()  # [3, H, W], 0..255
++        h, w = x.shape[-2:]
++        scale = min(h, w) / 224
++        k = int(round(self.ksize224 * scale)) | 1
++        sig = _cv2_sigma(self.ksize224) * scale
++        blurred = _separable_gaussian(x, k, sig)
++        if self.fovea_g is None:  # uniform blur
++            out = blurred
++        else:  # sharp weight = 0.5 * exp(-g * d / d_max), d from (w//2, h//2) as in UBP FoveaBlur
++            cy, cx = h // 2, w // 2
++            yy, xx = torch.meshgrid(torch.arange(h), torch.arange(w), indexing="ij")
++            dmax = float(((h - cy - 1) ** 2 + (w - cx - 1) ** 2) ** 0.5)
++            d = (((yy - cy) ** 2 + (xx - cx) ** 2).float().sqrt() / dmax).clamp(max=1.0)
++            mask = 0.5 * torch.exp(-self.fovea_g * d)
++            out = mask * x + (1 - mask) * blurred
++        return TF.to_pil_image(out.round().clamp(0, 255).to(torch.uint8))
++
++
+ class HuggingFaceImageConfig(hf.HuggingFaceConfig):
+     processor_kwargs: dict[str, tp.Any] | None = {"do_rescale": False}
+     HF_CLASS_DEFAULTS: tp.ClassVar[dict[str, dict[str, str]]] = {
+@@ -137,6 +187,9 @@
+     infra: MapInfra = MapInfra(version="v6", **CLUSTER_DEFAULTS)
+     batch_size: int = 32
+     imsize: int | None = None
++    # PATCH (UBP-1): None = no blur (default, so existing cache/experiment uids are unchanged)
++    blur_ksize224: int | None = None
++    blur_fovea_g: float | None = None
+     frequency: float | tp.Literal["native"] = 0.0  # type: ignore[assignment]
+ 
+     @classmethod
+@@ -161,6 +214,8 @@
+         transfs = [transforms.ToTensor()]
+         if self.imsize is not None:
+             transfs = [transforms.Resize(self.imsize)] + transfs
++        if self.blur_ksize224 is not None:  # PATCH (UBP-1): blur first, at native resolution
++            transfs = [_UbpBlur(self.blur_ksize224, self.blur_fovea_g)] + transfs
+         dset = _ImageDataset(events, transform=transforms.Compose(transfs))
+         dloader = DataLoader(
+             dset,

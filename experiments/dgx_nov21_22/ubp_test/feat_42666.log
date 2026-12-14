@@ -1,0 +1,39 @@
+dgxb
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-2412777a-5ba3-0265-76ea-6a7b051248d7)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-c6de2e38-906f-b162-f7d6-a479b2d3a706)
+  MIG 2g.10gb     Device  0: (UUID: MIG-9db1dd91-4d37-5099-a71d-5da39473d5f3)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-04f52cfb-c026-5f47-2b5b-b3d67cfc11b0)
+node=dgxb start=2026-11-21T16:53:53+05:30
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+sharp target folder: neuralset.extractors.image.HuggingFaceImage._get_data,v6/imsize=518,layers=0.67,name=HuggingFaceImage,model_name=facebook-dinov2-giant-707b728a | cache root: /dgxa_home/se24ucse119/neuralbench_storage/cache
+
+[k=45] target folder: neuralset.extractors.image.HuggingFaceImage._get_data,v6/imsize=518,layers=0.67,blur_fovea_g=3,blur_ksize224=45,name=HuggingFaceImage,model_name=facebook-dinov2-giant-6ea31ec1
+  0%|          | 0/16740 [00:00<?, ?it/s]2026-11-21 16:54:33 - INFO - neuralset.extractors.image:197 - Computing 16740 image latents
+
+Computing image embeddings:   0%|          | 0/2093 [00:00<?, ?it/s][A
+
+Loading weights:   0%|          | 0/727 [00:00<?, ?it/s][A[A
+
+Loading weights:   1%|▏         | 10/727 [00:00<00:07, 91.77it/s][A[A
+
+Loading weights:   3%|▎         | 20/727 [00:00<00:08, 81.22it/s][A[A
+
+Loading weights:  27%|██▋       | 193/727 [00:00<00:00, 747.95it/s][A[A
+
+Loading weights:  50%|█████     | 364/727 [00:00<00:00, 1051.35it/s][A[A
+
+Loading weights:  65%|██████▌   | 475/727 [00:00<00:00, 897.42it/s] [A[A
+
+Loading weights:  79%|███████▉  | 576/727 [00:00<00:00, 921.05it/s][A[A
+
+Loading weights:  93%|█████████▎| 673/727 [00:00<00:00, 829.72it/s][A[ALoading weights: 100%|██████████| 727/727 [00:00<00:00, 830.70it/s]
+  0%|          | 1/16740 [00:54<253:54:58, 54.61s/it]
+Computing image embeddings:   0%|          | 1/2093 [00:54<31:44:08, 54.61s/it][A  0%|          | 9/16740 [01:02<24:36:15,  5.29s/it] 
+Computing image embeddings:   0%|          | 2/2093 [01:02<15:44:15, 27.10s/it][A  0%|          | 17/16740 [01:10<13:09:47,  2.83s/it]
+Computing image embeddings:   0%|          | 3/2093 [01:10<10:35:06, 18.23s/it][A  0%|          | 25/16740 [01:17<9:16:54,  2.00s/it] 
+Computing image embeddings:   0%|          | 4/2093 [01:17<8:10:51, 14.10s/it] [Aslurmstepd: error: *** JOB 42666 ON dgxb CANCELLED AT 2026-11-21T16:55:58 ***

@@ -1,0 +1,28 @@
+node=dgxa start=2026-11-22T00:48:25+05:30
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+saved real.npy (256, 32, 120) from 4 test batches; dataset order == training order: True
+EXTRA (2') 1-member Adi ensemble (weights_a) vs shipped v3 Solver (same weights), real windows, max|diff|: 0.000e+00
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+device: cpu | channels: 32
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[ENS2] 2 members: ('weights_a.pt', 'weights_b.pt')
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+real data: (256, 32, 120) std 1.464 max|x| 20.00 nan False
+1. ensemble vs manual mean, max|diff|: 0.000e+00
+2. 1-member ensemble vs single, max|diff|: 0.000e+00
+   members differ (should be > 0): 3.529e+00
+3. shuffled rows 0.000e+00 | batch sizes 1/7/64 1.907e-06 | repeat call 0.000e+00
+   output shape (256, 1536) finite True
+   mean cosine between members: 0.667
+4. ms per batch of 64: one member 4325.7 | ensemble 8490.4 | ratio 1.96
+rc=0 end=2026-11-22T01:03:22+05:30

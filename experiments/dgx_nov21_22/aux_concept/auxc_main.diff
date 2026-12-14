@@ -1,0 +1,26 @@
+--- main.py.orig.20261121	2026-11-19 10:46:35.273770672 +0530
++++ main.py	2026-11-21 00:07:02.497144221 +0530
+@@ -210,7 +210,23 @@
+             rkd_lambda = 0.0
+         if rkd_lambda > 0:
+             LOGGER.info("RKD-1 ACTIVE: L = L_clip + %g * dino_relation_loss (train only)", rkd_lambda)
++        # PATCH (AUX-CONCEPT): concept CE aux loss. Requires BOTH NB_AUX_CONCEPT=1 and
++        # dummy.aux_concept>0 (cache uid) with NB_AUX_LAMBDA (default 0.1) == dummy.aux_concept.
++        # Env unset/0 and no dummy => exactly the baseline. Eval-only runs force 0.
++        aux_dummy = float(self.dummy.get("aux_concept", 0) or 0)
++        nb_aux = os.environ.get("NB_AUX_CONCEPT", "0") == "1"
++        if not self.eval_only:
++            if aux_dummy > 0 and not nb_aux:
++                raise RuntimeError(f"dummy.aux_concept={aux_dummy} but NB_AUX_CONCEPT!=1; refusing to train")
++            if nb_aux and aux_dummy <= 0:
++                raise RuntimeError("NB_AUX_CONCEPT=1 but the model yaml has no dummy.aux_concept>0 (use reve_harness_auxc)")
++            if nb_aux and float(os.environ.get("NB_AUX_LAMBDA", "0.1")) != aux_dummy:
++                raise RuntimeError(f"NB_AUX_LAMBDA={os.environ.get('NB_AUX_LAMBDA', '0.1')} != dummy.aux_concept={aux_dummy}")
++        aux_lambda = aux_dummy if (nb_aux and not self.eval_only) else 0.0
++        if aux_lambda > 0:
++            LOGGER.info("AUX-CONCEPT ACTIVE: L = L_clip + %g * CE(Linear(512,1654)(pooled), image_id//10) (train only)", aux_lambda)
+         self._brain_module = BrainModule(
++            aux_concept_lambda=aux_lambda,
+             rkd_lambda=rkd_lambda,
+             model=brain_model,
+             ch_names=ch_names,

@@ -1,0 +1,76 @@
+--- pl_module.py.orig.20261121	2026-11-19 14:18:35.952565964 +0530
++++ pl_module.py	2026-11-21 00:07:09.425273611 +0530
+@@ -41,6 +41,26 @@
+     off = ~torch.eye(b, dtype=torch.bool, device=pred.device)
+     return nn.functional.mse_loss((p @ p.T)[off], (t @ t.T)[off])
+ 
++# PATCH (AUX-CONCEPT): train-only concept-classification aux loss, enabled by
++# BrainModule(aux_concept_lambda>0) (main.py: NB_AUX_CONCEPT=1 + Experiment.dummy["aux_concept"]).
++# Concept = Alljoined training image id // 10 (ids 00000-16539 -> 1654 concepts). Inference/export untouched.
++AUX_N_TRAIN_IMAGES = 16540
++AUX_N_CONCEPTS = 1654
++
++
++def concept_labels_from_segments(segments: tp.Sequence[tp.Any]) -> torch.Tensor:
++    """[B] long concept labels from each segment's trigger filepath (``.../images/NNNNN.jpg``)."""
++    ids = []
++    for seg in segments:
++        stem = str(seg.trigger.filepath).rsplit("/", 1)[-1].split(".")[0]
++        if not stem.isdigit():
++            raise ValueError(f"aux_concept: cannot parse an image id from {seg.trigger.filepath!r}")
++        iid = int(stem)
++        if not 0 <= iid < AUX_N_TRAIN_IMAGES:
++            raise ValueError(f"aux_concept: image id {iid} is not a training image (expected 0..{AUX_N_TRAIN_IMAGES - 1})")
++        ids.append(iid // 10)
++    return torch.tensor(ids, dtype=torch.long)
++
+ LOGGER = logging.getLogger(__name__)
+ 
+ 
+@@ -82,9 +102,18 @@
+         augmentation: nn.Module | None = None,
+         ch_names: list[str] | None = None,
+         rkd_lambda: float = 0.0,
++        aux_concept_lambda: float = 0.0,
+     ):
+         super().__init__()
+         self.rkd_lambda = float(rkd_lambda)  # PATCH (RKD-1); 0 => baseline code path
++        # PATCH (AUX-CONCEPT); 0 => baseline code path (no head, no extra params / RNG use)
++        self.aux_concept_lambda = float(aux_concept_lambda)
++        if self.aux_concept_lambda > 0:
++            if self.rkd_lambda > 0:
++                raise ValueError("aux_concept and rkd cannot be combined")
++            if not isinstance(model, DownstreamWrapperModel) or not isinstance(model.probe, nn.Linear):
++                raise TypeError("aux_concept needs a DownstreamWrapperModel with a linear probe")
++            self.aux_concept_head = nn.Linear(model.probe.in_features, AUX_N_CONCEPTS)
+         self._infer_forward_params(model)
+         self.model = model
+         self.augmentation = augmentation
+@@ -194,7 +223,12 @@
+             "sync_dist": self.trainer.world_size > 1,
+         }
+ 
+-        y_pred = self.model_forward(batch)
++        aux_on = self.aux_concept_lambda > 0 and step_name == "train"  # PATCH (AUX-CONCEPT)
++        if aux_on:
++            emb = self.model_forward_embedding(batch)  # mean-pooled [B, 512]
++            y_pred = self.model.probe(emb)  # == model_forward(batch)
++        else:
++            y_pred = self.model_forward(batch)
+ 
+         metric_pred, metric_true = y_pred, y_true
+         loss_pred, loss_true = y_pred, y_true
+@@ -254,6 +288,13 @@
+             if self.rkd_lambda > 0 and step_name == "train" and not isinstance(loss, dict):
+                 rel = dino_relation_loss(loss_pred, loss_true)
+                 loss = {"total": loss + self.rkd_lambda * rel, "clip": loss, "rkd": rel}
++            # PATCH (AUX-CONCEPT): L = L_clip + lambda * CE(concept), train steps only.
++            if aux_on:
++                if isinstance(loss, dict):
++                    raise RuntimeError("aux_concept expects a plain tensor loss")
++                labels = concept_labels_from_segments(batch.segments).to(emb.device)
++                ce = nn.functional.cross_entropy(self.aux_concept_head(emb), labels)
++                loss = {"total": loss + self.aux_concept_lambda * ce, "clip": loss, "aux_concept": ce}
+ 
+         # A loss may return a dict of named components with a ``"total"``
+         # key (e.g. multi-term objectives); CTC and plain losses return a

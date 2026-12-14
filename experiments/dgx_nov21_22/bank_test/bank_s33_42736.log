@@ -1,0 +1,255 @@
+[bank] job=42736 node=dgxa CUDA_VISIBLE_DEVICES=0 start=2026-11-21T21:44:23+05:30
+[bank]   MIG 2g.10gb     Device  0: (UUID: MIG-6a6b265e-18f6-519a-a02e-24ba902b0562)
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+[nb.sbatch] cleared 0 stale inflight rows
+[nb.sbatch] NeuralBench grid restricted to seed 33
+[nb.sbatch] save_test_predictions: true (restored on exit)
+[nb.sbatch] job=42736 node=dgxa start=2026-11-21T21:44:35+05:30
+[nb.sbatch] neuralbench eeg image -m reve_harness_sealed_a_bank --retry
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+INFO:neuralbench.experiment_config:=== PREDICTING image FROM eeg ===
+INFO:neuralbench.experiment_config:--- USING MODEL reve_harness_sealed_a_bank ---
+INFO:neuralbench.experiment_config:--- USING INFRA.MODE=RETRY ---
+INFO:neuralbench.experiment_config:--- GRID CONFIGURATION ---
+INFO:neuralbench.experiment_config:Grid:
+seed: [33]
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+[rank: 0] Seed set to 33
+INFO:neuralbench.main:UID folder: /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,dummy.bank=1,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregatio...963-0254424a
+INFO:neuralbench.data:Dataset summary:
+                               index  subject  filepath  timeline
+study           split type                                       
+Xu2025Alljoined test  Image    64754        4       200        64
+                train Eeg       1368       20      1368      1368
+                      Image  1197566       20     16540      1076
+                val   Eeg        152       20       152       152
+                      Image   138050       20     16538       124
+INFO:neuralbench.data:Found 32 different channels: ['Cz', 'FCz', 'AFz', 'Fp1', 'F5', 'F1', 'CP5', 'CP3', 'CP1', 'P1', 'P3', 'P5', 'P7', 'PO7', 'PO3', 'O1', 'Pz', 'POz', 'Oz', 'O2', 'PO4', 'PO8', 'P8', 'P6', 'P4', 'P2', 'CP2', 'CP4', 'CP6', 'F2', 'F6', 'Fp2']
+2026-11-21 21:48:13 - INFO - neuralset.dataloader:232 - Preparing extractor: EegExtractor
+2026-11-21 21:48:13 - INFO - neuralset.dataloader:232 - Preparing extractor: HuggingFaceImage
+2026-11-21 21:48:33 - INFO - neuralset.dataloader:232 - Preparing extractor: LabelEncoder
+2026-11-21 21:48:33 - INFO - neuralset.dataloader:232 - Preparing extractor: ChannelPositions
+  0%|          | 0/1264 [00:00<?, ?it/s]  7%|▋         | 87/1264 [00:00<00:01, 865.03it/s] 14%|█▍        | 181/1264 [00:00<00:01, 908.33it/s] 22%|██▏       | 274/1264 [00:00<00:01, 916.80it/s] 29%|██▉       | 367/1264 [00:00<00:00, 921.11it/s] 37%|███▋      | 463/1264 [00:00<00:00, 933.61it/s] 44%|████▍     | 558/1264 [00:00<00:00, 938.71it/s] 52%|█████▏    | 652/1264 [00:00<00:00, 938.43it/s] 59%|█████▉    | 746/1264 [00:00<00:00, 935.49it/s] 67%|██████▋   | 841/1264 [00:00<00:00, 937.90it/s] 74%|███████▍  | 935/1264 [00:01<00:00, 937.04it/s] 82%|████████▏ | 1031/1264 [00:01<00:00, 941.10it/s] 89%|████████▉ | 1126/1264 [00:01<00:00, 940.81it/s] 97%|█████████▋| 1221/1264 [00:01<00:00, 938.40it/s]100%|██████████| 1264/1264 [00:01<00:00, 933.53it/s]
+Preparing segments:   0%|          | 0/3 [00:00<?, ?it/s]INFO:neuralbench.data:# train segments: 1197566 
+
+Preparing segments:  33%|███▎      | 1/3 [00:13<00:27, 13.64s/it]INFO:neuralbench.data:# val segments: 138050 
+
+Preparing segments:  67%|██████▋   | 2/3 [00:24<00:11, 11.71s/it]INFO:neuralbench.data:# test segments: 64754 
+
+Preparing segments: 100%|██████████| 3/3 [00:34<00:00, 11.14s/it]Preparing segments: 100%|██████████| 3/3 [00:34<00:00, 11.49s/it]
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/b ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+[rank: 0] Seed set to 33
+INFO:neuralbench.model_factory:Neuro shape: torch.Size([64, 32, 120])
+INFO:neuralbench.model_factory:Target shape: torch.Size([64, 1536])
+Using default location ~/mne_data for REVE positions...
+INFO:neuraltrain.models.reve:[REVE_CHANNELS] n_dataset=32 n_resolved=32 (n_derived=0)
+INFO:httpx:HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: HEAD https://huggingface.co/brain-bzh/reve-base/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO:httpx:HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/brain-bzh/reve-base/33841986f6cc1438d9dcdbca5a2137d60f6007d9/config.json?%2Fbrain-bzh%2Freve-base%2Fresolve%2Fmain%2Fconfig.json=&etag=%22b96ed1e2f9c508016a441772522813acfa363090%22 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: HEAD https://huggingface.co/brain-bzh/reve-base/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+INFO:httpx:HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/brain-bzh/reve-base/33841986f6cc1438d9dcdbca5a2137d60f6007d9/config.json?%2Fbrain-bzh%2Freve-base%2Fresolve%2Fmain%2Fconfig.json=&etag=%22b96ed1e2f9c508016a441772522813acfa363090%22 "HTTP/1.1 200 OK"
+Using default location ~/mne_data for REVE positions...
+INFO:httpx:HTTP Request: HEAD https://huggingface.co/brain-bzh/reve-base/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+INFO:neuralbench.model_factory:HARNESS WRAPPER ACTIVE in_samples=120 -> 200, clamp=15 (state_dict keys unchanged: 144)
+INFO:neuralbench.model_factory:Wrapping brain model for downstream task...
+INFO:neuralbench.model_factory:Model summary:
+==================================================================================================================================
+Layer (type)                                            Output Shape              Param #                   Trainable
+==================================================================================================================================
+DownstreamWrapperModel                                  [1, 1536]                 --                        True
+├─_HarnessReveWrapper                                   [1, 32, 512]              --                        True
+│    └─REVE                                             [1, 32, 512]              65,538                    True
+│    │    └─FourierEmb4D                                [1, 32, 512]              --                        --
+│    │    └─Sequential                                  [1, 32, 512]              3,072                     True
+│    │    └─LayerNorm                                   [1, 32, 512]              1,024                     True
+│    │    └─Sequential                                  [1, 32, 1, 512]           102,912                   True
+│    │    └─TransformerBackbone                         [1, 32, 512]              69,082,112                True
+├─Mean                                                  [1, 512]                  --                        --
+├─Linear                                                [1, 1536]                 787,968                   True
+==================================================================================================================================
+Total params: 70,042,626
+Trainable params: 70,042,626
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 69.98
+==================================================================================================================================
+Input size (MB): 1.01
+Forward/backward pass size (MB): 36.05
+Params size (MB): 279.91
+Estimated Total Size (MB): 316.97
+==================================================================================================================================
+INFO:neuralbench.main:P1 BANK LOSS ACTIVE: ClipLoss over batch targets + online bank of seen training targets (train only)
+[rank: 0] Seed set to 33
+INFO:neuralbench.main:Validating once before starting training...
+You are using a CUDA device ('NVIDIA A100-SXM4-40GB MIG 2g.10gb') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃      Validate metric      ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│    val/batch_mean_rank    │    31.510942459106445     │
+│   val/batch_median_rank   │           32.0            │
+│  val/batch_pearson_corr   │   -8.43618472572416e-05   │
+│    val/batch_std_rank     │    18.495519638061523     │
+│    val/batch_top10_acc    │    0.1567620486021042     │
+│    val/batch_top1_acc     │   0.015603043138980865    │
+│    val/batch_top5_acc     │    0.07851503044366837    │
+│         val/loss          │     4.978399753570557     │
+└───────────────────────────┴───────────────────────────┘
+Validation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2158/2158 0:02:51 • 0:00:00 13.01it/s 
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/lightning/pytorch/callbacks/model_checkpoint.py:881: Checkpoint directory /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,dummy.bank=1,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregatio...963-0254424a exists and is not empty.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loading `train_dataloader` to estimate number of stepping batches.
+[NB_BANK] bank negatives ON
+[NB_BANK] step 1 bank size 64
+[NB_BANK] step 2001 bank size 16535
+[NB_BANK] step 4001 bank size 16540
+Metric val/batch_top5_acc improved. New best score: 0.168
+[NB_BANK] step 6001 bank size 16540
+[NB_BANK] step 8001 bank size 16540
+[NB_BANK] step 10001 bank size 16540
+Metric val/batch_top5_acc improved by 0.048 >= min_delta = 0.0. New best score: 0.216
+[NB_BANK] step 12001 bank size 16540
+[NB_BANK] step 14001 bank size 16540
+[NB_BANK] step 16001 bank size 16540
+Metric val/batch_top5_acc improved by 0.021 >= min_delta = 0.0. New best score: 0.237
+[NB_BANK] step 18001 bank size 16540
+[NB_BANK] step 20001 bank size 16540
+[NB_BANK] step 22001 bank size 16540
+Metric val/batch_top5_acc improved by 0.016 >= min_delta = 0.0. New best score: 0.253
+[NB_BANK] step 24001 bank size 16540
+[NB_BANK] step 26001 bank size 16540
+[NB_BANK] step 28001 bank size 16540
+Metric val/batch_top5_acc improved by 0.002 >= min_delta = 0.0. New best score: 0.255
+`Trainer.fit` stopped: `max_epochs=5` reached.
+Epoch 4/4  ━━━━━━━━━━━━━━━━ 6000/6000 0:27:18 •       3.75it/s train/loss_step: 
+                                      0:00:00                  9.167 val/loss:  
+                                                               3.823            
+                                                               val/batch_median…
+                                                               14.000           
+                                                               val/batch_mean_r…
+                                                               19.438           
+                                                               val/batch_std_ra…
+                                                               17.423           
+                                                               val/batch_top1_a…
+                                                               0.078            
+                                                               val/batch_top5_a…
+                                                               0.255            
+                                                               val/batch_top10_…
+                                                               0.394            
+                                                               val/batch_pearso…
+                                                               0.027            
+                                                               train/loss_epoch:
+                                                               9.270            
+INFO:neuralbench.main:Best epoch: 4
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+Restoring states from the checkpoint path at /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,dummy.bank=1,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregatio...963-0254424a/best.ckpt
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Loaded model weights from the checkpoint at /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,dummy.bank=1,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregatio...963-0254424a/best.ckpt
+INFO:neuralbench.main:Test segments: 8128
+INFO:neuralbench.callbacks:[test] segments per subject (n_subjects=4, n=8128): {'Xu2025Alljoined/12': 2035, 'Xu2025Alljoined/15': 1997, 'Xu2025Alljoined/18': 2048, 'Xu2025Alljoined/9': 2048}
+Evaluating full test set retrieval metrics:   0%|          | 0/15 [00:00<?, ?it/s]Evaluating full test set retrieval metrics:   7%|▋         | 1/15 [00:00<00:01,  7.58it/s]/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:342: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  agg_y_pred[grp.index.values],
+Evaluating full test set retrieval metrics:  13%|█▎        | 2/15 [00:00<00:03,  3.93it/s]Evaluating full test set retrieval metrics:  20%|██        | 3/15 [00:00<00:02,  5.30it/s]Evaluating full test set retrieval metrics:  27%|██▋       | 4/15 [00:00<00:01,  6.28it/s]Evaluating full test set retrieval metrics:  40%|████      | 6/15 [00:00<00:01,  8.86it/s]Evaluating full test set retrieval metrics:  47%|████▋     | 7/15 [00:00<00:00,  8.96it/s]Evaluating full test set retrieval metrics:  60%|██████    | 9/15 [00:01<00:00, 10.84it/s]Evaluating full test set retrieval metrics:  73%|███████▎  | 11/15 [00:01<00:00, 11.50it/s]Evaluating full test set retrieval metrics:  87%|████████▋ | 13/15 [00:01<00:00, 10.97it/s]Evaluating full test set retrieval metrics: 100%|██████████| 15/15 [00:01<00:00, 12.04it/s]Evaluating full test set retrieval metrics: 100%|██████████| 15/15 [00:01<00:00,  9.54it/s]
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank: 54.0
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_subject-ind: 55.25
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_subject-ind_macro: 53.39500045776367
+INFO:neuralbench.main:test/full_retrieval/mean_retrieval_rank: 67.60174560546875
+INFO:neuralbench.main:test/full_retrieval/std_retrieval_rank: 55.80783462524414
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_instance-agg: 5.0
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_subject-agg: 19.0
+INFO:neuralbench.main:test/full_retrieval/top1_acc: 0.024729330092668533
+INFO:neuralbench.main:test/full_retrieval/top1_acc_instance-agg: 0.18000000715255737
+INFO:neuralbench.main:test/full_retrieval/top1_acc_subject-agg: 0.07750000059604645
+INFO:neuralbench.main:test/full_retrieval/top5_acc: 0.09571850299835205
+INFO:neuralbench.main:test/full_retrieval/top5_acc_instance-agg: 0.4950000047683716
+INFO:neuralbench.main:test/full_retrieval/top5_acc_subject-agg: 0.2475000023841858
+INFO:neuralbench.main:test/full_retrieval/top10_acc: 0.15760335326194763
+INFO:neuralbench.main:test/full_retrieval/top10_acc_instance-agg: 0.6100000143051147
+INFO:neuralbench.main:test/full_retrieval/top10_acc_subject-agg: 0.3774999976158142
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/callbacks.py:297: UserWarning: The number of unique labels (200) is lower than the retrieval size (250).
+  warnings.warn(msg, UserWarning)
+WARNING:neuralbench.callbacks:Retrieval set items (and count) in test set:
+{'/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16576.jpg': 57, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16556.jpg': 57, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16693.jpg': 56, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16565.jpg': 55, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16589.jpg': 54, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16547.jpg': 52, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16598.jpg': 52, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16670.jpg': 50, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16713.jpg': 49, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16592.jpg': 49, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16697.jpg': 49, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16691.jpg': 49, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16667.jpg': 49, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16664.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16656.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16618.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16604.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16548.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16555.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16678.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16625.jpg': 48, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16694.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16561.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16709.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16596.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16699.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16731.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16645.jpg': 47, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16732.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16727.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16613.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16739.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16608.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16623.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16621.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16639.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16728.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16725.jpg': 46, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16662.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16626.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16659.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16644.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16586.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16611.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16692.jpg': 45, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16722.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16551.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16674.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16703.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16541.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16718.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16579.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16671.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16676.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16681.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16587.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16708.jpg': 44, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16560.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16640.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16599.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16574.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16630.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16581.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16619.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16570.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16658.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16690.jpg': 43, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16668.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16723.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16637.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16628.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16698.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16546.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16614.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16638.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16609.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16578.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16553.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16657.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16641.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16571.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16673.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16677.jpg': 42, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16549.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16559.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16563.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16672.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16733.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16558.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16714.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16632.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16685.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16675.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16726.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16696.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16597.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16552.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16601.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16567.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16650.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16654.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16593.jpg': 41, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16634.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16647.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16715.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16682.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16550.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16624.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16704.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16738.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16602.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16603.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16724.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16655.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16684.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16591.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16706.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16719.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16554.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16606.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16702.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16730.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16660.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16568.jpg': 40, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16653.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16720.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16689.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16543.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16612.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16636.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16572.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16569.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16646.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16707.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16734.jpg': 39, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16729.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16542.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16712.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16600.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16705.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16629.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16617.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16562.jpg': 38, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16716.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16622.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16610.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16651.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16735.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16695.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16652.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16545.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16605.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16573.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16620.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16663.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16544.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16687.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16688.jpg': 37, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16631.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16686.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16577.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16575.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16595.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16590.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16736.jpg': 36, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16679.jpg': 35, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16580.jpg': 35, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16584.jpg': 35, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16582.jpg': 35, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16648.jpg': 35, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16700.jpg': 35, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16643.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16669.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16615.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16627.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16642.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16666.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16680.jpg': 34, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16633.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16710.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16564.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16557.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16649.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16616.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16585.jpg': 33, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16721.jpg': 32, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16607.jpg': 32, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16635.jpg': 32, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16594.jpg': 32, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16583.jpg': 31, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16701.jpg': 31, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16717.jpg': 31, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16737.jpg': 31, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16665.jpg': 31, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16661.jpg': 30, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16711.jpg': 29, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16683.jpg': 29, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16566.jpg': 28, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16540.jpg': 28, '/dgxa_home/se24ucse119/neuralbench_storage/data/Xu2025Alljoined/download/stimuli/images/16588.jpg': 27}
+Evaluating full test set retrieval metrics:   0%|          | 0/15 [00:00<?, ?it/s]Evaluating full test set retrieval metrics:   7%|▋         | 1/15 [00:00<00:01,  8.42it/s]Evaluating full test set retrieval metrics:  13%|█▎        | 2/15 [00:00<00:03,  4.24it/s]Evaluating full test set retrieval metrics:  20%|██        | 3/15 [00:00<00:02,  5.50it/s]Evaluating full test set retrieval metrics:  27%|██▋       | 4/15 [00:00<00:01,  6.49it/s]Evaluating full test set retrieval metrics:  40%|████      | 6/15 [00:00<00:00,  9.18it/s]Evaluating full test set retrieval metrics:  53%|█████▎    | 8/15 [00:00<00:00, 10.55it/s]Evaluating full test set retrieval metrics:  67%|██████▋   | 10/15 [00:01<00:00, 10.48it/s]Evaluating full test set retrieval metrics:  80%|████████  | 12/15 [00:01<00:00, 11.68it/s]Evaluating full test set retrieval metrics:  93%|█████████▎| 14/15 [00:01<00:00, 11.91it/s]Evaluating full test set retrieval metrics: 100%|██████████| 15/15 [00:01<00:00,  9.79it/s]
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_size=250: 54.0
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_subject-ind_size=250: 55.25
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_subject-ind_size=250_macro: 53.39500045776367
+INFO:neuralbench.main:test/full_retrieval/mean_retrieval_rank_size=250: 67.60174560546875
+INFO:neuralbench.main:test/full_retrieval/std_retrieval_rank_size=250: 55.80783462524414
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_instance-agg_size=250: 5.0
+INFO:neuralbench.main:test/full_retrieval/median_retrieval_rank_subject-agg_size=250: 19.0
+INFO:neuralbench.main:test/full_retrieval/top1_acc_size=250: 0.024729330092668533
+INFO:neuralbench.main:test/full_retrieval/top1_acc_instance-agg_size=250: 0.18000000715255737
+INFO:neuralbench.main:test/full_retrieval/top1_acc_subject-agg_size=250: 0.07750000059604645
+INFO:neuralbench.main:test/full_retrieval/top5_acc_size=250: 0.09571850299835205
+INFO:neuralbench.main:test/full_retrieval/top5_acc_instance-agg_size=250: 0.4950000047683716
+INFO:neuralbench.main:test/full_retrieval/top5_acc_subject-agg_size=250: 0.2475000023841858
+INFO:neuralbench.main:test/full_retrieval/top10_acc_size=250: 0.15760335326194763
+INFO:neuralbench.main:test/full_retrieval/top10_acc_instance-agg_size=250: 0.6100000143051147
+INFO:neuralbench.main:test/full_retrieval/top10_acc_subject-agg_size=250: 0.3774999976158142
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃             Test metric              ┃             DataLoader 0              ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│         test/batch_mean_rank         │          21.341833114624023           │
+│        test/batch_median_rank        │                 17.0                  │
+│       test/batch_pearson_corr        │         0.020817631855607033          │
+│         test/batch_std_rank          │           17.89688491821289           │
+│         test/batch_top10_acc         │          0.35069650411605835          │
+│         test/batch_top1_acc          │          0.06365630030632019          │
+│         test/batch_top5_acc          │          0.21983198821544647          │
+│ test/full_retrieval/mean_retrieval_… │           67.60174560546875           │
+│ test/full_retrieval/mean_retrieval_… │           67.60174560546875           │
+│ test/full_retrieval/median_retrieva… │                 54.0                  │
+│ test/full_retrieval/median_retrieva… │                  5.0                  │
+│ test/full_retrieval/median_retrieva… │                  5.0                  │
+│ test/full_retrieval/median_retrieva… │                 54.0                  │
+│ test/full_retrieval/median_retrieva… │                 19.0                  │
+│ test/full_retrieval/median_retrieva… │                 19.0                  │
+│ test/full_retrieval/median_retrieva… │                 55.25                 │
+│ test/full_retrieval/median_retrieva… │           53.39500045776367           │
+│ test/full_retrieval/median_retrieva… │                 55.25                 │
+│ test/full_retrieval/median_retrieva… │           53.39500045776367           │
+│ test/full_retrieval/std_retrieval_r… │           55.80783462524414           │
+│ test/full_retrieval/std_retrieval_r… │           55.80783462524414           │
+│    test/full_retrieval/top10_acc     │          0.15760335326194763          │
+│ test/full_retrieval/top10_acc_insta… │          0.6100000143051147           │
+│ test/full_retrieval/top10_acc_insta… │          0.6100000143051147           │
+│ test/full_retrieval/top10_acc_size=… │          0.15760335326194763          │
+│ test/full_retrieval/top10_acc_subje… │          0.3774999976158142           │
+│ test/full_retrieval/top10_acc_subje… │          0.3774999976158142           │
+│     test/full_retrieval/top1_acc     │         0.024729330092668533          │
+│ test/full_retrieval/top1_acc_instan… │          0.18000000715255737          │
+│ test/full_retrieval/top1_acc_instan… │          0.18000000715255737          │
+│ test/full_retrieval/top1_acc_size=2… │         0.024729330092668533          │
+│ test/full_retrieval/top1_acc_subjec… │          0.07750000059604645          │
+│ test/full_retrieval/top1_acc_subjec… │          0.07750000059604645          │
+│     test/full_retrieval/top5_acc     │          0.09571850299835205          │
+│ test/full_retrieval/top5_acc_instan… │          0.4950000047683716           │
+│ test/full_retrieval/top5_acc_instan… │          0.4950000047683716           │
+│ test/full_retrieval/top5_acc_size=2… │          0.09571850299835205          │
+│ test/full_retrieval/top5_acc_subjec… │          0.2475000023841858           │
+│ test/full_retrieval/top5_acc_subjec… │          0.2475000023841858           │
+│              test/loss               │          3.9225597381591797           │
+└──────────────────────────────────────┴───────────────────────────────────────┘
+Testing ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1012/1012 0:01:24 • 0:00:00 11.99it/s 
+[nb.sbatch] end=2026-11-22T00:24:30+05:30
+[nb.sbatch] post-run config check: 0 eval_only/save_test_predictions line(s) in /dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralbench/defaults/config.yaml (0 expected unless another job edited it)
+[check_run] /dgxa_home/se24ucse119/neuralbench_storage/save/neuralbench.main.Experiment.run,1/seed=33,dummy.bank=1,task_name=image,save_test_predictions=True,brain_model_output_size=1536,downstream_model_wrapper.aggregatio...963-0254424a
+[check_run] job.pkl result: success
+[check_run] found best.ckpt
+[check_run] found test_predictions
+[bank] end=2026-11-22T00:24:30+05:30

@@ -1,0 +1,18 @@
+--- main.py.orig.20261121b	2026-11-19 10:46:35.273770672 +0530
++++ main.py	2026-11-21 21:43:11.637335798 +0530
+@@ -208,6 +208,15 @@
+                 raise RuntimeError("NB_RKD=1 but the model yaml has no dummy.rkd>0 (use reve_harness_rkd)")
+         if self.eval_only:
+             rkd_lambda = 0.0
++        # PATCH (P1 bank loss): NB_BANK=1 (read in pl_module._bank_loss) must match dummy.bank (cache uid).
++        bank_dummy = bool(self.dummy.get("bank", 0))
++        nb_bank = os.environ.get("NB_BANK", "0") == "1"
++        if not self.eval_only and bank_dummy != nb_bank:
++            raise RuntimeError(f"dummy.bank={bank_dummy} but NB_BANK={'1' if nb_bank else 'unset'}; refusing to train")
++        if nb_bank and not self.eval_only:
++            if rkd_lambda > 0:
++                raise RuntimeError("P1 bank loss and RKD-1 cannot be combined")
++            LOGGER.info("P1 BANK LOSS ACTIVE: ClipLoss over batch targets + online bank of seen training targets (train only)")
+         if rkd_lambda > 0:
+             LOGGER.info("RKD-1 ACTIVE: L = L_clip + %g * dino_relation_loss (train only)", rkd_lambda)
+         self._brain_module = BrainModule(

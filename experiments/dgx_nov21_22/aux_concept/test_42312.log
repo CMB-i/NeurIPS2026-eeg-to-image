@@ -1,0 +1,99 @@
+node=dgxa start=2026-11-21T00:19:13+05:30
+[PASS] P shoH_s34_best_load.pt == 70dc0f6e best.ckpt (146 keys, bit-identical)
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+[PASS] T0 auxc config differs from baseline only by dummy diff=['dummy']
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+[PASS] T0 patched baseline uid == 70dc0f6e 
+[PASS] T0 auxc uid != baseline 8cad6abf
+2026-11-21 00:22:10 - INFO - neuralset.dataloader:232 - Preparing extractor: EegExtractor
+2026-11-21 00:22:11 - INFO - neuralset.dataloader:232 - Preparing extractor: HuggingFaceImage
+2026-11-21 00:22:27 - INFO - neuralset.dataloader:232 - Preparing extractor: LabelEncoder
+2026-11-21 00:22:28 - INFO - neuralset.dataloader:232 - Preparing extractor: ChannelPositions
+  0%|          | 0/1024 [00:00<?, ?it/s] 10%|▉         | 98/1024 [00:00<00:00, 974.01it/s] 19%|█▉        | 198/1024 [00:00<00:00, 989.05it/s] 29%|██▉       | 297/1024 [00:00<00:00, 987.38it/s] 39%|███▉      | 397/1024 [00:00<00:00, 988.96it/s] 48%|████▊     | 496/1024 [00:00<00:00, 973.08it/s] 58%|█████▊    | 594/1024 [00:00<00:00, 960.67it/s] 68%|██████▊   | 698/1024 [00:00<00:00, 985.91it/s] 78%|███████▊  | 801/1024 [00:00<00:00, 997.18it/s] 88%|████████▊ | 904/1024 [00:00<00:00, 1005.50it/s] 98%|█████████▊| 1007/1024 [00:01<00:00, 1012.78it/s]100%|██████████| 1024/1024 [00:01<00:00, 994.04it/s] 
+Preparing segments:   0%|          | 0/3 [00:00<?, ?it/s]Preparing segments:  33%|███▎      | 1/3 [00:13<00:27, 13.74s/it]Preparing segments:  67%|██████▋   | 2/3 [00:24<00:11, 11.84s/it]Preparing segments: 100%|██████████| 3/3 [00:34<00:00, 11.21s/it]Preparing segments: 100%|██████████| 3/3 [00:34<00:00, 11.57s/it]
+batch (64, 32, 120) val (64, 32, 120)
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Using default location ~/mne_data for REVE positions...
+[PASS] T0 interlock raises: dummy without NB_AUX_CONCEPT (dummy.aux_concept=0.1 but NB_AUX_CONCEPT!=1; refusing to train)
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[PASS] T0 interlock raises: NB_AUX_CONCEPT=1 without dummy (NB_AUX_CONCEPT=1 but the model yaml has no dummy.aux_concept>0 (use re)
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[PASS] T0 interlock raises: NB_AUX_LAMBDA mismatch (NB_AUX_LAMBDA=0.2 != dummy.aux_concept=0.1)
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 34
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 34
+[PASS] T1 patched module is the patched class / aux off 
+[PASS] T1 state_dict keys identical (order too) n=147
+[PASS] T1 state_dict values bit-identical 
+[PASS] T1 parameter names identical 
+[PASS] T1 train loss bit-identical 5.104498863220215 vs 5.104498863220215
+[PASS] T1 train y_pred bit-identical 
+[PASS] T1 all gradients bit-identical 
+  baseline trainable encoder params with no grad (unused in forward): 4 ['model.final_layer.1.bias', 'model.final_layer.1.weight', 'model.final_layer.2.bias', 'model.final_layer.2.weight']
+[PASS] T1 val loss + eval outputs bit-identical 
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 34
+[PASS] T2 aux head present 
+[PASS] T2 extra state_dict keys are exactly the aux head ['aux_concept_head.bias', 'aux_concept_head.weight']
+[PASS] T2 shared keys keep order 
+[PASS] T2 losses logged ['train/loss', 'train/loss_aux_concept', 'train/loss_clip']
+[PASS] T2 loss finite total=6.0631 clip=5.1045 ce=9.5859 (ln1654=7.411)
+[PASS] T2 total == clip + 0.1*ce 
+[PASS] T2 params without grad are exactly the baseline's unused ones 4 vs 4
+[PASS] T2 finite grads on all used trainable REVE encoder params 139/139 non-zero (143 trainable)
+[PASS] T2 most used encoder params get non-zero grad 
+[PASS] T2 pooled features [B,512] get finite non-zero grad 
+[PASS] T2 aux head grads finite non-zero 
+[PASS] T2 1536-d probe grads finite non-zero 
+[PASS] T2 DINO targets get no grad 
+[PASS] T2 no other trainable params 
+[PASS] T2 CE alone gives no grad to the 1536-d probe 
+[PASS] T2 ON-path y_pred (probe(emb)) == model_forward 
+[PASS] T2 val step has no aux term 
+[PASS] T3 train: all ids < 16540 n=847118 ids [0,16539] unique=16540
+[PASS] T3 train: labels in [0,1653] [0,1653] concepts=1654
+[PASS] T3 train: label == parquet category_num 
+[PASS] T3 train: same image id -> same label ids with >1 window: 16540
+[PASS] T3 val: all ids < 16540 n=221458 ids [0,16539] unique=16540
+[PASS] T3 val: labels in [0,1653] [0,1653] concepts=1654
+[PASS] T3 val: label == parquet category_num 
+[PASS] T3 val: same image id -> same label ids with >1 window: 16540
+[PASS] T3 synthetic: duplicates equal, 7->0, 10->1, 16539->1653 
+[PASS] T3 test id 16540.jpg raises 
+[PASS] T3 test id 16739.jpg raises 
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 34
+[PASS] T4 strict reload: eval 1536-d outputs match within 1e-6 max|diff|=0.00e+00
+[PASS] T4 *_load.pt has 146 keys == baseline key set n=146
+[PASS] T4 *_load.pt shapes == baseline 
+[PASS] T4 no aux key leaks into *_load.pt 
+[rank: 0] Seed set to 34
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 34
+[PASS] T4 *_load.pt into a baseline model: outputs match within 1e-6 max|diff|=0.00e+00
+[PASS] T4 tools/export_submission.py succeeds on the aux *_load.pt "standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+
+SUMMARY: ALL PASS
+provenance rc=0 tests rc=0 end=2026-11-21T00:25:52+05:30

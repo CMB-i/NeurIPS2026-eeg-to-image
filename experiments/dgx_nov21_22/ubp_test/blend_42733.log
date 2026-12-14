@@ -1,0 +1,19 @@
+dgxa
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-ceab519b-cc48-be9a-f970-94d8ffd7fae0)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-55a2654d-3cd1-f80d-57cb-b9a86b88237b)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-78730405-dd1b-91a8-2df0-3be0a4ca50ae)
+  MIG 2g.10gb     Device  0: (UUID: MIG-6a6b265e-18f6-519a-a02e-24ba902b0562)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-ffb1aa2c-3085-b152-b058-ed7e5c231b38)
+GPU 4: NVIDIA A100-SXM4-40GB (UUID: GPU-5370438d-0bea-78af-1676-ca42ff7eda5b)
+GPU 5: NVIDIA A100-SXM4-40GB (UUID: GPU-6033e1b5-18c1-fa25-267e-a903e7871152)
+s33: windows 64754 | window metadata identical to s33 (timeline, batch_idx, subject_id, group, order): True
+s34: windows 64754 | window metadata identical to s33 (timeline, batch_idx, subject_id, group, order): True
+ubp51: windows 64754 | window metadata identical to s33 (timeline, batch_idx, subject_id, group, order): True
+queries 800 | baseline s33 alone: top1 0.1412 top5 0.3563
+
+variant                         top1              d top1 [95% CI]    top5              d top5 [95% CI]
+w=0.5 s33 + 0.50 ubp51        0.1300   -0.0112 [-0.0325, +0.0100]  0.3150   -0.0413 [-0.0675, -0.0175]
+w=0.7 s33 + 0.30 ubp51        0.1400   -0.0013 [-0.0200, +0.0163]  0.3463   -0.0100 [-0.0300, +0.0088]
+w=0.85 s33 + 0.15 ubp51       0.1425   +0.0013 [-0.0112, +0.0138]  0.3588   +0.0025 [-0.0125, +0.0175]
+ubp51 alone                   0.0900   -0.0512 [-0.0763, -0.0262]  0.2400   -0.1163 [-0.1487, -0.0850]
+control: 0.5 s33 + 0.5 s34    0.1450   +0.0037 [-0.0100, +0.0187]  0.3613   +0.0050 [-0.0125, +0.0225]

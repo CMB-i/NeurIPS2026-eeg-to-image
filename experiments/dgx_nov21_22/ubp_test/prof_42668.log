@@ -1,0 +1,24 @@
+dgxa
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-ceab519b-cc48-be9a-f970-94d8ffd7fae0)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-55a2654d-3cd1-f80d-57cb-b9a86b88237b)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-78730405-dd1b-91a8-2df0-3be0a4ca50ae)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-ffb1aa2c-3085-b152-b058-ed7e5c231b38)
+GPU 4: NVIDIA A100-SXM4-40GB (UUID: GPU-5370438d-0bea-78af-1676-ca42ff7eda5b)
+  MIG 2g.10gb     Device  0: (UUID: MIG-e5d8f92b-945d-53dc-930a-81806ca044b5)
+GPU 5: NVIDIA A100-SXM4-40GB (UUID: GPU-6033e1b5-18c1-fa25-267e-a903e7871152)
+node=dgxa start=2026-11-21T16:56:52+05:30
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+batch_size 8 device cuda torch threads 2 cuda True
+blur 16 imgs: 0.68s
+resize+totensor 16: 0.09s
+Loading weights:   0%|          | 0/727 [00:00<?, ?it/s]Loading weights:  95%|█████████▍| 688/727 [00:00<00:00, 6873.57it/s]Loading weights: 100%|██████████| 727/727 [00:00<00:00, 6831.25it/s]
+model load: 2.3s, model device cuda:0
+rep 0: processor 8 imgs 0.04s | full _extract_batched_latents 8 imgs 1.29s | pixel_values (8, 3, 224, 224)
+rep 1: processor 8 imgs 0.03s | full _extract_batched_latents 8 imgs 1.12s | pixel_values (8, 3, 224, 224)
+rep 2: processor 8 imgs 0.03s | full _extract_batched_latents 8 imgs 1.12s | pixel_values (8, 3, 224, 224)
+end=2026-11-21T16:57:10+05:30

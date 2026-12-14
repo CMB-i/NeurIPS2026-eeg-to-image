@@ -1,0 +1,110 @@
+node=dgxa start=2026-11-22T02:04:25+05:30
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:497: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = mne.channels.make_standard_montage("standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+[PASS] T0 text config differs from baseline only by dummy diff=['dummy']
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/neuralset/utils.py:86: UserWarning: The effect of "imsize"=518 might be cancelled by the HuggingFace processor.
+  warnings.warn(message)
+[PASS] T0 patched sealed_a s33 uid == d69579ce 
+[PASS] T0 patched SHO-H s34 uid == 70dc0f6e 
+[PASS] T0 text uid != baseline 7c9037b1
+2026-11-22 02:07:49 - INFO - neuralset.dataloader:232 - Preparing extractor: EegExtractor
+2026-11-22 02:07:49 - INFO - neuralset.dataloader:232 - Preparing extractor: HuggingFaceImage
+2026-11-22 02:08:09 - INFO - neuralset.dataloader:232 - Preparing extractor: LabelEncoder
+2026-11-22 02:08:10 - INFO - neuralset.dataloader:232 - Preparing extractor: ChannelPositions
+  0%|          | 0/1264 [00:00<?, ?it/s]  7%|▋         | 89/1264 [00:00<00:01, 883.63it/s] 15%|█▍        | 186/1264 [00:00<00:01, 930.88it/s] 22%|██▏       | 284/1264 [00:00<00:01, 951.83it/s] 30%|███       | 382/1264 [00:00<00:00, 962.35it/s] 38%|███▊      | 481/1264 [00:00<00:00, 971.85it/s] 46%|████▌     | 580/1264 [00:00<00:00, 977.88it/s] 54%|█████▎    | 678/1264 [00:00<00:00, 978.46it/s] 61%|██████▏   | 776/1264 [00:00<00:00, 976.84it/s] 69%|██████▉   | 874/1264 [00:00<00:00, 961.14it/s] 77%|███████▋  | 971/1264 [00:01<00:00, 951.13it/s] 84%|████████▍ | 1068/1264 [00:01<00:00, 954.16it/s] 92%|█████████▏| 1165/1264 [00:01<00:00, 956.03it/s]100%|██████████| 1264/1264 [00:01<00:00, 965.59it/s]100%|██████████| 1264/1264 [00:01<00:00, 961.28it/s]
+Preparing segments:   0%|          | 0/3 [00:00<?, ?it/s]Preparing segments:  33%|███▎      | 1/3 [00:13<00:27, 13.83s/it]Preparing segments:  67%|██████▋   | 2/3 [00:24<00:11, 11.94s/it]Preparing segments: 100%|██████████| 3/3 [00:34<00:00, 11.24s/it]Preparing segments: 100%|██████████| 3/3 [00:34<00:00, 11.62s/it]
+batch (64, 32, 120) val (64, 32, 120)
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[PASS] T0 interlock raises: dummy without NB_TEXT (dummy.text=0.1 but NB_TEXT!=1; refusing to train)
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[PASS] T0 interlock raises: NB_TEXT=1 without dummy (NB_TEXT=1 but the model yaml has no dummy.text>0)
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[PASS] T0 interlock raises: embedding sha mismatch (text embeddings /dgxa_home/se24ucse119/post_deadline/text/text_emb_tra)
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 33
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 33
+[PASS] T1 patched module is the patched class / text off 
+[PASS] T1 state_dict keys identical (order too) n=147
+[PASS] T1 state_dict values bit-identical 
+[PASS] T1 parameter names identical 
+[PASS] T1 train loss bit-identical 5.402898788452148 vs 5.402898788452148
+[PASS] T1 train y_pred bit-identical 
+[PASS] T1 all gradients bit-identical 
+  baseline trainable encoder params with no grad (unused in forward): 4 ['model.final_layer.1.bias', 'model.final_layer.1.weight', 'model.final_layer.2.bias', 'model.final_layer.2.weight']
+[PASS] T1 val loss + eval outputs bit-identical 
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 33
+[PASS] T2 text head present 
+[PASS] T2 extra state_dict keys are exactly the text head ['text_head.bias', 'text_head.weight']
+[PASS] T2 shared keys keep order 
+[PASS] T2 losses logged ['train/loss', 'train/loss_clip', 'train/loss_text']
+[PASS] T2 loss finite total=5.9462 clip=5.4029 text=5.4325 (ln64=4.159)
+[PASS] T2 total == clip + 0.1*ce 
+[PASS] T2 params without grad are exactly the baseline's unused ones 4 vs 4
+[PASS] T2 finite grads on all used trainable REVE encoder params 139/139 non-zero (143 trainable)
+[PASS] T2 most used encoder params get non-zero grad 
+[PASS] T2 pooled features [B,512] get finite non-zero grad 
+[PASS] T2 text head grads finite non-zero 
+[PASS] T2 1536-d probe grads finite non-zero 
+[PASS] T2 DINO targets get no grad 
+[PASS] T2 no other trainable params 
+[PASS] T2 text loss alone gives no grad to the 1536-d probe 
+[PASS] T2 ON-path y_pred (probe(emb)) == model_forward 
+[PASS] T2 val step has no text term 
+[PASS] T3 train: all ids < 16540 n=1197566 ids [0,16539] unique=16540
+[PASS] T3 train: labels in [0,1653] [0,1653] concepts=1654
+[PASS] T3 train: label == parquet category_num 
+[PASS] T3 train: same image id -> same label ids with >1 window: 16540
+[PASS] T3 val: all ids < 16540 n=138050 ids [0,16539] unique=16538
+[PASS] T3 val: labels in [0,1653] [0,1653] concepts=1654
+[PASS] T3 val: label == parquet category_num 
+[PASS] T3 val: same image id -> same label ids with >1 window: 16516
+[PASS] T3 synthetic: duplicates equal, 7->0, 10->1, 16539->1653 
+[PASS] T3 test id 16540.jpg raises 
+[PASS] T3 test id 16739.jpg raises 
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 33
+[PASS] T4 strict reload: eval 1536-d outputs match within 1e-6 max|diff|=0.00e+00
+[PASS] T4 *_load.pt has 146 keys == baseline key set n=146
+[PASS] T4 *_load.pt shapes == baseline 
+[PASS] T4 no text key leaks into *_load.pt 
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 33
+[PASS] T4 *_load.pt into a baseline model: outputs match within 1e-6 max|diff|=0.00e+00
+[PASS] T4 tools/export_submission.py succeeds on the text *_load.pt "standard_1020")
+/dgxa_home/se24ucse119/miniconda3/envs/neuralbench/lib/python3.12/site-packages/braindecode/models/eegpt.py:1452: FutureWarning: Montage name 'standard_1020' is deprecated and will be removed in MNE 1.14. Use 'colin27_1020' instead.
+  montage = make_standard_montage("standard_1020")
+[PASS] T5 text row c == prompt of parquet category_name for concept c (all 1654) 
+[PASS] T5 batch targets are rows of the embedding file 
+[rank: 0] Seed set to 33
+Using default location ~/mne_data for REVE positions...
+Using default location ~/mne_data for REVE positions...
+[rank: 0] Seed set to 33
+  calib batch 0: L_clip 4.7169 L_text 5.8389 |dL_clip/demb| 4.3404e-02 |dL_text/demb| 4.5942e-02 ratio 0.9448
+  calib batch 1: L_clip 5.7584 L_text 5.6084 |dL_clip/demb| 5.2768e-02 |dL_text/demb| 4.8315e-02 ratio 1.0922
+  calib batch 2: L_clip 4.8377 L_text 5.3578 |dL_clip/demb| 4.1729e-02 |dL_text/demb| 4.3402e-02 ratio 0.9614
+  calib batch 3: L_clip 4.8342 L_text 5.5399 |dL_clip/demb| 4.1548e-02 |dL_text/demb| 4.5080e-02 ratio 0.9217
+  calib batch 4: L_clip 4.8903 L_text 5.1954 |dL_clip/demb| 4.1889e-02 |dL_text/demb| 4.2910e-02 ratio 0.9762
+  calib batch 5: L_clip 4.8911 L_text 5.3930 |dL_clip/demb| 4.1339e-02 |dL_text/demb| 4.5430e-02 ratio 0.9100
+/var/spool/slurm/slurmd/job42779/slurm_script: line 14: 1827746 Killed                  python text_test.py
+tests rc=137 end=2026-11-22T02:11:19+05:30
+slurmstepd: error: Detected 1 oom_kill event in StepId=42779.batch. Some of the step tasks have been OOM Killed.

@@ -1,0 +1,34 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+data:
+  channel_positions:
+    # REVE's pretrained position bank is in MNE head-frame metres.
+    normalize: false
+brain_model_config:
+  =replace=: true
+  name: NtReve
+  from_pretrained_name: brain-bzh/reve-base
+  channel_mapping: !include channel_mappings/reve.json
+downstream_model_wrapper:
+  model_output_key: null
+  aggregation: mean
+  probe_config: linear
+  # transformer.layers.*.0.{to_qkv,to_out}, as in the REVE paper
+  lora_target_modules:
+    - to_qkv
+    - to_out
+
+# Paper config (El Ouahidi et al. NeurIPS 2025): StableAdamW, warmup + ReduceOnPlateau, attn-pool or flatten + Linear head, 2-step (linear probe then LoRA on QKVO); most downstream hyperparams unspecified.
+
+# AUX-CONCEPT variant: identical to reve_harness.yaml plus a train-only concept-classification
+# auxiliary loss (patched pl_module.py: aux_concept_head = Linear(512, 1654) on the same mean-pooled
+# REVE features as the 1536-d probe; CE on concept = Alljoined image_id // 10).
+# L = L_clip + aux_concept * CE. main.py reads Experiment.dummy["aux_concept"] and requires
+# NB_AUX_CONCEPT=1 and NB_AUX_LAMBDA == aux_concept to train. `dummy` is part of the cache uid.
+# Head keys (BrainModule-level, dropped by the best.ckpt -> *_load.pt step): aux_concept_head.weight/bias.
+dummy:
+  aux_concept: 0.1

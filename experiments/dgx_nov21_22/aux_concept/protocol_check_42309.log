@@ -1,0 +1,4 @@
+queries 800 | gallery 200 | chance top5 0.0250 | windows 64754
+s36base      top1 0.0625 top5 0.1787 (143 hits) top50 0.6312 pct 0.7591
+
+paired differences vs s36base (95% bootstrap CI over queries)
