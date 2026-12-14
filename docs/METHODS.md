@@ -141,7 +141,7 @@ Projected grader runtime of about 5,166 s was extrapolated by the maintainers fr
 
 | Entry | Sealed-board score | Source |
 |---|---|---|
-| `ens2` (s33 + s34) | [FILL ME: score], rank 63 | maintainer-reported (Codabench); not in repo files |
+| `ens2` (s33 + s34) | rank 63 (exact score not recorded here) | maintainer-reported (Codabench); not in repo files |
 | sealedA s33, single | 0.000876 (rank 64 at the time) | `docs/ROADMAP.md` for the score; rank maintainer-reported |
 | sealedA s35, single | 0.000807 | maintainer-reported |
 | sealed_all33 | 0.000479 | maintainer-reported |
