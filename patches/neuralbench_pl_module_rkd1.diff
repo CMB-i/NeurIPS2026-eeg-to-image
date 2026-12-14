@@ -1,0 +1,51 @@
+--- a/neuralbench/pl_module.py
++++ b/neuralbench/pl_module.py
+@@ -21,6 +21,26 @@
+ 
+ from .modules import DownstreamWrapperModel
+ 
++
++# PATCH (RKD-1): relational auxiliary loss, train only, enabled by BrainModule(rkd_lambda>0)
++# (main.py: Experiment.dummy["rkd"] + NB_RKD=1). Inference/export untouched.
++def dino_relation_loss(pred: torch.Tensor, target: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
++    """RKD-style angle/relation loss between two [B, F] batches.
++
++    L2-normalises pred and the *detached* target, builds the two [B, B] cosine-similarity
++    matrices and returns the MSE over the B*(B-1) off-diagonal entries. Returns a graph-attached
++    zero for B < 2.
++    """
++    if pred.ndim != 2 or pred.shape != target.shape:
++        raise ValueError(f"expected matching [B, F] tensors, got {tuple(pred.shape)} / {tuple(target.shape)}")
++    b = pred.shape[0]
++    if b < 2:
++        return pred.sum() * 0.0
++    p = nn.functional.normalize(pred, dim=1, eps=eps)
++    t = nn.functional.normalize(target.detach().to(pred.dtype), dim=1, eps=eps)
++    off = ~torch.eye(b, dtype=torch.bool, device=pred.device)
++    return nn.functional.mse_loss((p @ p.T)[off], (t @ t.T)[off])
++
+ LOGGER = logging.getLogger(__name__)
+ 
+ 
+@@ -61,8 +81,10 @@
+         target_scaler: StandardScaler | None = None,
+         augmentation: nn.Module | None = None,
+         ch_names: list[str] | None = None,
++        rkd_lambda: float = 0.0,
+     ):
+         super().__init__()
++        self.rkd_lambda = float(rkd_lambda)  # PATCH (RKD-1); 0 => baseline code path
+         self._infer_forward_params(model)
+         self.model = model
+         self.augmentation = augmentation
+@@ -228,6 +250,10 @@
+             loss = loss_pred.sum()
+         else:
+             loss = self.loss(loss_pred, loss_true)
++            # PATCH (RKD-1): L = L_clip + lambda * L_relation, train steps only.
++            if self.rkd_lambda > 0 and step_name == "train" and not isinstance(loss, dict):
++                rel = dino_relation_loss(loss_pred, loss_true)
++                loss = {"total": loss + self.rkd_lambda * rel, "clip": loss, "rkd": rel}
+ 
+         # A loss may return a dict of named components with a ``"total"``
+         # key (e.g. multi-term objectives); CTC and plain losses return a
