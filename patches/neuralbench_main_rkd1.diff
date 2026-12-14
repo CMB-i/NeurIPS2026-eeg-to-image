@@ -1,0 +1,33 @@
+--- a/neuralbench/main.py
++++ b/neuralbench/main.py
+@@ -6,6 +6,7 @@
+ 
+ 
+ import logging
++import os
+ import platform
+ import resource
+ import time
+@@ -195,7 +196,22 @@
+                 logger=LOGGER,
+             )
+ 
++        # PATCH (RKD-1): relational aux loss weight from Experiment.dummy["rkd"] (in the cache uid,
++        # so RKD runs never share a uid with the baseline). NB_RKD=1 is a required interlock for
++        # training; eval-only runs ignore it (the aux loss never touches inference).
++        rkd_lambda = float(self.dummy.get("rkd", 0) or 0)
++        nb_rkd = os.environ.get("NB_RKD", "0") == "1"
++        if not self.eval_only:
++            if rkd_lambda > 0 and not nb_rkd:
++                raise RuntimeError(f"dummy.rkd={rkd_lambda} but NB_RKD!=1; refusing to train")
++            if nb_rkd and rkd_lambda <= 0:
++                raise RuntimeError("NB_RKD=1 but the model yaml has no dummy.rkd>0 (use reve_harness_rkd)")
++        if self.eval_only:
++            rkd_lambda = 0.0
++        if rkd_lambda > 0:
++            LOGGER.info("RKD-1 ACTIVE: L = L_clip + %g * dino_relation_loss (train only)", rkd_lambda)
+         self._brain_module = BrainModule(
++            rkd_lambda=rkd_lambda,
+             model=brain_model,
+             ch_names=ch_names,
+             target_scaler=self.target_scaler,
