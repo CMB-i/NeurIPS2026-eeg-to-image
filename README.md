@@ -1,86 +1,65 @@
-# EEG → Image Decoding · NeurIPS 2026 EEG/EMG Foundation Challenge (Track 1)
+# EEG → Image decoding · NeurIPS 2026 EEG/EMG Foundation Challenge, Track 1
 
-Decoding which natural image a person is viewing from a single EEG epoch, using the **REVE** EEG
-foundation model aligned to frozen **DINOv2** image embeddings. Our entry for **Track 1 (EEG-to-Image)**
-of the [EEG/EMG Foundation Challenge 2026](https://neural-interfaces26.github.io/tracks.html), a NeurIPS 2026 competition.
+Team **visualtranslators**. Given a single EEG epoch recorded while a person views a natural image, retrieve that image from a gallery by ranking candidates in a frozen **DINOv2-giant** embedding space. Challenge: [EEG/EMG Foundation Challenge 2026](https://neural-interfaces26.github.io/tracks.html).
 
-> Given a single EEG epoch recorded while a person views a natural image, retrieve that image from a held-out gallery
-> by ranking candidates in a frozen **DINOv2** embedding space. Metric: **Top-5 retrieval accuracy**.
+Our model fine-tunes **REVE-base** (`brain-bzh/reve-base`) with a linear 1536-d head under [NeuralBench](https://facebookresearch.github.io/neuroai/neuralbench/) 0.3.1, trained on **Xu2025 Alljoined-1.6M only** (all 20 subjects, CLIP loss, 5 epochs × 6,000 batches, harness-matched preprocessing).
 
-We fine-tune **REVE-base** (`brain-bzh/reve-base`) with a linear head (1536-d) using
-[NeuralBench](https://facebookresearch.github.io/neuroai/neuralbench/) **0.3.1** on our university DGX (A100, MIG slices).
-Training data for the final recipe: **Alljoined-1.6M (Xu2025) only**.
+**Final submission:** `ens2`, the raw mean of two same-recipe models (sealedA seeds 33 and 34). Details, scores, hashes and the honest statistical caveat are in [`docs/METHODS.md`](docs/METHODS.md#final-submission). The offline evidence for the ensemble was a +0.0050 top-5 gain with a CI spanning zero.
 
----
+## Documentation
 
-## Current standing (2026-10-18)
-
-| What | Score | Notes |
-|---|---|---|
-| Selection metric: SHO-H on held-out Xu2025 subjects | **0.1888 ± 0.0095** | full-test top-5 subject-agg, 3 seeds, 200 candidate images (chance 2.5%) |
-| Sealed candidate: SEALED-A-s33 (all 20 subjects) | 0.2637 | test subjects seen in training, not comparable; rerun is bit-identical |
-| Warm-up board (Score column) | 0.84 THINGS-H · 0.86 two-model ensemble | warm-up does not count; exact metric of the column unconfirmed |
-| Sealed Solver v3 on the real worker | ran without error | scored 0.09 on THINGS, as expected for a Xu2025-trained model |
-
-Full history → [`results/RESULTS.md`](results/RESULTS.md) · every run → [`experiments/registry.csv`](experiments/registry.csv)
-
-## Key dates
-
-| Phase | Dates | Scored on | Submissions |
-|---|---|---|---|
-| Warm-up | Sep 21 → **Oct 25** | THINGS-EEG2 public test (63 ch) | 5 / person / day |
-| Registration | closed **Oct 24** (done) | | |
-| **Sealed final** | Oct 28 → **Nov 21** (AoE) | hidden Alljoined cohort · 11 new people · **Emotiv 32 ch · 256 Hz** | **1 / person / day** (best of the last five counts) |
-| Reproducibility audit | after Nov 21 | top-3 must re-train within ±2σ | |
-
-⚠️ The warm-up leaderboard is **not** the final test. Select models on held-out-subject Xu2025 scores. See [`docs/COMPETITION.md`](docs/COMPETITION.md).
+| Doc | Contents |
+|---|---|
+| [`docs/METHODS.md`](docs/METHODS.md) | Model, preprocessing, training recipe, final submission, declarations |
+| [`docs/NEGATIVE_RESULTS.md`](docs/NEGATIVE_RESULTS.md) | What did not work, with logs and CIs |
+| [`docs/POST_DEADLINE.md`](docs/POST_DEADLINE.md) | Untested ideas and the protocol to test them |
+| [`docs/ARTIFACTS.md`](docs/ARTIFACTS.md) | Weights and zips that are not in git, with hashes |
+| [`docs/SEALED_RETRAIN.md`](docs/SEALED_RETRAIN.md) | Sealed recipe, commands, hashes, audit needs |
+| [`docs/SEALED_A_FINAL_REPRODUCTION_REPORT.md`](docs/SEALED_A_FINAL_REPRODUCTION_REPORT.md) | Audit reproduction report |
+| [`docs/PATCH_APPLICATION_AUDIT.md`](docs/PATCH_APPLICATION_AUDIT.md) | Installed-file patches vs committed diffs |
+| [`docs/COMPETITION.md`](docs/COMPETITION.md), [`docs/SETUP.md`](docs/SETUP.md), [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md), [`docs/ROADMAP.md`](docs/ROADMAP.md) | Rules, environment, failures and fixes, history |
 
 ## Repository layout
 
-```
-.
-├── README.md                ← you are here
-├── docs/
-│   ├── COMPETITION.md       ← rules, phases, submission contract
-│   ├── SETUP.md             ← reproduce our environment on the DGX
-│   ├── TROUBLESHOOTING.md   ← every failure we hit and its fix
-│   ├── ROADMAP.md           ← status and next steps
-│   └── SEALED_RETRAIN.md    ← sealed recipe, commands, hashes, audit needs
-├── slurm/                   ← job scripts (train / download / score / gated chains)
-├── experiments/
-│   ├── registry.csv         ← one row per run  (the source of truth)
-│   ├── TEMPLATE.md          ← copy for each new experiment
-│   └── EXP-*.md             ← per-experiment notes
-├── results/                 ← RESULTS.md plus per-experiment outputs (scores, logs, reports)
-├── tools/                   ← scoring, export, equivalence checks, cluster snapshot
-├── submission/              ← competition Solvers (v3 is the sealed upload)
-├── patches/                 ← our edits to NeuralBench, model yamls, env (checked by sha256)
-└── configs/                 ← example NeuralBench user config
-```
+| Path | What it holds |
+|---|---|
+| `docs/` | Documentation (above) |
+| `slurm/` | Job scripts (train, download, score, gated chains) |
+| `patches/` | Our edits to the installed NeuralBench, model yamls, env files (checked by sha256) |
+| `configs/` | NeuralBench user config examples and the audit config |
+| `tools/` | Export, scoring, solver-equivalence and cluster-snapshot tools |
+| `submission/` | Competition Solvers. `submission_v3.py` is the single-model sealed upload; `submission_ens2.py` + `check_ens2.py` are the final ensemble |
+| `experiments/` | `registry.csv` (one row per run), per-experiment notes, `dgx_nov21_22/` post-deadline scripts, diffs and logs |
+| `results/` | `RESULTS.md` and per-experiment outputs |
 
-## Quick start (DGX)
+No weights, checkpoints, zips or data are in git; see `docs/ARTIFACTS.md`.
+
+## Reproduce
+
+Environment: NeuralBench / neuralfetch / neuralset / neuraltrain 0.3.1, Python 3.12, torch 2.6.0 (see `patches/env.yml`, `patches/pip-freeze.txt`, [`docs/SETUP.md`](docs/SETUP.md)). Apply the patches in `patches/` and verify with `docs/PATCH_APPLICATION_AUDIT.md`.
+
+Train one member from a checkout of tag `sealed-final` (no `--dataset`, all 20 subjects):
 
 ```bash
-# one-time: environment (neuralbench 0.3.1) + patches → docs/SETUP.md
-# selection run: Xu2025, held-out subjects 9/12/15/18
-NB_SEED=33 NB_SAVE_PREDS=1 sbatch --export=ALL slurm/nb.sbatch eeg image --dataset xu2025alljoined_subjho -m reve_harness --retry
-# sealed recipe: all 20 subjects, NO --dataset (same experiment as reve_harness_sealed_a on 0.3.1)
-NB_SEED=33 sbatch --export=ALL slurm/nb.sbatch eeg image -m reve_harness_sealed_final --retry
-
-python tools/ensemble_eval.py --run NAME=<uid> ...          # full-test subject-agg from saved predictions
-python tools/export_submission.py ...                       # checkpoint → weights.pt (see docs/SEALED_RETRAIN.md)
-python tools/solver_equivalence.py ...                      # NeuralBench vs Solver, max diff must be 0.0
-grep -n "eval_only\|save_test_predictions" <neuralbench>/defaults/config.yaml   # must print nothing between jobs
-bash tools/snapshot_cluster.sh                              # record patches + env for the audit
+NB_SEED=33 sbatch --parsable --export=ALL slurm/nb.sbatch eeg image -m reve_harness_sealed_a --retry
 ```
 
-## Working rules
+Seed 34 is the same command with `NB_SEED=34`. Expected uid for seed 33: `923-d69579ce`; expected `best.ckpt` sha256 on the same node is in `docs/METHODS.md`.
 
-1. **Every run answers a question.** Write it in the registry *before* submitting.
-2. **Seeds.** Seed sd on subject-agg is about 0.01, so one seed cannot separate effects under ~0.02. Use two seeds, and decide on the full-test subject-agg from saved predictions, not the every-8th-batch subsample.
-3. **A control must reproduce.** Re-score SHO-H (0.1988 / 0.1800 / 0.1875) before trusting a comparison.
-4. **Never leave the GPU idle.** Chain jobs with `--dependency=afterany`; `nb.sbatch` refuses to train on a modified config.
-5. **After every job** the config grep above must print nothing.
-6. **Log the result the same day**: score, checkpoint path, job id, sha256.
-7. **Nothing secret or large in git**: no weights, zips, checkpoints, data, logs or passwords. Back up checkpoints and submission zips outside git, with their sha256.
-8. **Paste commands only** (no `# comments` after them), and never `rsync` over `docs/` without excludes.
+Package and check:
+
+```bash
+python tools/export_submission.py <load.pt> <out>/weights.pt --channels xu2025   # checkpoint → weights.pt
+python tools/solver_equivalence.py ...                                          # NeuralBench vs Solver, max diff must be 0.0
+python submission/check_ens2.py <folder>   # ensemble: folder holds submission.py (= submission_ens2.py), weights_a.pt, weights_b.pt, reve_positions.json
+```
+
+Export details are in `docs/SEALED_RETRAIN.md`. The ensemble zip is the ensemble solver, `reve_positions.json`, and the two weight files.
+
+## Working rules (kept from the project)
+
+1. Every run answers a question; write it in `experiments/registry.csv` first.
+2. Seed sd is large relative to most effects: decide on paired bootstrap CIs, ideally with two seeds.
+3. A control must reproduce before a comparison is trusted.
+4. After every job, `grep -n "eval_only\|save_test_predictions" <neuralbench>/defaults/config.yaml` must print nothing.
+5. Nothing secret or large in git. Back up checkpoints and zips outside git with their sha256.
